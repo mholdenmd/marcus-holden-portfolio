@@ -1,0 +1,18 @@
+:root {
+  /* Black + silver, gold as the accent */
+  --navy: #0a0a0b;        /* legacy name: deepest black */
+  --navy-mid: #141416;
+  --navy-light: #232327;
+  --bg: #0a0a0b;
+  --surface: #121214;
+  --surface-raised: #1a1a1d;
+  --text: #ececee;
+  --silver: #c4c7cc;
+  --silver-dim: #9da1a8;
+  --line: rgba(196,199,204,0.14);
+  --line-strong: rgba(196,199,204,0.32);
+  --gold: #DAA520;
+  --gold-light: #f0c040;
+  --white: #ffffff;
+  --off-white: #f8f8f4;
+}
