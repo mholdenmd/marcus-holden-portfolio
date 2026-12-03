@@ -37,7 +37,6 @@
     .project-hero-content { z-index: 2; max-width: 800px; }
     .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 28px; transition: gap 0.2s; }
     .back-link:hover { gap: 12px; }
-    .project-category-tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 5px 16px; margin-bottom: 20px; }
     .project-hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); color: var(--white); line-height: 1.05; margin-bottom: 20px; }
     .project-hero h1 span { color: var(--gold); }
     .project-meta { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 32px; }
@@ -115,7 +114,28 @@
       .nav-links.open { display: flex; }
       .hamburger { display: flex; }
     }
+
+    /* Case-study layout, shared with Villa Albertine and Hand to Hand */
+    .project-content h2 { text-wrap: balance; }
+    .content-block .lede { font-size: 1.15rem; color: var(--text); line-height: 1.75; margin-bottom: 20px; }
+    .figure { margin: 28px 0 0; }
+    .figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: #ffffff; cursor: zoom-in; }
+    .figure figcaption { font-size: 0.85rem; color: var(--silver-dim); margin-top: 12px; line-height: 1.6; }
+    .figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .figure-pair.quad { grid-template-columns: repeat(4, 1fr); }
+    .library-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; }
+    .library-point { background: var(--surface); border: 1px solid var(--line); padding: 22px 22px 20px; }
+    .library-point h3 { color: var(--gold); font-size: 1rem; margin-bottom: 8px; }
+    .library-point p { color: var(--silver); font-size: 0.9rem; line-height: 1.7; margin: 0; }
+    .learned-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 8px; }
+    @media (max-width: 900px) {
+      .library-points { grid-template-columns: 1fr; }
+
+    }
+    @media (max-width: 600px) { .figure-pair:not(.quad) { grid-template-columns: 1fr; } .figure-pair.quad { grid-template-columns: 1fr 1fr; } }
   </style>
+  <link rel="stylesheet" href="sketch.css?v=11" />
+  <script src="sketch.js?v=11"></script>
 </head>
 <body>
 
@@ -138,7 +158,6 @@
   <div class="hero-corner"></div>
   <div class="project-hero-content">
     <a href="index.html#portfolio" class="back-link">← Back to Portfolio</a>
-    <div class="project-category-tag">Graphic Design</div>
     <h1>Lustful <span>Sins</span></h1>
     <div class="project-meta">
       <div class="meta-item">
@@ -162,92 +181,79 @@
 </div>
 
 <div class="project-cover">
-  <img src="LipsOfSins_Final.jpeg" alt="Lustful Sins Final" onclick="openLightbox(this.src)" />
+  <img src="LipsOfSins_Final.jpeg" alt="Lustful Sins Final" width="2788" height="3181" onclick="openLightbox(this.src)" />
 </div>
 
 <div class="project-content">
 
   <div class="content-block">
-    <div class="content-block-label">Overview</div>
+    <h2>A collage about Lust</h2>
     <div class="gold-rule"></div>
-    <h2>Project Overview</h2>
-    <p>Lustful Sins is a digital art collage exploring one of the seven deadly sins — Lust. This piece was built from multiple layered photographs, with a central focus on the lips of a woman as the visual anchor. The concept centers around the idea that the sins of her past are not gone — they still reside, quietly, in her lips.</p>
-    <p>This project was designed to demonstrate my graphic design process from concept to execution — showing how raw imagery, layering techniques, and intentional composition can come together to tell a story without words. One of the photographs in the final piece features me, making this one of the most personal projects in my portfolio.</p>
-  </div>
-
-  <div class="content-block-label">Challenge & Response</div>
-  <div class="gold-rule"></div>
-  <div class="problem-solution">
-    <div class="ps-card problem">
-      <div class="ps-label">The Concept</div>
-      <h3>What was the idea?</h3>
-      <p>How do you visualize something as abstract and complex as lust? The challenge was taking an intangible sin and grounding it in something physical, immediate, and impossible to look away from.</p>
-    </div>
-    <div class="ps-card solution">
-      <div class="ps-label">The Execution</div>
-      <h3>How I brought it to life</h3>
-      <p>By centering the composition on the lips — one of the most expressive and symbolic parts of the human body — and layering imagery from multiple sources, I created a piece that feels both intimate and haunting.</p>
-    </div>
+    <p class="lede">Lustful Sins is a digital art collage about Lust, one of the seven deadly sins. I built it from layered photographs, centered on a woman's lips. The idea is that the sins of her past haven't gone anywhere. They still live in her lips.</p>
+    <p>I wanted this project to show my process from concept to finished piece: how raw photos, layering, and composition can tell a story without words. One of the photographs in the final piece is of me, which makes this one of the most personal projects in my portfolio.</p>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Process</div>
+    <h2>Picturing an abstract sin</h2>
     <div class="gold-rule"></div>
-    <h2>My Design Process</h2>
-    <div class="process-timeline">
-      <div class="timeline-item">
-        <div class="timeline-number">01</div>
-        <div class="timeline-content">
-          <h4>Concept Development</h4>
-          <p>Researched the seven deadly sins and chose Lust for its visual potential. Developed the concept of using lips as the central symbol — a place where desire lives and where past sins quietly remain.</p>
-        </div>
+    <div class="library-points">
+      <div class="library-point">
+        <h3>Making lust physical</h3>
+        <p>Lust is abstract. The challenge was to ground it in something physical that you can't look away from.</p>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-number">02</div>
-        <div class="timeline-content">
-          <h4>Image Collection & Photography</h4>
-          <p>Sourced and shot multiple reference images, including a personal photograph. Each image was selected for how it would contribute to the overall narrative of the piece.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-number">03</div>
-        <div class="timeline-content">
-          <h4>Collage & Layering</h4>
-          <p>Used Photoshop to layer, mask, and blend images together over three weeks. Multiple versions were created and refined before arriving at the final composition.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-number">04</div>
-        <div class="timeline-content">
-          <h4>Final Refinement</h4>
-          <p>Adjusted color grading, contrast, and blending modes to unify the piece. The final version balances tension and beauty — drawing the viewer in while conveying the weight of the theme.</p>
-        </div>
+      <div class="library-point">
+        <h3>Building it around the lips</h3>
+        <p>I centered the composition on the lips, one of the most expressive parts of the body, and layered images from several sources. I wanted the piece to feel intimate and haunting.</p>
       </div>
     </div>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Gallery</div>
+    <h2>From research to final piece</h2>
     <div class="gold-rule"></div>
-    <h2>Project Versions</h2>
-    <p>Three versions were developed over the course of this project, each refining the composition and visual impact of the final piece.</p>
-    <div class="gallery-grid">
-      <div class="gallery-item">
-        <img src="LipsOfSins_V1.jpeg" alt="Lustful Sins Version 1" onclick="openLightbox(this.src)" />
+        <div class="library-points">
+      <div class="library-point">
+        <h3>Choosing Lust and the lips</h3>
+        <p>Researched the seven deadly sins and chose Lust for its visual potential. Developed the concept of using lips as the central symbol, a place where desire lives and past sins remain.</p>
       </div>
-      <div class="gallery-item">
-        <img src="LipsOfSins_V2.jpeg" alt="Lustful Sins Version 2" onclick="openLightbox(this.src)" />
+      <div class="library-point">
+        <h3>Shooting and sourcing photos</h3>
+        <p>Sourced and shot multiple reference images, including a personal photograph. I picked each image for what it added to the story.</p>
       </div>
-      <div class="gallery-item">
-        <img src="LipsOfSins_Final.jpeg" alt="Lustful Sins Final" onclick="openLightbox(this.src)" />
+      <div class="library-point">
+        <h3>Layering in Photoshop</h3>
+        <p>Layered, masked, and blended the images in Photoshop over three weeks, refining several versions before the final composition.</p>
+      </div>
+      <div class="library-point">
+        <h3>Color, contrast, and blending</h3>
+        <p>Adjusted color grading, contrast, and blending modes to unify the piece. I wanted the final version to balance tension and beauty and draw the viewer in.</p>
       </div>
     </div>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Tools & Technologies</div>
+    <h2>Three versions</h2>
     <div class="gold-rule"></div>
+    <p>I made three versions, each one refining the composition.</p>
+    <div class="figure-pair">
+        <figure class="figure">
+          <img src="LipsOfSins_V1.jpeg" alt="Lustful Sins Version 1" width="4032" height="3024" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Lustful Sins Version 1</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="LipsOfSins_V2.jpeg" alt="Lustful Sins Version 2" width="4032" height="3024" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Lustful Sins Version 2</figcaption>
+        </figure>
+    </div>
+    <figure class="figure">
+      <img src="LipsOfSins_Final.jpeg" alt="Lustful Sins Final" width="2788" height="3181" loading="lazy" onclick="openLightbox(this.src)" />
+      <figcaption>Lustful Sins Final</figcaption>
+    </figure>
+  </div>
+
+  <div class="content-block">
     <h2>Built With</h2>
+    <div class="gold-rule"></div>
     <div class="tools-grid">
       <span class="tool-tag">Adobe Photoshop</span>
       <span class="tool-tag">Digital Collage</span>
@@ -259,24 +265,23 @@
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Reflection</div>
-    <div class="gold-rule"></div>
     <h2>What I Learned</h2>
+    <div class="gold-rule"></div>
     <div class="learned-grid">
       <div class="learned-card">
         <div class="learned-number">01</div>
-        <h4>Concept Drives Everything</h4>
+        <h3>Settle the concept first</h3>
         <p>Having a strong concept before touching any tools made every design decision easier. When you know what you're trying to say, you know what belongs in the piece and what doesn't.</p>
       </div>
       <div class="learned-card">
         <div class="learned-number">02</div>
-        <h4>Iteration Is the Process</h4>
-        <p>Three weeks and multiple versions taught me that the first idea is never the final idea. Each version revealed something new about what the piece needed to become.</p>
+        <h3>The first idea wasn't the final one</h3>
+        <p>Three weeks and three versions taught me that the first idea is rarely the final one. Each version showed me something the piece still needed.</p>
       </div>
       <div class="learned-card">
         <div class="learned-number">03</div>
-        <h4>Personal Work Is Powerful</h4>
-        <p>Including myself in the piece made it more vulnerable and more impactful. The most memorable design work often has something real at stake.</p>
+        <h3>Putting myself in the piece</h3>
+        <p>Including a photo of myself made the piece more personal and more exposed.</p>
       </div>
     </div>
   </div>

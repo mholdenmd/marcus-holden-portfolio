@@ -37,7 +37,6 @@
     .project-hero-content { z-index: 2; max-width: 800px; }
     .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 28px; transition: gap 0.2s; }
     .back-link:hover { gap: 12px; }
-    .project-category-tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 5px 16px; margin-bottom: 20px; }
     .project-hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); color: var(--white); line-height: 1.05; margin-bottom: 20px; }
     .project-hero h1 span { color: var(--gold); }
     .project-meta { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 32px; }
@@ -115,7 +114,28 @@
       .nav-links.open { display: flex; }
       .hamburger { display: flex; }
     }
+
+    /* Case-study layout, shared with Villa Albertine and Hand to Hand */
+    .project-content h2 { text-wrap: balance; }
+    .content-block .lede { font-size: 1.15rem; color: var(--text); line-height: 1.75; margin-bottom: 20px; }
+    .figure { margin: 28px 0 0; }
+    .figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: #ffffff; cursor: zoom-in; }
+    .figure figcaption { font-size: 0.85rem; color: var(--silver-dim); margin-top: 12px; line-height: 1.6; }
+    .figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .figure-pair.quad { grid-template-columns: repeat(4, 1fr); }
+    .library-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; }
+    .library-point { background: var(--surface); border: 1px solid var(--line); padding: 22px 22px 20px; }
+    .library-point h3 { color: var(--gold); font-size: 1rem; margin-bottom: 8px; }
+    .library-point p { color: var(--silver); font-size: 0.9rem; line-height: 1.7; margin: 0; }
+    .learned-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 8px; }
+    @media (max-width: 900px) {
+      .library-points { grid-template-columns: 1fr; }
+
+    }
+    @media (max-width: 600px) { .figure-pair:not(.quad) { grid-template-columns: 1fr; } .figure-pair.quad { grid-template-columns: 1fr 1fr; } }
   </style>
+  <link rel="stylesheet" href="sketch.css?v=11" />
+  <script src="sketch.js?v=11"></script>
 </head>
 <body>
 
@@ -138,7 +158,6 @@
   <div class="hero-corner"></div>
   <div class="project-hero-content">
     <a href="index.html#portfolio" class="back-link">← Back to Portfolio</a>
-    <div class="project-category-tag">UI Design</div>
     <h1>Mobile App <span>Interface</span></h1>
     <div class="project-meta">
       <div class="meta-item">
@@ -158,84 +177,84 @@
 </div>
 
 <div class="project-cover">
-  <img src="Frame 137.png" alt="Mobile App Cover" onclick="openLightbox(this.src)" />
+  <img src="Frame 137.png" alt="Mobile App Cover" width="3552" height="1422" onclick="openLightbox(this.src)" />
 </div>
 
 <div class="project-content">
 
   <div class="content-block">
-    <div class="content-block-label">Overview</div>
+    <h2>An icebreaker flow, from first tap to match</h2>
     <div class="gold-rule"></div>
-    <h2>Project Overview</h2>
-    <p>This project involved designing a clean, accessible mobile app interface focused on reducing cognitive load and improving task completion rates. The goal was to create an intuitive experience that guides users naturally from one action to the next without friction.</p>
-    <p>Starting from wireframes and building up to high-fidelity mockups, every design decision was grounded in UX principles — clear hierarchy, consistent patterns, and purposeful use of color and typography.</p>
+    <p class="lede">I designed the flow for an Icebreaker feature, from the entry point through the questions and answer to the icebreaker sent to the match. My aim was a clean, accessible interface that reduces cognitive load and makes each step easy to finish.</p>
+    <p>I started with wireframes and built up to high-fidelity mockups, leaning on clear hierarchy, consistent patterns, and deliberate use of color and type.</p>
   </div>
 
-  <div class="content-block-label">Challenge & Response</div>
-  <div class="gold-rule"></div>
-  <div class="problem-solution">
-    <div class="ps-card problem">
-      <div class="ps-label">The Problem</div>
-      <h3>What needed solving?</h3>
-      <p>Mobile users are easily overwhelmed by cluttered interfaces and unclear navigation. Too many apps prioritize features over usability, leaving users frustrated and disengaged.</p>
-    </div>
-    <div class="ps-card solution">
-      <div class="ps-label">The Solution</div>
-      <h3>How I solved it</h3>
-      <p>Designed a minimal, focused interface that prioritizes the most important user actions. Clear visual hierarchy, intuitive navigation patterns, and consistent components make the experience feel effortless.</p>
+  <div class="content-block">
+    <h2>Challenge and response</h2>
+    <div class="gold-rule"></div>
+    <div class="library-points">
+      <div class="library-point">
+        <h3>Clutter makes apps hard to use</h3>
+        <p>Cluttered screens and unclear navigation make a mobile app hard to use, and many apps add features at the cost of clarity.</p>
+      </div>
+      <div class="library-point">
+        <h3>A minimal interface built around key actions</h3>
+        <p>I designed a minimal, focused interface that puts the most important actions first. Clear visual hierarchy, familiar navigation patterns, and consistent components are there to keep it easy to follow.</p>
+      </div>
     </div>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Process</div>
-    <div class="gold-rule"></div>
     <h2>Wireframes</h2>
-    <p>Before moving to high-fidelity mockups, I mapped out the core user flows through low-fidelity wireframes to establish layout, hierarchy, and navigation structure.</p>
-    <div class="wireframe-grid">
-      <div class="wireframe-item">
-        <img src="Lofi-Icebreaker 2.01.png" alt="Entry Point to the Icebreaker" onclick="openLightbox(this.src)" />
-        <div class="wireframe-label">Entry Point to the Icebreaker</div>
-      </div>
-      <div class="wireframe-item">
-        <img src="Lofi-Icebreaker 2.02.png" alt="Icebreaker Questions" onclick="openLightbox(this.src)" />
-        <div class="wireframe-label">Icebreaker Questions</div>
-      </div>
-      <div class="wireframe-item">
-        <img src="Lofi-Icebreaker 2.03.png" alt="Answer to the Icebreaker" onclick="openLightbox(this.src)" />
-        <div class="wireframe-label">Answer to the Icebreaker</div>
-      </div>
-      <div class="wireframe-item">
-        <img src="Lofi-Icebreaker 2.04.png" alt="Icebreaker Sent to the Match" onclick="openLightbox(this.src)" />
-        <div class="wireframe-label">Icebreaker Sent to the Match</div>
-      </div>
+    <div class="gold-rule"></div>
+    <p>Before moving to high-fidelity mockups, I mapped the core user flows in low-fidelity wireframes to set layout, hierarchy, and navigation.</p>
+    <div class="figure-pair quad">
+        <figure class="figure">
+          <img src="Lofi-Icebreaker 2.01.png" alt="Entry Point to the Icebreaker" width="428" height="926" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Entry Point to the Icebreaker</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="Lofi-Icebreaker 2.02.png" alt="Icebreaker Questions" width="428" height="926" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Icebreaker Questions</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="Lofi-Icebreaker 2.03.png" alt="Answer to the Icebreaker" width="428" height="926" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Answer to the Icebreaker</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="Lofi-Icebreaker 2.04.png" alt="Icebreaker Sent to the Match" width="428" height="926" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Icebreaker Sent to the Match</figcaption>
+        </figure>
     </div>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Final Design</div>
+    <h2>High-fidelity mockups</h2>
     <div class="gold-rule"></div>
-    <h2>High-Fidelity Mockups</h2>
-    <p>The final mockups brought the wireframes to life with the full visual design — color, typography, iconography, and imagery working together to create a polished, professional interface.</p>
-    <div class="mockup-grid">
-      <div class="mockup-item">
-        <img src="Hifi-Icebreaker 02.01.png" alt="Entry Point to the Icebreaker" onclick="openLightbox(this.src)" />
-      </div>
-      <div class="mockup-item">
-        <img src="Hifi-Icebreaker 02.02.png" alt="Icebreaker Questions" onclick="openLightbox(this.src)" />
-      </div>
-      <div class="mockup-item">
-        <img src="Hifi-Icebreaker 02.03.png" alt="Answer to the Icebreaker" onclick="openLightbox(this.src)" />
-      </div>
-      <div class="mockup-item">
-        <img src="Hifi-Icebreaker 02.05.png" alt="Icebreaker Sent to the Match" onclick="openLightbox(this.src)" />
-      </div>
+    <p>The final mockups add the full visual design to the wireframes: color, typography, iconography, and imagery.</p>
+    <div class="figure-pair quad">
+        <figure class="figure">
+          <img src="Hifi-Icebreaker 02.01.png" alt="Entry Point to the Icebreaker" width="428" height="926" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Entry Point to the Icebreaker</figcaption>
+        </figure>
+        <figure class="figure">
+          <img data-notes-zoom data-notes='[{"x": 36, "y": 82, "side": "l", "span": [0, 82, 24, 82], "a": [0, 0, 428, 104], "t": "icons 24px\n24px in from the edge"}, {"x": 87, "y": 143, "side": "l", "a": [87, 125, 254, 36], "t": "H1: Poppins Bold 24"}, {"x": 412, "y": 185, "side": "r", "a": [16, 169, 396, 88], "t": "Strawberry #E24E59\n40% tint, 15px corners"}, {"x": 412, "y": 261, "side": "r", "span": [412, 257, 412, 265], "a": [16, 169, 396, 280], "t": "cards: auto layout\n8px padding, 8px between"}, {"x": 412, "y": 420, "side": "r", "a": [16, 361, 396, 88], "t": "drop shadow 2, 4, blur 8\nblack at 50%"}]' src="Hifi-Icebreaker 02.02.png" alt="Icebreaker Questions" width="428" height="926" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Icebreaker Questions</figcaption>
+        </figure>
+        <figure class="figure">
+          <img data-notes-zoom data-notes='[{"x": 24, "y": 220, "side": "l", "a": [0, 104, 428, 233], "t": "background: Vanilla milk\n#FEF2DB, 40% tint"}, {"x": 16, "y": 405, "side": "l", "a": [16, 381, 396, 48], "t": "body: Poppins Regular 16"}, {"x": 404, "y": 557, "side": "r", "a": [24, 525, 380, 64], "t": "input 64px tall, 5px corners\n16 × 8 padding"}, {"x": 428, "y": 700, "side": "r", "a": [0, 635, 428, 291], "t": "stock iOS keyboard\ncomponent, 291px tall"}]' src="Hifi-Icebreaker 02.03.png" alt="Answer to the Icebreaker" width="428" height="926" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Answer to the Icebreaker</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="Hifi-Icebreaker 02.05.png" alt="Icebreaker Sent to the Match" width="428" height="926" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Icebreaker Sent to the Match</figcaption>
+        </figure>
     </div>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Tools & Technologies</div>
-    <div class="gold-rule"></div>
     <h2>Built With</h2>
+    <div class="gold-rule"></div>
     <div class="tools-grid">
       <span class="tool-tag">Adobe Photoshop</span>
       <span class="tool-tag">Wireframing</span>
@@ -247,24 +266,23 @@
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Reflection</div>
-    <div class="gold-rule"></div>
     <h2>What I Learned</h2>
+    <div class="gold-rule"></div>
     <div class="learned-grid">
       <div class="learned-card">
         <div class="learned-number">01</div>
-        <h4>Wireframes Save Time</h4>
-        <p>Starting with low-fidelity wireframes prevented costly design decisions later and kept the focus on structure before style.</p>
+        <h3>Wireframes Save Time</h3>
+        <p>Starting with low-fidelity wireframes kept my focus on structure before style, which saved rework later.</p>
       </div>
       <div class="learned-card">
         <div class="learned-number">02</div>
-        <h4>Less Is More</h4>
-        <p>Removing unnecessary elements made the interface cleaner and more usable — every screen element needs to earn its place.</p>
+        <h3>Every element has to earn its place</h3>
+        <p>Removing unnecessary elements made the interface cleaner and easier to use.</p>
       </div>
       <div class="learned-card">
         <div class="learned-number">03</div>
-        <h4>Design for the User</h4>
-        <p>Every decision — from font size to button placement — should be driven by what makes the experience easier for the person using it.</p>
+        <h3>Let ease of use decide the details</h3>
+        <p>Every decision, from font size to button placement, should come from what makes the app easier for the person using it.</p>
       </div>
     </div>
   </div>

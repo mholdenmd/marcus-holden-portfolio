@@ -190,6 +190,8 @@
       .hamburger { display: flex; }
     }
   </style>
+  <link rel="stylesheet" href="sketch.css?v=11" />
+  <script src="sketch.js?v=11"></script>
 </head>
 <body>
 
@@ -214,7 +216,7 @@
     <a href="index.html#portfolio" class="back-link">← Back to Portfolio</a>
     <div class="project-category-tag">UX Design · AR / Immersive Experience</div>
     <h1>Pang<span>eoria</span></h1>
-    <div class="hero-oneliner">An immersive AR experience system for children and families at Ronald McDonald House Charities Atlanta — restoring a sense of normal childhood, dignity, and play during long medical stays.</div>
+    <div class="hero-oneliner">An immersive AR experience system for children and families at Ronald McDonald House Charities Atlanta, built to restore a sense of normal childhood, dignity, and play during long medical stays.</div>
     <div class="project-meta">
       <div class="meta-item">
         <div class="meta-label">Role</div>
@@ -247,13 +249,13 @@
     <div class="content-block-label">Overview</div>
     <div class="gold-rule"></div>
     <h2>Play as a Right, Not a Reward</h2>
-    <p>Pangeoria is a SCAD SERVE capstone project built in partnership with Ronald McDonald House Charities Atlanta (Peachtree Dunwoody location), designing three connected experiences for kids staying at the House during a sibling's or their own medical treatment:</p>
+    <p>Pangeoria is a SCAD SERVE capstone project built in partnership with Ronald McDonald House Charities Atlanta (Peachtree Dunwoody location). We designed three connected experiences for kids staying at the House during their own or a sibling's medical treatment:</p>
     <ul>
-      <li><strong>Pangeoria Explorer</strong> — a movement-based AR mobile app with floor-based daily quests</li>
-      <li><strong>Mother Oakeechee</strong> — a physical storytelling tree installation with a projected face and audio</li>
+      <li><strong>Pangeoria Explorer:</strong> a movement-based AR mobile app with floor-based daily quests</li>
+      <li><strong>Mother Oakeechee:</strong> a physical storytelling tree installation with a projected face and audio</li>
       <li><strong>An immersive projection room</strong></li>
     </ul>
-    <p>I served as UX Project Co-Lead alongside Chenice Taylor, leading research synthesis, UX strategy, persona work, the quest and reward system design, and process documentation.</p>
+    <p>I was UX Project Co-Lead alongside Chenice Taylor. I led research synthesis, UX strategy, persona work, the quest and reward system design, and process documentation.</p>
   </div>
 
   <!-- THE PROBLEM -->
@@ -261,7 +263,7 @@
     <div class="content-block-label">Context & Problem</div>
     <div class="gold-rule"></div>
     <h2>Bored, Isolated, and Full of Energy They Can't Spend</h2>
-    <p>Children staying at RMHC Atlanta face long, uncertain stays in an unfamiliar place. They're bored, cut off from friends, and — per our client contact Alissa Scherb — carrying pent-up physical energy with limited outlets to release it. The design goal was to restore a sense of normal childhood, dignity, and play inside a space built around medical logistics.</p>
+    <p>Children staying at RMHC Atlanta face long, uncertain stays in an unfamiliar place. They're bored and cut off from friends. Our client contact, Alissa Scherb, told us they also carry pent-up physical energy with limited outlets to release it. The design goal was to restore a sense of normal childhood, dignity, and play inside a space built around medical logistics.</p>
   </div>
 
   <!-- PERSONA -->
@@ -273,7 +275,7 @@
       <div class="persona-name">Leon</div>
       <div class="persona-age">Age 9–12 · Patient (not a sibling)</div>
       <blockquote>"I'm bored, and I miss my friends. I just want to feel like a normal kid again."</blockquote>
-      <div class="persona-note">Design boundary, noted honestly rather than glossed over: the movement-based AR mechanic assumes physical capability. This is a real scoping limitation of the current design, not an oversight.</div>
+      <div class="persona-note">Design boundary: the movement-based AR mechanic assumes physical capability. That's a scoping limit of the current design.</div>
     </div>
   </div>
 
@@ -281,11 +283,11 @@
   <div class="pivot-block">
     <div class="pivot-eyebrow">The Turning Point</div>
     <h2>From VR to Movement-Based AR</h2>
-    <p>Pangeoria was originally scoped around VR headsets. We pivoted to movement-based mobile AR — and this pivot is the strongest narrative beat of the case study.</p>
+    <p>Pangeoria was originally scoped around VR headsets. We pivoted to movement-based mobile AR for two reasons.</p>
     <div class="pivot-reasons">
       <div class="pivot-reason">
         <div class="pivot-reason-label">Client Input — Alissa Scherb</div>
-        <p>Kids at the House have pent-up energy that needs a physical outlet. A headset experience keeps them seated and still; it doesn't solve the actual problem we heard on site.</p>
+        <p>Kids at the House have pent-up energy that needs a physical outlet. A headset experience keeps them seated and still, so it doesn't solve the problem we heard on site.</p>
       </div>
       <div class="pivot-reason">
         <div class="pivot-reason-label">Team Reasoning — Dignity & Parity</div>
@@ -303,17 +305,17 @@
       <div class="pillar-card" style="--pillar-color: var(--p-teal);">
         <div class="pillar-number">01</div>
         <h4>Movement</h4>
-        <p>Physical activity as the core mechanic — quests exist to get kids up and moving, not sitting and tapping.</p>
+        <p>Physical activity is the core mechanic. Quests exist to get kids up and moving instead of sitting and tapping.</p>
       </div>
       <div class="pillar-card" style="--pillar-color: var(--p-gold);">
         <div class="pillar-number">02</div>
         <h4>Stealth Learning</h4>
-        <p>Daily subject-theme rotation embeds learning inside play, so it never feels like schoolwork disguised as a game.</p>
+        <p>A daily subject-theme rotation embeds learning inside play. The aim is that it never feels like schoolwork disguised as a game.</p>
       </div>
       <div class="pillar-card" style="--pillar-color: var(--p-plum);">
         <div class="pillar-number">03</div>
         <h4>Restored Experience</h4>
-        <p>Dignity as a design goal in itself — the point is feeling like a normal kid again, not just being entertained.</p>
+        <p>Dignity is a design goal in itself. The point is feeling like a normal kid again.</p>
       </div>
     </div>
   </div>
@@ -323,7 +325,7 @@
     <div class="content-block-label">The Solution</div>
     <div class="gold-rule"></div>
     <h2>Quest System, Rewards & the Hide-and-Seek Mechanic</h2>
-    <p>Quests are scoped to the first floor only, with a daily theme rotation rather than a floor-to-floor structure — keeping the experience simple to supervise and easy for staff to reset each day.</p>
+    <p>Quests are scoped to the first floor only, with a daily theme rotation instead of a floor-to-floor structure. That keeps the experience simple to supervise and easy for staff to reset each day.</p>
     <div class="feature-grid">
       <div class="feature-card">
         <h4>Daily Theme Rotation</h4>
@@ -331,7 +333,7 @@
       </div>
       <div class="feature-card">
         <h4>Scaling Difficulty</h4>
-        <p>Challenges get harder as kids progress, so returning players — often on long stays — keep finding something new to work toward.</p>
+        <p>Challenges get harder as kids progress, so returning players, often on long stays, keep finding something new to work toward.</p>
       </div>
       <div class="feature-card">
         <h4>Hide-and-Seek Mechanic</h4>
@@ -339,11 +341,11 @@
       </div>
       <div class="feature-card">
         <h4>Two-Track Rewards</h4>
-        <p>A free flower is always available so no kid leaves empty-handed, alongside diamonds earned through correct answers that can be spent in an in-app Shop on decorative pots for the flower.</p>
+        <p>A free flower is always available, so no kid leaves empty-handed. Correct answers also earn diamonds, which kids can spend in an in-app Shop on decorative pots for the flower.</p>
       </div>
       <div class="feature-card">
         <h4>Guide Character: Bob the Bobcat</h4>
-        <p>Bob is a pre-existing creature-partner asset from before I joined the project, which I repurposed as an in-app guide — leading kids to the day's quest location and giving the questing a story reason to exist, rather than just a checklist. The original vision was a full roster of creature partners; we scoped down to Bob alone for the demo.</p>
+        <p>Bob was a creature-partner asset from before I joined the project. I repurposed him as an in-app guide who leads kids to the day's quest location and gives the quests a story instead of a checklist. The original vision was a full roster of creature partners; we scoped down to Bob alone for the demo.</p>
       </div>
     </div>
     <p style="margin-top: 20px; font-size: 0.9rem; color: var(--silver-dim);">A desktop admin interface was scoped as a future stretch idea for House staff, not a current deliverable.</p>
@@ -358,7 +360,7 @@
     <div class="ecosystem-grid">
       <div class="ecosystem-card">
         <h4>Mother Oakeechee</h4>
-        <p>A physical storytelling tree installation. I contributed early concept input only — this was Cass's build.</p>
+        <p>A physical storytelling tree installation. I contributed early concept input only; this was Cass's build.</p>
         <div class="ecosystem-credit">Led by Cass Bailey</div>
       </div>
       <div class="ecosystem-card">
@@ -374,7 +376,7 @@
     <div class="content-block-label">Try It Yourself</div>
     <div class="gold-rule"></div>
     <h2>Live Interactive Prototype</h2>
-    <p>The clickable Figma prototype behind the screens above — the actual onboarding-through-quiz flow, not just static frames. Tap through it below.</p>
+    <p>This is the clickable Figma prototype, covering the full onboarding-through-quiz flow. Tap through it below.</p>
     <div class="prototype-embed-wrap">
       <div class="prototype-embed-frame">
         <iframe src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FDgUjBU7b1aO1EA5yhBdfjJ%2FUX-Pangeoria-Team-Project%3Fpage-id%3D1825%253A2626%26node-id%3D2069-1533%26p%3Df%26viewport%3D325%252C454%252C0.17%26t%3DYAaI08sNx8i4OLML-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26starting-point-node-id%3D2069%253A1916" allowfullscreen loading="lazy"></iframe>
@@ -390,7 +392,7 @@
     <div class="content-block-label">Prototype — Game Dev Team</div>
     <div class="gold-rule"></div>
     <h2>Early Builds & Test Captures</h2>
-    <p>In-progress captures from the Unity build itself, taken by the development team — screenshots and test renders rather than final polished shots, shown here in the same spirit of process honesty as the rest of this case study.</p>
+    <p>In-progress captures from the Unity build, taken by the development team. This was the first time the team had worked in Unity, so these are screenshots and test renders, not polished final shots.</p>
     <div class="gallery-grid">
       <div class="gallery-tile">
         <div class="gallery-item">
@@ -426,7 +428,7 @@
         <div class="gallery-item">
           <img src="pangeoria-companion-walkcycle.png" alt="In-engine walk-cycle test render of Bob the Bobcat, the in-app guide character" onclick="openLightbox(this.src)" />
         </div>
-        <div class="gallery-caption">Bob the Bobcat — walk-cycle test (in-engine)</div>
+        <div class="gallery-caption">Bob the Bobcat — walk-cycle test in Unity</div>
       </div>
     </div>
   </div>
@@ -436,11 +438,11 @@
     <div class="content-block-label">UX Design — UX Team</div>
     <div class="gold-rule"></div>
     <h2>Figma Prototype Flow</h2>
-    <p>These come from the UX team's Figma file rather than the game-dev build above — the designed hi-fi flow: onboarding, Bobby's introduction, the tutorial, the AR quiz loop, settings, and the reward shop.</p>
+    <p>These screens come from the UX team's Figma file, not the game-dev build above. They show the hi-fi flow: onboarding, Bobby's introduction, the tutorial, the AR quiz loop, settings, and the reward shop.</p>
     <div class="gallery-grid">
       <div class="gallery-tile">
         <div class="gallery-item">
-          <img src="pangeoria-figma-onboarding.png" alt="Onboarding screen asking the player's first name, filled in with the persona name Leon" onclick="openLightbox(this.src)" />
+          <img data-notes-zoom data-notes='[{"x": 306.0, "y": 240.3, "side": "r", "span": [293.2, 240.3, 306.0, 240.3], "a": [16.0, 169.0, 290.0, 362.9], "t": "card: auto layout\n24px between, 16px sides"}, {"x": 161.0, "y": 410.9, "side": "l", "a": [36.0, 355.6, 249.9, 111.3], "t": "field and button 60px tall\n20px apart"}, {"x": 47.7, "y": 240.3, "side": "l", "a": [47.7, 193.0, 226.7, 109.7], "t": "Unkempt Bold\n48 over 64, one text box"}, {"x": 286.0, "y": 443.8, "side": "r", "a": [36.0, 419.7, 249.9, 48.1], "t": "Buttons component\nlime #B1F21F, 15px corners"}]' src="pangeoria-figma-onboarding.png" alt="Onboarding screen asking the player's first name, filled in with the persona name Leon" onclick="openLightbox(this.src)" />
         </div>
         <div class="gallery-caption">Onboarding — name entry</div>
       </div>
@@ -470,7 +472,7 @@
       </div>
       <div class="gallery-tile">
         <div class="gallery-item">
-          <img src="pangeoria-figma-settings.png" alt="Settings screen with music, sound, captions, vibration, text size, brightness, high contrast mode, and boundary mode controls" onclick="openLightbox(this.src)" />
+          <img data-notes-zoom data-notes='[{"x": 320.2, "y": 257.4, "side": "r", "a": [16.8, 249.0, 303.5, 16.8], "t": "cards: auto layout\n20px between"}, {"x": 16.8, "y": 292.6, "side": "l", "span": [16.8, 292.6, 36.9, 292.6], "a": [16.8, 265.7, 303.5, 154.2], "t": "24px in, 20px top + bottom\n16px between rows"}, {"x": 160.1, "y": 468.6, "side": "r", "a": [113.2, 453.5, 190.3, 30.2], "t": "8px between buttons"}, {"x": 320.2, "y": 180.2, "side": "r", "a": [16.8, 156.8, 303.5, 92.2], "t": "gold gradient, 15px corners\n1.5px outline"}, {"x": 304.3, "y": 359.6, "side": "r", "a": [269.1, 349.6, 35.2, 20.1], "t": "toggles: pill track\n18px knob"}]' src="pangeoria-figma-settings.png" alt="Settings screen with music, sound, captions, vibration, text size, brightness, high contrast mode, and boundary mode controls" onclick="openLightbox(this.src)" />
         </div>
         <div class="gallery-caption">Settings — accessibility controls</div>
       </div>
@@ -481,7 +483,7 @@
         <div class="gallery-caption">The Shop — spending diamonds on pots</div>
       </div>
     </div>
-    <div class="honesty-note">The settings screen also surfaces real accessibility work not covered elsewhere in this case study: adjustable text size, brightness, high-contrast mode, closed captions, vibration toggles, and a boundary mode — concrete evidence of the "Restored Experience" pillar beyond the headline mechanics.</div>
+    <div class="honesty-note">The settings screen also covers accessibility: adjustable text size, brightness, high-contrast mode, closed captions, vibration toggles, and a boundary mode. These controls carry the Restored Experience pillar past the main mechanics.</div>
   </div>
 
   <!-- VISUAL IDENTITY -->
@@ -507,8 +509,8 @@
     <div class="content-block-label">Process</div>
     <div class="gold-rule"></div>
     <h2>Research & Documentation</h2>
-    <p>We conducted a site visit to RMHC Atlanta, capturing the conversation with Alissa Scherb via Otter.ai as our source of record. The 7-slide UX presentation arc moved through: What We Learned → The Problem → Who We're Designing For → Our Goals → From VR to AR → Our Solution → Prototype. A full process book was maintained in Dropbox Paper, with Marcus owning the UX sections and the roadmap.</p>
-    <div class="honesty-note">Attribution discipline: claims are sourced to what Alissa Scherb told us directly versus what the team reasoned independently, and open questions are labeled as gaps rather than smoothed over.</div>
+    <p>We visited RMHC Atlanta and recorded the conversation with Alissa Scherb in Otter.ai as our source of record. The 7-slide UX presentation moved through: What We Learned → The Problem → Who We're Designing For → Our Goals → From VR to AR → Our Solution → Prototype. The full process book lived in Dropbox Paper, and I owned its UX sections and the roadmap.</p>
+    <div class="honesty-note">Claims are traced either to what Alissa Scherb told us directly or to what the team reasoned on its own, and open questions are labeled as gaps.</div>
   </div>
 
   <!-- TOOLS -->
@@ -529,8 +531,8 @@
     <div class="content-block-label">Reflection</div>
     <div class="gold-rule"></div>
     <h2>Outcomes</h2>
-    <p>The stakeholders responded to the final presentation very positively, and there's strong consideration toward moving Pangeoria forward as a full project — though that decision hasn't been finalized yet.</p>
-    <p>Part of the pitch included a path to sustaining the project if RMHC decided to take it live: a cosmetics model for the reward flower, where kids (or their families) could purchase decorative pots and flower cosmetics beyond what's earned through gameplay, giving the project a way to fund its own continued development.</p>
+    <p>The stakeholders responded positively to the final presentation and are considering moving Pangeoria forward as a full project. That decision hasn't been finalized yet.</p>
+    <p>The pitch also included a way to sustain the project if RMHC decided to take it live: a cosmetics model for the reward flower. Kids or their families could buy decorative pots and flower cosmetics beyond what gameplay earns, which would help fund the project's continued development.</p>
   </div>
 
   <!-- CREDITS -->

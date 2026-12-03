@@ -37,7 +37,6 @@
     .project-hero-content { z-index: 2; max-width: 800px; }
     .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 28px; transition: gap 0.2s; }
     .back-link:hover { gap: 12px; }
-    .project-category-tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 5px 16px; margin-bottom: 20px; }
     .project-hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); color: var(--white); line-height: 1.05; margin-bottom: 20px; }
     .project-hero h1 span { color: var(--gold); }
     .project-meta { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 32px; }
@@ -115,7 +114,28 @@
       .nav-links.open { display: flex; }
       .hamburger { display: flex; }
     }
+
+    /* Case-study layout, shared with Villa Albertine and Hand to Hand */
+    .project-content h2 { text-wrap: balance; }
+    .content-block .lede { font-size: 1.15rem; color: var(--text); line-height: 1.75; margin-bottom: 20px; }
+    .figure { margin: 28px 0 0; }
+    .figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: #ffffff; cursor: zoom-in; }
+    .figure figcaption { font-size: 0.85rem; color: var(--silver-dim); margin-top: 12px; line-height: 1.6; }
+    .figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .figure-pair.quad { grid-template-columns: repeat(4, 1fr); }
+    .library-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; }
+    .library-point { background: var(--surface); border: 1px solid var(--line); padding: 22px 22px 20px; }
+    .library-point h3 { color: var(--gold); font-size: 1rem; margin-bottom: 8px; }
+    .library-point p { color: var(--silver); font-size: 0.9rem; line-height: 1.7; margin: 0; }
+    .learned-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 8px; }
+    @media (max-width: 900px) {
+      .library-points { grid-template-columns: 1fr; }
+
+    }
+    @media (max-width: 600px) { .figure-pair:not(.quad) { grid-template-columns: 1fr; } .figure-pair.quad { grid-template-columns: 1fr 1fr; } }
   </style>
+  <link rel="stylesheet" href="sketch.css?v=11" />
+  <script src="sketch.js?v=11"></script>
 </head>
 <body>
 
@@ -138,7 +158,6 @@
   <div class="hero-corner"></div>
   <div class="project-hero-content">
     <a href="index.html#portfolio" class="back-link">← Back to Portfolio</a>
-    <div class="project-category-tag">Drawing</div>
     <h1>One Point <span>Perspective</span></h1>
     <div class="project-meta">
       <div class="meta-item">
@@ -162,95 +181,85 @@
 </div>
 
 <div class="project-cover">
-  <img src="1-point_Final.jpeg" alt="One Point Perspective Final" onclick="openLightbox(this.src)" />
+  <img src="1-point_Final.jpeg" alt="One Point Perspective Final" width="4032" height="3024" onclick="openLightbox(this.src)" />
 </div>
 
 <div class="project-content">
 
   <div class="content-block">
-    <div class="content-block-label">Overview</div>
+    <h2>Personal objects, one vanishing point</h2>
     <div class="gold-rule"></div>
-    <h2>Project Overview</h2>
-    <p>This pencil drawing explores one point perspective — a foundational concept in art and design that teaches how objects relate to a single vanishing point on the horizon. The assignment challenged me to fill the composition with objects that hold personal meaning, viewed through the lens of a single perspective.</p>
-    <p>Beyond the technical requirements, this project was an exercise in understanding depth, scale, and spatial relationships — skills that directly inform how I approach layout and composition in my digital work today.</p>
-  </div>
-
-  <div class="content-block-label">Challenge & Response</div>
-  <div class="gold-rule"></div>
-  <div class="problem-solution">
-    <div class="ps-card problem">
-      <div class="ps-label">The Challenge</div>
-      <h3>What needed solving?</h3>
-      <p>Understanding one point perspective requires more than just drawing lines to a vanishing point — it means understanding how depth affects the perceived size of every object in a scene and how rendering adds dimension to flat lines.</p>
-    </div>
-    <div class="ps-card solution">
-      <div class="ps-label">The Approach</div>
-      <h3>How I approached it</h3>
-      <p>I chose objects meaningful to me personally and arranged them to demonstrate strong perspective depth. Through multiple versions and refinements, I developed a composition that felt both technically accurate and visually compelling.</p>
-    </div>
+    <p class="lede">This is a pencil drawing in one-point perspective, where the lines of depth all run back to a single vanishing point on the horizon. The assignment asked me to fill the composition with objects that mean something to me.</p>
+    <p>The project was practice in depth, scale, and spatial relationships. I use those same skills for layout and composition in my digital work.</p>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Process</div>
+    <h2>Getting the depth right</h2>
     <div class="gold-rule"></div>
-    <h2>My Design Process</h2>
-    <div class="process-timeline">
-      <div class="timeline-item">
-        <div class="timeline-number">01</div>
-        <div class="timeline-content">
-          <h4>Concept & Object Selection</h4>
-          <p>Selected a collection of objects with personal significance to fill the composition. Each object was chosen not just for meaning but for how it would contribute to the overall depth and visual interest of the scene.</p>
-        </div>
+    <div class="library-points">
+      <div class="library-point">
+        <h3>Making size shrink with depth</h3>
+        <p>Drawing lines to a vanishing point is only the start. I also had to work out how depth changes the apparent size of every object in the scene, and how rendering adds dimension to flat lines.</p>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-number">02</div>
-        <div class="timeline-content">
-          <h4>Establishing the Vanishing Point</h4>
-          <p>Mapped out the horizon line and single vanishing point before drawing anything else. All perspective lines were constructed from this point to ensure spatial accuracy throughout the composition.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-number">03</div>
-        <div class="timeline-content">
-          <h4>Sketching & Iteration</h4>
-          <p>Developed multiple versions of the composition, refining object placement, scale, and spatial relationships with each pass before committing to the final arrangement.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-number">04</div>
-        <div class="timeline-content">
-          <h4>Rendering & Final Details</h4>
-          <p>Applied shading and rendering techniques to add depth, volume, and dimension to the objects. Rendering transformed flat line work into a three-dimensional scene with weight and presence.</p>
-        </div>
+      <div class="library-point">
+        <h3>Personal objects, refined over three versions</h3>
+        <p>I chose objects that mean something to me and arranged them to show strong depth. Over three versions I refined the composition until it felt technically accurate and visually compelling.</p>
       </div>
     </div>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Gallery</div>
+    <h2>From vanishing point to final shading</h2>
     <div class="gold-rule"></div>
-    <h2>Project Versions</h2>
-    <p>Three versions were developed before arriving at the final composition, each refining the perspective accuracy, object selection, and rendering quality.</p>
-    <div class="gallery-grid">
-  <div class="gallery-item">
-    <img src="1-point_V1.jpeg" alt="One Point Perspective Version 1" onclick="openLightbox(this.src)" />
-  </div>
-  <div class="gallery-item">
-    <img src="1-point_V2.jpeg" alt="One Point Perspective Version 2" onclick="openLightbox(this.src)" />
-  </div>
-  <div class="gallery-item">
-    <img src="1-point_V3.jpeg" alt="One Point Perspective Version 3" onclick="openLightbox(this.src)" />
-  </div>
-  <div class="gallery-item">
-    <img src="1-point_Final.jpeg" alt="One Point Perspective Final" onclick="openLightbox(this.src)" />
-  </div>
-</div>
+        <div class="library-points">
+      <div class="library-point">
+        <h3>Choosing the objects</h3>
+        <p>I picked objects with personal meaning to fill the composition. I also chose each one for what it added to the depth and visual interest of the scene.</p>
+      </div>
+      <div class="library-point">
+        <h3>Establishing the Vanishing Point</h3>
+        <p>I set the horizon line and the vanishing point before drawing anything else. Every perspective line runs from that point, so the space stays accurate across the whole composition.</p>
+      </div>
+      <div class="library-point">
+        <h3>Sketching & Iteration</h3>
+        <p>I worked through three versions, adjusting object placement, scale, and spatial relationships each time before settling on the final arrangement.</p>
+      </div>
+      <div class="library-point">
+        <h3>Rendering & Final Details</h3>
+        <p>I shaded and rendered the objects to give them depth and volume. The shading turned flat line work into a three-dimensional scene with weight.</p>
+      </div>
+    </div>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Tools & Technologies</div>
+    <h2>Three versions, then the final</h2>
     <div class="gold-rule"></div>
+    <p>Each version tightened the perspective, the choice of objects, and the rendering. The fourth image is the finished drawing.</p>
+    <div class="figure-pair">
+        <figure class="figure">
+          <img src="1-point_V1.jpeg" alt="One Point Perspective Version 1" width="4032" height="3024" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>One-point perspective drawing, version 1</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="1-point_V2.jpeg" alt="One Point Perspective Version 2" width="4032" height="3024" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>One-point perspective drawing, version 2</figcaption>
+        </figure>
+    </div>
+    <div class="figure-pair">
+        <figure class="figure">
+          <img src="1-point_V3.jpeg" alt="One Point Perspective Version 3" width="4032" height="3024" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>One-point perspective drawing, version 3</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="1-point_Final.jpeg" alt="One Point Perspective Final" width="4032" height="3024" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>One-point perspective drawing, final version</figcaption>
+        </figure>
+    </div>
+  </div>
+
+  <div class="content-block">
     <h2>Built With</h2>
+    <div class="gold-rule"></div>
     <div class="tools-grid">
       <span class="tool-tag">Pencil</span>
       <span class="tool-tag">One Point Perspective</span>
@@ -262,24 +271,23 @@
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Reflection</div>
-    <div class="gold-rule"></div>
     <h2>What I Learned</h2>
+    <div class="gold-rule"></div>
     <div class="learned-grid">
       <div class="learned-card">
         <div class="learned-number">01</div>
-        <h4>Perspective Is Everything</h4>
-        <p>Understanding how a single point controls the entire spatial logic of a composition changed how I think about layout — in drawing and in digital design.</p>
+        <h3>One point sets the whole space</h3>
+        <p>Seeing one point control the spatial logic of a whole composition changed how I think about layout, in drawing and in digital design.</p>
       </div>
       <div class="learned-card">
         <div class="learned-number">02</div>
-        <h4>Rendering Creates Depth</h4>
-        <p>Shading and rendering aren't just finishing touches — they're what make a flat drawing feel like it exists in three dimensions. The same principle applies to UI design with shadows and layers.</p>
+        <h3>Rendering Creates Depth</h3>
+        <p>Shading and rendering are what make a flat drawing feel three-dimensional. Shadows and layers do the same job in UI design.</p>
       </div>
       <div class="learned-card">
         <div class="learned-number">03</div>
-        <h4>Traditional Skills Inform Digital Work</h4>
-        <p>Learning perspective through pencil and paper built a foundation that makes digital composition more intuitive. The fundamentals never go out of style.</p>
+        <h3>Pencil fundamentals carry into digital work</h3>
+        <p>Learning perspective with pencil and paper gave me a foundation that makes digital composition more intuitive.</p>
       </div>
     </div>
   </div>

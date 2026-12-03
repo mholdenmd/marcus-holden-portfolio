@@ -6,13 +6,13 @@
   <link href="https://fonts.cdnfonts.com/css/nexa" rel="stylesheet">
   <title>Marcus Holden | Portfolio</title>
   <link rel="stylesheet" href="theme.css" />
+  <script>
+    // Coming home from a crumpled project page (or waiting behind one): show the page as it already stands, no intro
+    if (location.search.includes('still') || sessionStorage.getItem('skStill')) { sessionStorage.removeItem('skStill'); document.documentElement.classList.add('still'); }
+    // As the hidden copy behind a project page, drop its own scrollbar so it lines up with the real page
+    if (location.search.includes('still')) document.documentElement.style.scrollbarWidth = 'none';
+  </script>
   <style>
-    :root {
-      /* Dream → Reality: deep black lifting into brushed graphite, gold as the constant spark */
-      --dream-deep: #050506;
-      --dream-mid: #0e0e10;
-      --dream-glow: #8a8e96;
-    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { font-family: 'Nexa', sans-serif; font-weight: 400; background: var(--bg); color: var(--text); }
@@ -31,55 +31,51 @@
     .nav-links a:hover { color: var(--gold); }
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
 
+    /* Blueprint graph paper: one sheet under the hero and About, so the sketch and the sketchbook share it */
+    .blueprint {
+      background:
+        linear-gradient(rgba(140,180,225,0.13) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, rgba(140,180,225,0.13) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(rgba(140,180,225,0.08) 1px, transparent 1px) 0 0 / 160px 160px,
+        linear-gradient(90deg, rgba(140,180,225,0.08) 1px, transparent 1px) 0 0 / 160px 160px,
+        linear-gradient(170deg, #12253b 0%, #0c1a2b 45%, #0a1624 100%);
+    }
     #home {
       min-height: 100vh;
-      background: linear-gradient(155deg, var(--dream-deep) 0%, var(--dream-mid) 40%, #18181b 75%, #26272b 100%);
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden; padding-top: 80px;
     }
     #home::before { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%; border: 1px solid rgba(196,199,204,0.1); top: -150px; right: -200px; }
     #home::after { content: ''; position: absolute; width: 450px; height: 450px; border-radius: 50%; border: 1px solid rgba(196,199,204,0.07); bottom: -100px; left: -120px; }
-    /* Starfield: scattered "ideas" — the dream. Same field reused (dimmer) in Contact as "a new idea starts here" */
-    .starfield { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
-    .star { position: absolute; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 6px 1px rgba(240,192,64,0.65); animation: twinkle 4s ease-in-out infinite; }
-    @keyframes twinkle { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.85; } }
-    .hero-wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 90px; z-index: 2; display: block; }
     /* Hero: the name (the dream) beside the finished work (the reality) */
     .hero-inner { position: relative; z-index: 3; width: 100%; max-width: 1240px; margin: 0 auto; padding: 48px 48px 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
     .hero-name { font-size: clamp(2.75rem, 5.6vw, 5.25rem); color: var(--silver); line-height: 1.02; letter-spacing: -0.01em; margin-bottom: 20px; }
     .hero-name .highlight { color: var(--gold); }
     .hero-subtitle { font-size: clamp(0.78rem, 1.2vw, 0.85rem); color: var(--silver-dim); letter-spacing: 0.14em; line-height: 1.8; text-transform: uppercase; text-wrap: balance; margin-bottom: 18px; }
     .hero-slogan { font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--gold-light); font-style: italic; margin-bottom: 40px; opacity: 0.92; }
-    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-btns { display: flex; gap: 22px; flex-wrap: wrap; }
 
-    .hero-feature { display: block; text-decoration: none; color: inherit; }
-    .hero-frame { position: relative; }
-    .hero-frame::before, .hero-frame::after { content: ''; position: absolute; width: 72px; height: 72px; pointer-events: none; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-    .hero-frame::before { top: -14px; left: -14px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
-    .hero-frame::after { bottom: -14px; right: -14px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
-    .hero-shot { aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy); box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.7); }
-    .hero-shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-    .hero-feature:hover .hero-shot img { transform: scale(1.03); }
-    .hero-feature:hover .hero-frame::before { transform: translate(-4px, -4px); }
-    .hero-feature:hover .hero-frame::after { transform: translate(4px, 4px); }
-    .hero-caption { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: 28px; }
-    .hero-caption-meta { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin-bottom: 6px; }
-    .hero-caption-title { font-size: 1.35rem; font-weight: bold; color: var(--text); }
-    .hero-caption-cta { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); white-space: nowrap; padding-bottom: 3px; border-bottom: 1px solid rgba(240,192,64,0.4); transition: border-color 0.2s; }
-    .hero-feature:hover .hero-caption-cta { border-color: var(--gold-light); }
-    .hero-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
-    .hero-thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line-strong); opacity: 0.78; transition: opacity 0.3s, border-color 0.3s; }
-    .hero-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-thumb:hover { opacity: 1; border-color: var(--gold); }
-    .hero-feature:focus-visible, .hero-thumb:focus-visible, .portfolio-card:focus-visible, .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
+    /* Sketch to screen: a rough pencil sketch draws in, straightens into clean silver lines, then fills in as a finished screen */
+    .hero-sketch { width: 100%; height: auto; display: block; overflow: visible; }
+    .hero-sketch .sk-lines { transform-origin: 50% 50%; transform: rotate(-2deg); transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+    .hero-sketch .sk-ln { fill: none; stroke: #8a8e96; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: sk-draw 1.1s cubic-bezier(.6,0,.2,1) var(--d) forwards; transition: stroke 1.2s ease, stroke-width 1.2s ease; }
+    .hero-sketch .sk-note { stroke: var(--gold-light); stroke-width: 2; transition: opacity .6s ease; }
+    .hero-sketch .sk-fill { opacity: 0; }
+    .hero-sketch .sk-bg { fill: var(--navy-mid); }
+    .hero-sketch .sk-gold { fill: var(--gold); }
+    .hero-sketch .sk-panel { fill: var(--navy-light); }
+    .hero-sketch .sk-card { fill: var(--surface-raised); }
+    .hero-sketch .sk-soft { fill: var(--silver-dim); }
+    .hero-sketch.refined .sk-lines { transform: none; }
+    .hero-sketch.refined .sk-ln { stroke: var(--silver); stroke-width: 1.5; }
+    .hero-sketch.refined .sk-note { opacity: 0; }
+    .hero-sketch.finished .sk-fill { animation: sk-fade .7s ease var(--d, 0s) forwards; }
+    @keyframes sk-draw { to { stroke-dashoffset: 0; } }
+    @keyframes sk-fade { to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      .hero-shot img, .hero-frame::before, .hero-frame::after { transition: none; }
-      .hero-feature:hover .hero-shot img, .hero-feature:hover .hero-frame::before, .hero-feature:hover .hero-frame::after { transform: none; }
+      .hero-sketch .sk-ln { animation: none; stroke-dashoffset: 0; }
+      .hero-sketch .sk-lines, .hero-sketch .sk-ln { transition: none; }
     }
-    .btn-primary { background: var(--gold); color: var(--navy); padding: 14px 36px; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: bold; text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block; }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-    .btn-outline { border: 1.5px solid var(--gold); color: var(--gold); padding: 14px 36px; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; display: inline-block; }
-    .btn-outline:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
 
     section { padding: 100px 48px; }
     .section-header { text-align: center; margin-bottom: 64px; }
@@ -87,60 +83,134 @@
     .section-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--text); line-height: 1.15; margin-bottom: 16px; }
     .section-rule { width: 50px; height: 2px; background: var(--gold); margin: 0 auto; }
 
-    #about { background: var(--surface); }
+    /* Sketchbook page: a taped print drops onto the blueprint, then each skill gets circled by hand */
     .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 72px; max-width: 1100px; margin: 0 auto; align-items: center; }
-    .about-img-wrap { position: relative; }
-    .about-img-wrap::before { content: ''; position: absolute; inset: -34px; background: radial-gradient(circle, rgba(196,199,204,0.1), transparent 70%); z-index: 0; }
-    .about-img-box { width: 100%; aspect-ratio: 3/4; background: var(--navy-mid); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-    .about-img-box::after { content: ''; position: absolute; bottom: -14px; right: -14px; width: 100%; height: 100%; border: 2px solid var(--gold); z-index: 0; pointer-events: none; }
-    .about-img-initials { font-size: 5rem; font-family: 'Georgia', serif; color: rgba(218,165,32,0.35); font-weight: bold; position: relative; z-index: 1; }
-    .about-text .eyebrow { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .about-print { position: relative; background: #ececee; padding: 14px 14px 56px; transform: rotate(-3deg); box-shadow: 0 24px 48px -16px rgba(0,0,0,0.7); }
+    .about-print img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; display: block; }
+    .about-print-name { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; color: #26272b; font-size: 0.95rem; }
+    .about-tape { position: absolute; width: 110px; height: 30px; background: rgba(218,165,32,0.55); top: -14px; left: 50%; transform: translateX(-50%) rotate(4deg); }
+    .about-img-wrap.in-view .about-print { animation: print-drop 0.9s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes print-drop { from { opacity: 0; transform: rotate(-9deg) translateY(-40px); } to { opacity: 1; transform: rotate(-3deg); } }
     .about-text h2 { font-size: 2.2rem; color: var(--text); margin-bottom: 10px; line-height: 1.2; }
-    .about-slogan { font-size: 1.05rem; color: var(--gold); font-style: italic; margin-bottom: 22px; border-left: 3px solid var(--gold); padding-left: 14px; }
+    .about-slogan { font-size: 1.05rem; color: var(--gold); font-style: italic; margin-bottom: 22px; }
     .about-text p { color: var(--silver); line-height: 1.85; margin-bottom: 18px; }
-    .about-skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-    .skill-tag { background: var(--surface-raised); border: 1px solid var(--line); color: var(--silver); padding: 7px 16px; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .about-skills { display: flex; flex-wrap: wrap; gap: 22px 30px; margin-top: 30px; list-style: none; }
+    .skill-tag { position: relative; padding: 12px 22px; color: var(--text); font-size: 1.1rem; }
+    .skill-tag svg { position: absolute; inset: -8px -12px; width: calc(100% + 24px); height: calc(100% + 16px); overflow: visible; transform: rotate(var(--tilt, -2deg)); filter: url(#pencil); }
+    .skill-tag path { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .skill-tag .pass-1 { stroke-width: 1.2; }
+    .skill-tag .pass-2 { stroke-width: 0.8; opacity: 0.6; }
+    .skill-tag:nth-child(3n+2) { --tilt: 2deg; }
+    .skill-tag:nth-child(3n) { --tilt: -4deg; }
+    .about-text.in-view .skill-tag .pass-1 { animation: circle-draw 0.8s cubic-bezier(.5,0,.3,1) var(--d) forwards; }
+    .about-text.in-view .skill-tag .pass-2 { animation: circle-draw 0.6s cubic-bezier(.5,0,.3,1) calc(var(--d) + 0.55s) forwards; }
+    @keyframes circle-draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .about-img-wrap.in-view .about-print, .about-text.in-view .skill-tag path { animation: none; }
+      .skill-tag path { stroke-dashoffset: 0; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
 
-    /* Blueprint grid: the idea now has structure — reality is precise, built, engineered */
-    #portfolio { background: var(--bg); background-image: linear-gradient(rgba(196,199,204,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(196,199,204,0.045) 1px, transparent 1px); background-size: 44px 44px; }
-    .portfolio-tabs { display: flex; justify-content: center; margin-bottom: 56px; flex-wrap: wrap; gap: 4px; }
-    .tab-btn { padding: 12px 28px; background: none; border: 1.5px solid var(--line-strong); color: var(--silver); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
-    .tab-btn:hover { border-color: var(--silver); color: var(--text); }
-    .tab-btn.active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
-    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
-    .portfolio-card { display: block; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
-    .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,0.55); border-color: var(--line-strong); }
-    .card-img { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; }
-    .card-accent-1 .card-img { background: linear-gradient(135deg, #0a0a0b, #232327); }
-    .card-accent-2 .card-img { background: linear-gradient(135deg, #141416, #1d1d20); }
-    .card-accent-3 .card-img { background: linear-gradient(135deg, #101012, #26272b); }
-    .card-accent-4 .card-img { background: linear-gradient(135deg, #0a0a0b, #2a2b2f); }
-    .card-img-icon { width: 56px; height: 56px; border: 1.5px solid rgba(218,165,32,0.4); display: flex; align-items: center; justify-content: center; color: rgba(218,165,32,0.6); font-size: 1.4rem; }
-    .card-body { padding: 22px 24px; border-top: 2px solid var(--gold); }
-    .card-category { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-    .card-title { font-size: 1.05rem; color: var(--text); margin-bottom: 8px; }
-    .card-desc { font-size: 0.85rem; color: var(--silver-dim); line-height: 1.6; }
+    /* Portfolio: a pin-up wall on the same blueprint sheet. Prints get taped up, snap off on filter, scan from sketch to final on hover. */
+    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 64px; list-style: none; }
+    .filters button { position: relative; background: none; border: 0; color: var(--silver); font: inherit; font-size: 1rem; padding: 12px 18px; min-height: 44px; cursor: pointer; }
+    .filters button:hover, .filters button[aria-pressed="true"] { color: var(--text); }
+    .filters button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+    .filters svg { position: absolute; inset: -4px -8px; width: calc(100% + 16px); height: calc(100% + 8px); overflow: visible; filter: url(#pencil); pointer-events: none; }
+    .filters path { fill: none; stroke: var(--gold); stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s cubic-bezier(.5,0,.3,1); }
+    .filters button[aria-pressed="true"] path { stroke-dashoffset: 0; }
+    #portfolio { overflow-x: clip; }
+    .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; max-width: 1200px; margin: 0 auto; }
+    .wall.pending .slot { visibility: hidden; }
+    .slot { position: relative; transform: rotate(var(--r)); }
+    .slot:nth-child(3n+1) { --r: -2deg; --fall: -14deg; } .slot:nth-child(3n+2) { --r: 1.5deg; --fall: 12deg; } .slot:nth-child(3n) { --r: -1deg; --fall: -8deg; }
+    .print { display: block; color: inherit; text-decoration: none; background: #ececee; padding: 12px 12px 18px; box-shadow: 0 18px 36px -14px rgba(0,0,0,.75); transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
+    .print:hover, .print:focus-visible { transform: translateY(-6px); box-shadow: 0 28px 48px -16px rgba(0,0,0,.85); outline: none; }
+    .print:focus-visible { box-shadow: 0 0 0 3px var(--gold-light); }
+    .print .card-body { padding-top: 14px; }
+    .print .card-category { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #6e510e; margin-bottom: 6px; }
+    .print .card-title { font-size: 1.05rem; color: #141416; margin-bottom: 8px; }
+    .print .card-desc { font-size: 0.85rem; color: #3a3b40; line-height: 1.6; }
+    .tape { position: absolute; top: 4px; width: 62px; height: 20px; background: rgba(218,165,32,.6); z-index: 2; pointer-events: none; }
+    .tape.l { left: -12px; transform: rotate(-38deg); transform-origin: left center; }
+    .tape.r { right: -12px; transform: rotate(38deg); transform-origin: right center; }
+    .media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0b1726; }
+    .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .media .sketch { filter: url(#edges); mix-blend-mode: screen; opacity: .85; }
+    .media .final { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.65,0,.35,1); }
+    .media .edge { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--gold); opacity: 0; }
+    .print:hover .final, .print:focus-visible .final, .print.shown .final { clip-path: inset(0 0 0 0); }
+    .print:hover .edge, .print:focus-visible .edge, .print.shown .edge { animation: edge .9s cubic-bezier(.65,0,.35,1) forwards; }
+    @keyframes edge { 0% { opacity: 1; left: 0; } 95% { opacity: 1; } 100% { opacity: 0; left: 100%; } }
+    .slot.up .print { animation: pin-up .6s cubic-bezier(.2,.8,.3,1) calc(var(--i) * .12s) backwards; }
+    .slot.up .tape.l { animation: tape-l .25s ease-out calc(var(--i) * .12s + .5s) backwards; }
+    .slot.up .tape.r { animation: tape-r .25s ease-out calc(var(--i) * .12s + .65s) backwards; }
+    @keyframes pin-up { 0% { opacity: 0; transform: translateY(-70px) rotate(calc(var(--r) * -3)) scale(1.07); box-shadow: 0 60px 70px -20px rgba(0,0,0,.6); } 70% { opacity: 1; transform: translateY(3px) scale(.995); } 100% { transform: none; } }
+    @keyframes tape-l { from { transform: rotate(-38deg) scaleX(0); } }
+    @keyframes tape-r { from { transform: rotate(38deg) scaleX(0); } }
+    .slot.off .tape, .slot.pulled .tape { animation: tape-rip .18s ease-in calc(var(--i, 0) * .05s) forwards; }
+    .slot.off .print { animation: snap-off .5s cubic-bezier(.5,0,.8,.4) calc(var(--i) * .05s + .08s) forwards; }
+    @keyframes tape-rip { to { opacity: 0; translate: 0 -10px; } }
+    @keyframes snap-off { 15% { transform: translateY(-8px) rotate(calc(var(--fall) * -.15)); } 100% { opacity: 0; transform: translateY(160px) rotate(var(--fall)); } }
+    /* Clicked print: pulled off the wall toward the viewer, then the blueprint takes over the screen */
+    .pull-card { position: fixed; z-index: 300; margin: 0; pointer-events: none; transform-origin: center; }
+    .pull-cover { position: fixed; inset: 0; z-index: 301; opacity: 0; pointer-events: none; }
+    @media (max-width: 900px) { .wall { grid-template-columns: 1fr; max-width: 520px; } .filters { gap: 4px 2px; } .filters button { padding: 12px 12px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .filters path, .print, .media .final { transition: none; }
+      .slot .print, .slot .tape { animation: none !important; }
+      .media .final { clip-path: none; } .media .edge { display: none; }
+    }
 
-    #contact { background: var(--surface); color: var(--text); position: relative; overflow: hidden; }
-    #contact .starfield .star { animation-duration: 5s; }
-    #contact .section-header, #contact .contact-wrap { position: relative; z-index: 2; }
-    #contact .section-title { color: var(--text); }
-    .contact-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; max-width: 1100px; margin: 0 auto; align-items: start; }
+    /* Contact: a fresh sheet taped to the blueprint. Fields are pencil lines that straighten into gold when you write on them. */
+    #contact { color: var(--text); overflow-x: clip; }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; max-width: 1100px; margin: 0 auto; align-items: start; }
     .contact-info h3 { font-size: 1.5rem; color: var(--gold); margin-bottom: 6px; }
     .contact-slogan { font-style: italic; color: var(--silver-dim); font-size: 0.92rem; margin-bottom: 22px; }
-    .contact-info p { color: var(--silver); line-height: 1.8; margin-bottom: 32px; }
-    .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-    .contact-icon { width: 40px; height: 40px; background: rgba(218,165,32,0.1); border: 1px solid rgba(218,165,32,0.3); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1rem; flex-shrink: 0; }
-    .contact-detail-text { font-size: 0.9rem; color: var(--silver); }
-    .contact-detail-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
-    form { display: flex; flex-direction: column; gap: 18px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    form input, form textarea { width: 100%; padding: 14px 18px; background: var(--bg); border: 1px solid var(--line-strong); color: var(--text); font-family: 'Nexa', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
-    form input::placeholder, form textarea::placeholder { color: #8a8e95; }
-    form input:focus, form textarea:focus { border-color: var(--gold); }
-    form textarea { resize: vertical; min-height: 130px; }
-    form button { background: var(--gold); color: var(--navy); border: none; padding: 16px 40px; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: bold; cursor: pointer; transition: background 0.2s, transform 0.2s; align-self: flex-start; }
-    form button:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .contact-info p { color: var(--silver); line-height: 1.8; margin-bottom: 28px; }
+    .contact-details { list-style: none; display: grid; gap: 16px; }
+    .contact-detail-label { display: block; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+    .contact-details a, .contact-details .v { color: var(--text); font-size: 0.95rem; text-decoration: none; }
+    .contact-details a:hover { color: var(--gold-light); text-decoration: underline; }
+    .contact-details a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    .contact-stage.reveal { opacity: 1; transform: none; }
+    .contact-sheet { position: relative; background: #ececee; color: #141416; padding: 40px 36px 36px; transform: rotate(-1deg); box-shadow: 0 24px 48px -16px rgba(0,0,0,.75); }
+    .contact-stage:not(.in-view) .contact-sheet { visibility: hidden; }
+    .contact-stage.in-view .contact-sheet { animation: sheet-pin .7s cubic-bezier(.2,.8,.3,1) both; }
+    .contact-stage.in-view .tape.l { animation: tape-l .25s ease-out .55s backwards; }
+    .contact-stage.in-view .tape.r { animation: tape-r .25s ease-out .7s backwards; }
+    @keyframes sheet-pin { 0% { opacity: 0; transform: translateY(-70px) rotate(3deg) scale(1.06); } 70% { opacity: 1; transform: translateY(3px) rotate(-1deg); } 100% { transform: rotate(-1deg); } }
+    .contact-sheet .tape { width: 70px; height: 22px; } .contact-sheet .tape.l { left: -14px; } .contact-sheet .tape.r { right: -14px; }
+    .contact-stage { display: grid; }
+    .contact-stage > .contact-sheet { grid-area: 1 / 1; align-self: start; }
+    .contact-sheet[hidden] { display: none; }
+    .contact-stage.in-view .contact-sheet.off { animation: sheet-off .55s cubic-bezier(.5,0,.8,.4) forwards; }
+    .contact-stage .contact-sheet.off .tape { animation: tape-rip .18s ease-in forwards; }
+    @keyframes sheet-off { 15% { transform: translateY(-8px) rotate(1deg); } 100% { opacity: 0; transform: translateY(180px) rotate(-12deg); } }
+    .contact-sheet { scroll-margin-top: 110px; }
+    .fold-scene { position: fixed; inset: 0; z-index: 300; pointer-events: none; perspective: 1800px; }
+    .fold-scene .fz { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+    .fold-scene .face { backface-visibility: hidden; overflow: hidden; background: #ececee; }
+    .fold-scene .face.back { background: #d9dadd; }
+    .fold-scene .face.keel { backface-visibility: visible; background: #e3e4e7; }
+    .contact-sent h3 { font-size: 1.5rem; color: #141416; margin-bottom: 12px; outline: none; }
+    .contact-sent p { color: #3a3b40; line-height: 1.7; margin-bottom: 14px; }
+    .contact-sent a { color: #141416; }
+    .contact-sent button:focus-visible, .contact-sent a:focus-visible { outline: 2px solid #141416; outline-offset: 3px; }
+    form { display: grid; gap: 22px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    form label { display: block; font-size: 0.8rem; color: #3a3b40; margin-bottom: 6px; }
+    form input, form textarea { width: 100%; padding: 8px 8px 10px; border: 0; color: #141416; font-family: 'Nexa', sans-serif; font-size: 0.95rem; outline: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3 C60 1 110 5 170 3 S280 1 330 4 S385 2 399 3' fill='none' stroke='%238a8e96' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% 6px no-repeat,
+                  linear-gradient(#b8860b, #b8860b) bottom left / 0 2px no-repeat;
+      transition: background-size .5s cubic-bezier(.65,0,.35,1); }
+    form input:focus, form textarea:focus { background-size: 100% 0, 100% 2px; }
+    form textarea { resize: vertical; min-height: 120px; }
+    @media (prefers-reduced-motion: reduce) {
+      .contact-stage .contact-sheet, .contact-stage .tape { animation: none !important; }
+      .contact-stage .contact-sheet { visibility: visible; }
+      form input, form textarea { transition: none; }
+    }
 
     footer { background: #050506; padding: 36px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(218,165,32,0.2); flex-wrap: wrap; gap: 16px; }
     .footer-logo { font-size: 1.1rem; font-weight: bold; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 4px; }
@@ -154,9 +224,27 @@
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.in-view { opacity: 1; transform: translateY(0); }
 
-    .scroll-top { position: fixed; bottom: 32px; right: 32px; width: 46px; height: 46px; background: var(--gold); color: var(--navy); border: none; cursor: pointer; font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s, transform 0.2s; z-index: 99; }
+    /* Buttons are sticky notes: gold for the main action, pale blueprint-blue for the second. Hover peels one up; a press sticks it flat. */
+    .note { position: relative; display: inline-flex; align-items: center; justify-content: center; text-align: center; min-width: 148px; min-height: 96px; padding: 26px 22px 22px;
+      background: linear-gradient(rgba(0,0,0,.06), rgba(0,0,0,0) 16px), linear-gradient(160deg, #f6d36a 0%, #efc44c 70%, #e4b63c 100%);
+      color: #141416; font: bold .82rem/1.25 'Nexa', sans-serif; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 0; cursor: pointer;
+      transform: rotate(var(--r, -2deg)); box-shadow: 0 1px 1px rgba(0,0,0,.25), 6px 14px 14px -10px rgba(0,0,0,.65);
+      transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; }
+    .note::after { content: ''; position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; background: linear-gradient(135deg, rgba(255,255,255,0) 50%, rgba(0,0,0,.12) 50%, rgba(0,0,0,.04)); }
+    .note:hover { transform: rotate(calc(var(--r, -2deg) * .3)) translateY(-4px); box-shadow: 0 1px 1px rgba(0,0,0,.25), 10px 22px 18px -10px rgba(0,0,0,.6); }
+    .note:active { transform: rotate(var(--r, -2deg)) translateY(1px); box-shadow: 0 1px 1px rgba(0,0,0,.25); }
+    .note:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 5px; }
+    .contact-sheet .note:focus-visible { outline-color: #141416; }
+    .note.alt { --r: 2.5deg; background: linear-gradient(rgba(0,0,0,.06), rgba(0,0,0,0) 16px), linear-gradient(160deg, #dfe8f3 0%, #cddbea 70%, #c0d0e2 100%); }
+    .note.small { min-width: 0; min-height: 0; width: 56px; height: 56px; padding: 0; font-size: 1.2rem; --r: 4deg; }
+    form .note { justify-self: start; }
+    .contact-sent .note { margin-top: 10px; }
+    .contact-sent a:focus-visible { outline: 2px solid #141416; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .note { transition: none; } }
+    .scroll-top { position: fixed; bottom: 32px; right: 32px; opacity: 0; transition: opacity .3s, transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; z-index: 99; }
+    .scroll-top { translate: 0 calc(-1 * var(--lift, 0px)); }
+    .scroll-top:not(.visible) { pointer-events: none; }
     .scroll-top.visible { opacity: 1; }
-    .scroll-top:hover { transform: translateY(-3px); }
 
     @media (max-width: 900px) {
       nav { padding: 0 24px; }
@@ -175,13 +263,6 @@
       .hero-inner { gap: 28px; }
       .hero-subtitle { margin-bottom: 12px; }
       .hero-btns { gap: 12px; }
-      .hero-btns a { padding: 13px 22px; }
-      .hero-frame::before, .hero-frame::after { width: 44px; height: 44px; }
-      .hero-frame::before { top: -10px; left: -10px; }
-      .hero-frame::after { bottom: -10px; right: -10px; }
-      .hero-caption { margin-top: 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
-      .hero-caption-title { font-size: 1.15rem; }
-      .hero-more { display: none; }
       .nav-links { display: none; flex-direction: column; position: fixed; top: 80px; left: 0; right: 0; background: var(--bg); padding: 24px 32px; gap: 20px; border-bottom: 2px solid var(--gold); z-index: 99; }
       .nav-links.open { display: flex; }
       .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
@@ -206,180 +287,167 @@
   </div>
 </nav>
 
+<div class="blueprint">
 <section id="home">
-  <div class="starfield" id="heroStarfield"></div>
   <div class="hero-inner">
     <div class="hero-intro">
       <h1 class="hero-name">Marcus <span class="highlight">Holden</span></h1>
       <div class="hero-subtitle">UX Experience Designer &nbsp;·&nbsp; Digital Artist &nbsp;·&nbsp; Illustrator</div>
       <div class="hero-slogan">"Designing Experiences That Actually Work."</div>
       <div class="hero-btns">
-        <a href="#portfolio" class="btn-primary">View My Work</a>
-        <a href="#contact" class="btn-outline">Get In Touch</a>
+        <a href="#portfolio" class="note">View My Work</a>
+        <a href="#contact" class="note alt">Get In Touch</a>
       </div>
     </div>
-    <div class="hero-work">
-      <a class="hero-feature" href="project-hand-to-hand.html">
-        <div class="hero-frame">
-          <div class="hero-shot">
-            <img src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand on Mac: a team orbit with the hand-off panel open" width="1512" height="993" style="object-position: center top; background: #ffffff;" fetchpriority="high" />
-          </div>
-        </div>
-        <div class="hero-caption">
-          <div>
-            <div class="hero-caption-meta">Featured · macOS Concept</div>
-            <div class="hero-caption-title">Hand to Hand</div>
-          </div>
-          <span class="hero-caption-cta">View case study →</span>
-        </div>
-      </a>
-      <div class="hero-more">
-        <a class="hero-thumb" href="project-pangeoria.html"><img src="pangeoria-title-slide.png" alt="Pangeoria" loading="lazy" /></a>
-        <a class="hero-thumb" href="project-mobile-app.html"><img src="Frame 134.png" alt="Mobile App Interface" loading="lazy" /></a>
-        <a class="hero-thumb" href="project-lustful-sins.html"><img src="LipsOfSins_Final.jpeg" alt="Lustful Sins digital collage" style="object-position: center top;" loading="lazy" /></a>
-      </div>
-    </div>
+    <!-- Sketch to screen: a wireframe draws itself, then fills in as a finished screen -->
+    <svg class="hero-sketch" id="heroSketch" viewBox="0 0 520 380" role="img" aria-label="A rough pencil sketch of an app screen that straightens and fills in as a finished design">
+      <defs>
+        <filter id="sk-rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
+          <feDisplacementMap id="sk-wobble" in="SourceGraphic" scale="9"/>
+        </filter>
+      </defs>
+      <!-- The finished screen: fills in last -->
+      <rect class="sk-fill sk-bg" x="20" y="20" width="480" height="340" rx="10" style="--d:0s"/>
+      <circle class="sk-fill sk-gold" cx="44" cy="42" r="6" style="--d:.1s"/>
+      <rect class="sk-fill sk-soft" x="420" y="38" width="56" height="8" rx="4" style="--d:.1s"/>
+      <rect class="sk-fill sk-panel" x="44" y="88" width="180" height="120" rx="6" style="--d:.15s"/>
+      <path class="sk-fill sk-gold" d="M64 188 L104 140 L132 170 L152 150 L204 188 Z" style="--d:.35s"/>
+      <circle class="sk-fill sk-gold" cx="184" cy="118" r="10" style="--d:.4s"/>
+      <rect class="sk-fill sk-gold" x="248" y="176" width="120" height="32" rx="4" style="--d:.3s"/>
+      <rect class="sk-fill sk-card" x="44" y="232" width="136" height="104" rx="6" style="--d:.4s"/>
+      <rect class="sk-fill sk-card" x="192" y="232" width="136" height="104" rx="6" style="--d:.5s"/>
+      <rect class="sk-fill sk-card" x="340" y="232" width="136" height="104" rx="6" style="--d:.6s"/>
+      <circle class="sk-fill sk-gold" cx="70" cy="262" r="10" style="--d:.7s"/>
+      <circle class="sk-fill sk-gold" cx="218" cy="262" r="10" style="--d:.8s"/>
+      <circle class="sk-fill sk-gold" cx="366" cy="262" r="10" style="--d:.9s"/>
+      <rect class="sk-fill sk-soft" x="60" y="294" width="96" height="6" rx="3" style="--d:.75s"/>
+      <rect class="sk-fill sk-soft" x="208" y="294" width="96" height="6" rx="3" style="--d:.85s"/>
+      <rect class="sk-fill sk-soft" x="356" y="294" width="96" height="6" rx="3" style="--d:.95s"/>
+      <!-- The sketch: drawn rough, then straightened -->
+      <g class="sk-lines" filter="url(#sk-rough)">
+        <rect class="sk-ln" x="20" y="20" width="480" height="340" rx="10" style="--len:1640;--d:0s"/>
+        <line class="sk-ln" x1="20" y1="64" x2="500" y2="64" style="--len:480;--d:.25s"/>
+        <rect class="sk-ln" x="44" y="88" width="180" height="120" rx="6" style="--len:600;--d:.4s"/>
+        <line class="sk-ln" x1="248" y1="100" x2="476" y2="100" style="--len:228;--d:.55s"/>
+        <line class="sk-ln" x1="248" y1="126" x2="440" y2="126" style="--len:192;--d:.65s"/>
+        <line class="sk-ln" x1="248" y1="152" x2="460" y2="152" style="--len:212;--d:.75s"/>
+        <rect class="sk-ln" x="248" y="176" width="120" height="32" rx="4" style="--len:304;--d:.85s"/>
+        <rect class="sk-ln" x="44" y="232" width="136" height="104" rx="6" style="--len:480;--d:.95s"/>
+        <rect class="sk-ln" x="192" y="232" width="136" height="104" rx="6" style="--len:480;--d:1.05s"/>
+        <rect class="sk-ln" x="340" y="232" width="136" height="104" rx="6" style="--len:480;--d:1.15s"/>
+        <!-- Notes in the margin: an image placeholder X, the button circled, a scribble -->
+        <path class="sk-ln sk-note" d="M48 92 L220 204 M220 92 L48 204" style="--len:420;--d:1.3s"/>
+        <path class="sk-ln sk-note" d="M240 192 C238 164 372 160 378 190 C384 220 244 224 242 196" style="--len:330;--d:1.5s"/>
+        <path class="sk-ln sk-note" d="M470 236 C440 226 410 214 386 200 M386 200 L398 212 M386 200 L402 196" style="--len:160;--d:1.7s"/>
+        <path class="sk-ln sk-note" d="M60 300 L90 280 L80 310 L112 286 L100 318 L140 290" style="--len:240;--d:1.8s"/>
+      </g>
+    </svg>
   </div>
-  <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,32 C240,80 480,0 720,24 C960,48 1200,88 1440,40 L1440,80 L0,80 Z" fill="#121214"></path>
-  </svg>
 </section>
 
 <section id="about">
   <div class="about-grid">
     <div class="about-img-wrap reveal">
-      <div class="about-img-box" style="overflow: hidden; padding: 0;">
-        <img src="marcus-holden-profile.jpg" alt="Marcus Holden in a black t-shirt" width="1191" height="1600" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" />
-      </div>
+      <figure class="about-print">
+        <span class="about-tape" aria-hidden="true"></span>
+        <img src="marcus-holden-profile.jpg" alt="Marcus Holden in a black t-shirt" width="1191" height="1600" loading="lazy" />
+        <figcaption class="about-print-name">Marcus Holden</figcaption>
+      </figure>
     </div>
     <div class="about-text reveal">
-      <div class="eyebrow">About Me</div>
       <h2>Design With a Purpose</h2>
       <div class="about-slogan">"Designing Experiences That Actually Work."</div>
-      <p>I'm Marcus Holden — a UX experience designer who cares most about how a person actually moves through what I build, not just how it looks. Research and understanding the user come first; the visuals follow from that.</p>
-      <p>Every project starts with the same question: what is this person trying to do, and where's the friction? User research, personas, and testing shape the decisions long before a wireframe or a final screen shows up. Illustration, branding, and digital art are things I love and do well — but they're in service of the experience, not a substitute for it.</p>
-      <p>When I'm not deep in a UX process, you'll find me sketching or making digital art — though even there, I'm usually still thinking about how someone will experience it.</p>
-      <div class="about-skills">
-        <span class="skill-tag">UX Design</span>
-        <span class="skill-tag">UI Design</span>
-        <span class="skill-tag">User Research</span>
-        <span class="skill-tag">Wireframing</span>
-        <span class="skill-tag">Prototyping</span>
-        <span class="skill-tag">Typography</span>
-        <span class="skill-tag">Branding</span>
-        <span class="skill-tag">Photoshop</span>
-      </div>
+      <p>I'm Marcus Holden, a UX designer who loves taking an idea from a rough sketch to something people can use. Research and understanding the user come first, and the visuals follow.</p>
+      <p>Every project starts with one question: what is this person trying to do, and where's the friction? User research, personas and testing shape my decisions before I get to wireframes or final screens.</p>
+      <p>One of my favorite things to do is watch how people experience what's around them, like when they walk through a mall or a museum. I want to know how they interpret it, whether I built it or someone built it before me, and what's going through their minds along the way. Understanding how people experience things is what makes me love this work.</p>
+      <p>I also love illustration, branding and digital art, and I'm good at them, but they serve the experience. When I'm not deep in a UX project, I'm usually sketching or making digital art, and even then I'm thinking about how someone will experience it.</p>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter></svg>
+      <ul class="about-skills" aria-label="Skills">
+        <li class="skill-tag" style="--d:0.50s">UX Design<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:0.65s">UI Design<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:0.80s">User Research<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:0.95s">Wireframing<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:1.10s">Prototyping<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:1.25s">Typography<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:1.40s">Branding<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:1.55s">Photoshop<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section id="portfolio">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Edge detection: turns each image into light pencil lines on the blueprint -->
+    <filter id="edges" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="3"/><feFuncG type="linear" slope="3.4"/><feFuncB type="linear" slope="4"/></feComponentTransfer></filter>
+  </svg>
   <div class="section-header reveal">
-    <div class="section-eyebrow">My Work</div>
     <h2 class="section-title">Portfolio</h2>
     <div class="section-rule"></div>
   </div>
-  <div class="portfolio-tabs">
-    <button class="tab-btn active" onclick="filterPortfolio('all',this)">All</button>
-    <button class="tab-btn" onclick="filterPortfolio('ui-design',this)">UI Design</button>
-    <button class="tab-btn" onclick="filterPortfolio('ux-design',this)">UX Design</button>
-    <button class="tab-btn" onclick="filterPortfolio('graphic-design',this)">Graphic Design</button>
-    <button class="tab-btn" onclick="filterPortfolio('drawing',this)">Drawing</button>
-  </div>
-
-  <div class="portfolio-grid">
-
-    <!-- Villa Albertine x SCADpro – Sponsored Course (title format per SCADpro guidelines and NDA) -->
-    <a class="portfolio-card" data-category="ux-design" href="project-villa-albertine.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="villa-albertine/va-library-cover.jpg" alt="Villa Albertine UI Pattern Library cover" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">UX/UI Design · Design System</div>
-        <h3 class="card-title">Villa Albertine x SCADpro – Sponsored Course</h3>
-        <p class="card-desc">My role as UX/UI designer: site structure, the mega menu navigation, a footer redesign, and the UI pattern library that documents every style, component and pattern.</p>
-      </div>
-    </a>
-
-    <!-- Hand to Hand — UXDG 315 Project 4, Apple concept (not affiliated) -->
-    <a class="portfolio-card" data-category="ux-design" href="project-hand-to-hand.html">
-      <div class="card-img" style="padding: 0; overflow: hidden; background: #ffffff;">
-        <img src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand team orbit with the hand-off panel open" style="width: 100%; height: 100%; object-fit: cover; object-position: center;" loading="lazy" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">UX/UI Design · macOS Concept</div>
-        <h3 class="card-title">Hand to Hand: A Mac Concept for Apple</h3>
-        <p class="card-desc">A solo concept for handing work to a person, not a folder: sealed files that open with Face ID, a live walkthrough, and access you can take back.</p>
-      </div>
-    </a>
-
-    <!-- Pangeoria — SCAD SERVE capstone, flagship project -->
-    <a class="portfolio-card" data-category="ux-design" href="project-pangeoria.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="pangeoria-title-slide.png" alt="Pangeoria Project — SCAD SERVE x Ronald McDonald House Atlanta" style="width: 100%; height: 100%; object-fit: cover;" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">UX Design · AR / Immersive</div>
-        <h3 class="card-title">Pangeoria</h3>
-        <p class="card-desc">An immersive AR experience system for kids at Ronald McDonald House Charities Atlanta — movement-based quests and play as dignity-restoring design. SCAD SERVE capstone.</p>
-      </div>
-    </a>
-
-    <!-- Mobile App Interface -->
-    <a class="portfolio-card card-accent-3" data-category="ui-design" href="project-mobile-app.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="Frame 134.png" alt="Mobile App Interface" style="width: 100%; height: 100%; object-fit: cover;" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">UI Design</div>
-        <h3 class="card-title">Mobile App Interface</h3>
-        <p class="card-desc">Designed a clean, accessible mobile interface focused on reducing cognitive load and improving task completion rates.</p>
-      </div>
-    </a>
-
-    <!-- Lustful Sins -->
-    <a class="portfolio-card card-accent-4" data-category="graphic-design" href="project-lustful-sins.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="LipsOfSins_Final.jpeg" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" alt="Lustful Sins" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">Graphic Design</div>
-        <h3 class="card-title">Lustful Sins</h3>
-        <p class="card-desc">A digital art collage exploring lust — one of the seven deadly sins. Built from multiple layered photographs over three weeks.</p>
-      </div>
-    </a>
-
-    <!-- One Point Perspective -->
-    <a class="portfolio-card card-accent-2" data-category="drawing" href="project-one-point-perspective.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="1-point_Final.jpeg" style="width: 100%; height: 100%; object-fit: cover;" alt="One Point Perspective" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">Drawing</div>
-        <h3 class="card-title">One Point Perspective</h3>
-        <p class="card-desc">A pencil drawing exploring depth, scale, and spatial relationships through one point perspective and rendering techniques.</p>
-      </div>
-    </a>
-
-    <!-- Texture Portrait — PLACEHOLDER FOR NOW -->
-    <a class="portfolio-card card-accent-1" data-category="drawing" href="project-texture-portrait.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="Texture_ Portrait_Final.jpeg" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" alt="Texture Portrait" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">Drawing</div>
-        <h3 class="card-title">Texture Portrait</h3>
-        <p class="card-desc">A portrait drawing combining facial features with textures and patterns — a work in progress showcasing rendering and shading skills.</p>
-      </div>
-    </a>
-
+  <ul class="filters" aria-label="Filter projects">
+    <li><button data-f="all" aria-pressed="true">All<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/></svg></button></li>
+    <li><button data-f="ui-design" aria-pressed="false">UI Design<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/></svg></button></li>
+    <li><button data-f="ux-design" aria-pressed="false">UX Design<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/></svg></button></li>
+    <li><button data-f="graphic-design" aria-pressed="false">Graphic Design<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/></svg></button></li>
+    <li><button data-f="drawing" aria-pressed="false">Drawing<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/></svg></button></li>
+  </ul>
+  <div class="wall">
+    <div class="slot" data-f="ux-design">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-villa-albertine.html">
+        <div class="media"><img class="sketch" src="villa-albertine/va-library-cover.jpg" alt="" width="1109" height="465" loading="lazy" /><img class="final" src="villa-albertine/va-library-cover.jpg" alt="Villa Albertine UI Pattern Library cover" width="1109" height="465" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">UX/UI Design · Design System</div><h3 class="card-title">Villa Albertine x SCADpro – Sponsored Course</h3><p class="card-desc">My role as UX/UI designer: site structure, the mega menu navigation, a footer redesign, and the UI pattern library that documents every style, component and pattern.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="ux-design">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-hand-to-hand.html">
+        <div class="media"><img class="sketch" src="apple-hand-to-hand/h2h-02-access.jpg" alt="" width="1512" height="993" loading="lazy" /><img class="final" src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand team orbit with the hand-off panel open" width="1512" height="993" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">UX/UI Design · macOS Concept</div><h3 class="card-title">Hand to Hand: A Mac Concept for Apple</h3><p class="card-desc">A solo concept for handing work to a person, not a folder: sealed files that open with Face ID, a live walkthrough, and access you can take back.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="ux-design">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-pangeoria.html">
+        <div class="media"><img class="sketch" src="pangeoria-title-slide.png" alt="" width="1400" height="787" loading="lazy" /><img class="final" src="pangeoria-title-slide.png" alt="Pangeoria Project — SCAD SERVE x Ronald McDonald House Atlanta" width="1400" height="787" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">UX Design · AR / Immersive</div><h3 class="card-title">Pangeoria</h3><p class="card-desc">An immersive AR experience system for kids at Ronald McDonald House Charities Atlanta — movement-based quests and play as dignity-restoring design. SCAD SERVE capstone.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="ui-design">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-mobile-app.html">
+        <div class="media"><img class="sketch" src="Frame 134.png" alt="" width="1104" height="1134" loading="lazy" /><img class="final" src="Frame 134.png" alt="Mobile App Interface" width="1104" height="1134" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">UI Design</div><h3 class="card-title">Mobile App Interface</h3><p class="card-desc">Designed a clean, accessible mobile interface focused on reducing cognitive load and improving task completion rates.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="graphic-design">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-lustful-sins.html">
+        <div class="media"><img class="sketch" src="LipsOfSins_Final.jpeg" alt="" width="2788" height="3181" loading="lazy" /><img class="final" src="LipsOfSins_Final.jpeg" alt="Lustful Sins" width="2788" height="3181" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">Graphic Design</div><h3 class="card-title">Lustful Sins</h3><p class="card-desc">A digital art collage exploring lust — one of the seven deadly sins. Built from multiple layered photographs over three weeks.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="drawing">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-one-point-perspective.html">
+        <div class="media"><img class="sketch" src="1-point_Final.jpeg" alt="" width="4032" height="3024" loading="lazy" /><img class="final" src="1-point_Final.jpeg" alt="One Point Perspective" width="4032" height="3024" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">Drawing</div><h3 class="card-title">One Point Perspective</h3><p class="card-desc">A pencil drawing exploring depth, scale, and spatial relationships through one point perspective and rendering techniques.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="drawing">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-texture-portrait.html">
+        <div class="media"><img class="sketch" src="Texture_ Portrait_Final.jpeg" alt="" width="4032" height="3024" loading="lazy" /><img class="final" src="Texture_ Portrait_Final.jpeg" alt="Texture Portrait" width="4032" height="3024" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">Drawing</div><h3 class="card-title">Texture Portrait</h3><p class="card-desc">A portrait drawing combining facial features with textures and patterns — a work in progress showcasing rendering and shading skills.</p></div>
+      </a>
+    </div>
   </div>
 </section>
 
 <section id="contact">
-  <div class="starfield" id="contactStarfield"></div>
   <div class="section-header reveal">
-    <div class="section-eyebrow" style="color:var(--gold)">Let's Connect</div>
     <h2 class="section-title">Get In Touch</h2>
     <div class="section-rule"></div>
   </div>
@@ -388,31 +456,37 @@
       <h3>I'd love to hear from you.</h3>
       <div class="contact-slogan">"Designing Experiences That Actually Work."</div>
       <p>Whether you have a project in mind, want to collaborate, or just want to say hello — my inbox is always open. Let's create something great together.</p>
-      <div class="contact-detail">
-        <div class="contact-icon">✉</div>
-        <div class="contact-detail-text"><div class="contact-detail-label">Email</div>mholdenmd@gmail.com</div>
+      <ul class="contact-details">
+        <li><span class="contact-detail-label">Email</span><a href="mailto:mholdenmd@gmail.com">mholdenmd@gmail.com</a></li>
+        <li><span class="contact-detail-label">LinkedIn</span><a href="https://www.linkedin.com/in/marcusholden-thedesigner/" target="_blank" rel="noopener">linkedin.com/in/marcusholden-thedesigner</a></li>
+        <li><span class="contact-detail-label">Location</span><span class="v">Available for Remote &amp; On-Site Projects</span></li>
+      </ul>
+    </div>
+    <div class="contact-stage reveal">
+      <div class="contact-sheet contact-form-sheet">
+        <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div><label for="contactFirstName">First name</label><input type="text" id="contactFirstName" autocomplete="given-name" required /></div>
+            <div><label for="contactLastName">Last name</label><input type="text" id="contactLastName" autocomplete="family-name" required /></div>
+          </div>
+          <div><label for="contactEmail">Email</label><input type="email" id="contactEmail" autocomplete="email" required /></div>
+          <div><label for="contactSubject">Subject</label><input type="text" id="contactSubject" /></div>
+          <div><label for="contactMessage">Message</label><textarea id="contactMessage" required></textarea></div>
+          <button type="submit" class="note">Send Message</button>
+        </form>
       </div>
-      <div class="contact-detail">
-        <div class="contact-icon">◎</div>
-        <div class="contact-detail-text"><div class="contact-detail-label">Location</div>Available for Remote &amp; On-Site Projects</div>
-      </div>
-      <div class="contact-detail">
-        <div class="contact-icon">⬡</div>
-        <div class="contact-detail-text"><div class="contact-detail-label">LinkedIn</div><a href="https://www.linkedin.com/in/marcusholden-thedesigner/" target="_blank" style="color: rgba(255,255,255,0.75); text-decoration: none;">linkedin.com/in/marcusholden-thedesigner</a></div>
+      <div class="contact-sheet contact-sent" hidden aria-live="polite">
+        <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+        <h3 tabindex="-1">Almost there.</h3>
+        <p>Your email app should have opened with your message ready to go. Hit send there and it comes straight to me.</p>
+        <p>Nothing opened? Email me at <a href="mailto:mholdenmd@gmail.com">mholdenmd@gmail.com</a>.</p>
+        <button type="button" id="contactAgain" class="note alt">Write another</button>
       </div>
     </div>
-    <form onsubmit="handleSubmit(event)" class="reveal">
-      <div class="form-row">
-        <input type="text" id="contactFirstName" placeholder="First Name" required />
-        <input type="text" id="contactLastName" placeholder="Last Name" required />
-      </div>
-      <input type="email" id="contactEmail" placeholder="Email Address" required />
-      <input type="text" id="contactSubject" placeholder="Subject" />
-      <textarea id="contactMessage" placeholder="Your message..." required></textarea>
-      <button type="submit">Send Message</button>
-    </form>
   </div>
 </section>
+</div>
 
 <footer>
   <div>
@@ -428,31 +502,36 @@
   </ul>
 </footer>
 
-<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="scroll-top note small" id="scrollTopBtn" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
+  const still = document.documentElement.classList.contains('still');
   window.addEventListener('scroll', () => {
-    document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 400);
-  });
+    const btn = document.getElementById('scrollTopBtn');
+    btn.classList.toggle('visible', window.scrollY > 400);
+    // Ride up above the footer instead of covering its links
+    const footerTop = document.querySelector('footer').getBoundingClientRect().top;
+    btn.style.setProperty('--lift', Math.max(0, innerHeight - footerTop) + 'px');
+  }, { passive: true });
 
-  // Starfield: scattered "ideas" in the dream-state hero, echoed faintly in Contact
-  function createStarfield(containerId, count) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    for (let i = 0; i < count; i++) {
-      const star = document.createElement('span');
-      star.className = 'star';
-      const size = Math.random() * 2.5 + 1.5;
-      star.style.width = size + 'px';
-      star.style.height = size + 'px';
-      star.style.left = Math.random() * 100 + '%';
-      star.style.top = Math.random() * 100 + '%';
-      star.style.animationDelay = (Math.random() * 4) + 's';
-      container.appendChild(star);
-    }
-  }
-  createStarfield('heroStarfield', 45);
-  createStarfield('contactStarfield', 24);
+
+  // Sketch to screen: rough lines draw in, then straighten (wobble eases to 0), then the screen fills in
+  (function () {
+    const svg = document.getElementById('heroSketch');
+    if (!svg) return;
+    const wobble = document.getElementById('sk-wobble');
+    const finish = () => { wobble.setAttribute('scale', 0); svg.classList.add('refined', 'finished'); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || still) return finish();
+    setTimeout(() => {
+      svg.classList.add('refined');
+      const t0 = performance.now();
+      (function step(now) {
+        const k = Math.min(1, (now - t0) / 1200);
+        wobble.setAttribute('scale', 9 * Math.pow(1 - k, 3));
+        if (k < 1) requestAnimationFrame(step); else svg.classList.add('finished');
+      })(t0);
+    }, 2600);
+  })();
 
   // Scroll-reveal: content settles into place as the idea becomes real
   const revealObserver = new IntersectionObserver((entries) => {
@@ -463,14 +542,152 @@
       }
     });
   }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-  function filterPortfolio(category, btn) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.portfolio-card').forEach(card => {
-      card.style.display = (category === 'all' || card.dataset.category === category) ? '' : 'none';
+  document.querySelectorAll('.reveal').forEach(el => still ? el.classList.add('in-view') : revealObserver.observe(el));
+  // Portfolio wall: pin prints up on first view, snap them off and re-pin on filter, pull a clicked print off the wall
+  (function () {
+    const wall = document.querySelector('.wall');
+    if (!wall) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const slots = [...wall.children];
+    const visible = () => slots.filter(s => !s.hidden);
+    const pinUp = list => list.forEach((s, i) => { s.classList.remove('up', 'off'); void s.offsetWidth; s.style.setProperty('--i', i); s.classList.add('up'); });
+    let busy = false;
+    if (!reduce && !still) {
+      wall.classList.add('pending');
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { wall.classList.remove('pending'); pinUp(visible()); o.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' }).observe(wall);
+    }
+    document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+      if (busy || b.getAttribute('aria-pressed') === 'true') return;
+      document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const keep = s => b.dataset.f === 'all' || s.dataset.f === b.dataset.f;
+      if (reduce) { slots.forEach(s => s.hidden = !keep(s)); return; }
+      busy = true;
+      const off = visible();
+      off.forEach((s, i) => { s.classList.remove('up'); s.style.setProperty('--i', i); s.classList.add('off'); });
+      setTimeout(() => {
+        slots.forEach(s => { s.classList.remove('off'); s.hidden = !keep(s); });
+        const on = visible(); pinUp(on);
+        setTimeout(() => busy = false, (on.length - 1) * 120 + 900);
+      }, (off.length - 1) * 50 + 620);
+    }));
+    // Touch screens have no hover: scan each print once it is on screen
+    if (matchMedia('(hover: none)').matches) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('shown'), 700); }), { threshold: 0.6 });
+      wall.querySelectorAll('.print').forEach(p => io.observe(p));
+    }
+    // Click: the print comes off the wall toward us and fills the screen, then the project page opens on the same blueprint
+    wall.addEventListener('click', e => {
+      const print = e.target.closest('.print');
+      if (!print || reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      const slot = print.parentElement, r = print.getBoundingClientRect();
+      const tilt = parseFloat(getComputedStyle(slot).getPropertyValue('--r')) || 0;
+      const w = print.offsetWidth, h = print.offsetHeight;
+      const card = print.cloneNode(true);
+      card.classList.add('pull-card', 'shown');
+      card.removeAttribute('href'); card.setAttribute('aria-hidden', 'true');
+      Object.assign(card.style, { left: (r.left + r.width / 2 - w / 2) + 'px', top: (r.top + r.height / 2 - h / 2) + 'px', width: w + 'px', height: h + 'px', transform: `rotate(${tilt}deg)` });
+      const cover = document.createElement('div');
+      cover.className = 'pull-cover blueprint';
+      document.body.append(card, cover);
+      slot.classList.add('pulled'); print.style.visibility = 'hidden';
+      const dx = innerWidth / 2 - (r.left + r.width / 2), dy = innerHeight / 2 - (r.top + r.height / 2);
+      const scale = Math.max(innerWidth / w, innerHeight / h) * 1.15;
+      card.animate([
+        { transform: `rotate(${tilt}deg)`, boxShadow: '0 18px 36px -14px rgba(0,0,0,.75)' },
+        { transform: `translateY(-18px) rotate(${tilt * -2}deg) scale(1.06)`, boxShadow: '0 50px 70px -20px rgba(0,0,0,.8)', offset: 0.22 },
+        { transform: `translate(${dx}px, ${dy}px) rotate(0deg) scale(${scale})`, boxShadow: '0 80px 120px -30px rgba(0,0,0,.9)' }
+      ], { duration: 950, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
+      cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 750, fill: 'forwards' })
+        .finished.then(() => { sessionStorage.setItem('skLay', '1'); location.href = print.href; });
     });
+    // Coming back with the Back button: put the pulled print back on the wall
+    addEventListener('pageshow', e => {
+      if (!e.persisted) return;
+      document.querySelectorAll('.pull-card, .pull-cover').forEach(n => n.remove());
+      slots.forEach(s => s.classList.remove('pulled'));
+      wall.querySelectorAll('.print').forEach(p => p.style.visibility = '');
+    });
+  })();
+  // Contact: take the current sheet down (snap off, or a custom exit), then tape the other one up
+  function swapSheet(from, to, done, exit) {
+    const finish = () => { from.hidden = true; from.classList.remove('off'); to.hidden = false; (to.querySelector('h3, input') || to).focus(); if (done) done(); };
+    const stage = from.parentElement; // keep the wall the same height so the page doesn't jump
+    stage.style.minHeight = Math.max(stage.offsetHeight, parseFloat(stage.style.minHeight) || 0) + 'px';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+    if (exit) return exit(from).then(finish);
+    from.classList.add('off');
+    setTimeout(finish, 600);
   }
+  // Submit: the sheet itself folds into a paper plane in 3D (corners in, in half, wings down), then flies off
+  function foldIntoPlane(sheet) {
+    const W = sheet.offsetWidth, H = sheet.offsetHeight, c = W / 2, k = (W - c) * 0.38;
+    const r = sheet.getBoundingClientRect();
+    const x0 = r.left + r.width / 2 - W / 2, y0 = r.top + r.height / 2 - H / 2;
+    const mk = (cls, parent) => { const d = document.createElement('div'); d.className = ('fz ' + cls).trim(); Object.assign(d.style, { width: W + 'px', height: H + 'px' }); if (parent) parent.append(d); return d; };
+    // Each piece grows ~1px past its crease so no hairline gap shows between pieces
+    const poly = pts => { const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, my = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+      return `polygon(${pts.map(([x, y]) => { const d = Math.hypot(x - mx, y - my) || 1; return `${x + (x - mx) / d}px ${y + (y - my) / d}px`; }).join(',')})`; };
+    // A copy of the filled-in sheet, so the writing folds with the paper
+    const ins = [...sheet.querySelectorAll('input, textarea')];
+    const copy = () => {
+      const n = sheet.cloneNode(true);
+      n.querySelectorAll('.tape').forEach(t => t.remove());
+      [...n.querySelectorAll('input, textarea')].forEach((el, i) => { el.value = ins[i].value; el.removeAttribute('id'); });
+      Object.assign(n.style, { position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px', margin: 0, transform: 'none', animation: 'none', boxShadow: 'none' });
+      n.inert = true; return n;
+    };
+    // One piece of paper: printed front, blank back
+    const leaf = (parent, pts, printed, z = 0) => {
+      const f = mk('face', parent); f.style.clipPath = poly(pts); if (printed) f.append(copy());
+      const b = mk('face back', parent); b.style.clipPath = poly(pts.map(([x, y]) => [W - x, y])); b.style.transform = 'rotateY(180deg)';
+      if (z) [f, b].forEach(e => e.style.translate = `0 0 ${z}px`);
+    };
+    const scene = document.createElement('div'); scene.className = 'fold-scene'; scene.setAttribute('aria-hidden', 'true');
+    const rig = mk('rig', scene); Object.assign(rig.style, { left: x0 + 'px', top: y0 + 'px' });
+    // Stage 1: the flat sheet, cut along its creases
+    const paper = mk('', rig);
+    leaf(paper, [[c, 0], [W, c], [W, H], [c, H]], true);                       // right half
+    const tr = mk('', paper); tr.style.transformOrigin = `${c}px 0`;
+    leaf(tr, [[c, 0], [W, 0], [W, c]], true);                                    // top-right corner
+    const lh = mk('', paper); lh.style.transformOrigin = `${c}px 0`;
+    leaf(lh, [[0, c], [c, 0], [c, H], [0, H]], true);                            // left half
+    const tl = mk('', lh); tl.style.transformOrigin = `${c}px 0`;
+    leaf(tl, [[0, 0], [c, 0], [0, c]], true);                                    // top-left corner
+    // Stage 2: the folded dart, split along the wing creases (looks identical to stage 1's end)
+    const dart = mk('', rig); dart.style.visibility = 'hidden';
+    const keel = mk('face keel', dart); keel.style.clipPath = poly([[c, 0], [c + k, H], [c, H]]); keel.style.translate = '0 0 3px';
+    const wingPts = [[c, 0], [W, c], [W, H], [c + k, H]];
+    const wf = mk('', dart); wf.style.transformOrigin = `${c}px 0`; leaf(wf, wingPts, false, 3);
+    const wb = mk('', dart); wb.style.transformOrigin = `${c}px 0`; leaf(wb, wingPts, false);
+    document.body.append(scene);
+    sheet.style.visibility = 'hidden';
+
+    const T = 3900, at = ms => ms / T;
+    const ease = 'cubic-bezier(.55,0,.25,1)', opts = (delay, duration) => ({ delay, duration, easing: ease, fill: 'forwards' });
+    // Pick the sheet up and centre it so the whole fold is on screen
+    const s0 = Math.min(1, (innerHeight - 180) / H, (innerWidth - 40) / W);
+    const cx = innerWidth / 2 - (x0 + W / 2), cy = innerHeight / 2 - (y0 + H / 2);
+    const pose = (x, y, s, z, rx) => ({ transform: `translate(${x}px, ${y}px) scale(${s}) rotateZ(${z}deg) rotateX(${rx}deg)` });
+    const far = { x: innerWidth - x0 - W / 2 + 260, y: -(y0 + H / 2) - 260 };
+    const flight = rig.animate([
+      { ...pose(0, 0, 1, -1, 0), offset: 0 },
+      { ...pose(cx, cy, s0, 0, 0), offset: at(450) },
+      { ...pose(cx, cy, s0, 0, 0), offset: at(2350) },
+      { ...pose(cx, cy, s0 * .6, 50, 58), offset: at(2900) },
+      { ...pose(cx + 40, cy + 30, s0 * .55, 55, 62), offset: at(3150) },
+      { ...pose(far.x, far.y, s0 * .2, 35, 60), offset: 1 }
+    ], { duration: T, easing: 'linear', fill: 'forwards' });
+    tr.animate([{ transform: 'translateZ(1px) rotate3d(1,1,0,0deg)' }, { transform: 'translateZ(1px) rotate3d(1,1,0,-180deg)' }], opts(500, 450));
+    tl.animate([{ transform: 'translateZ(1px) rotate3d(-1,1,0,0deg)' }, { transform: 'translateZ(1px) rotate3d(-1,1,0,180deg)' }], opts(800, 450));
+    lh.animate([{ transform: 'translateZ(3px) rotateY(0deg)' }, { transform: 'translateZ(3px) rotateY(180deg)' }], opts(1300, 550));
+    setTimeout(() => { paper.style.visibility = 'hidden'; dart.style.visibility = 'visible'; }, 1900);
+    wf.animate([{ transform: 'rotate3d(0,0,1,0deg)' }, { transform: `rotate3d(${k},${H},0,-92deg)` }], opts(1950, 450));
+    wb.animate([{ transform: 'rotate3d(0,0,1,0deg)' }, { transform: `rotate3d(${k},${H},0,92deg)` }], opts(1950, 450));
+    return flight.finished.then(() => { scene.remove(); sheet.style.visibility = ''; });
+  }
+  document.getElementById('contactAgain').addEventListener('click', () =>
+    swapSheet(document.querySelector('.contact-sent'), document.querySelector('.contact-form-sheet')));
   function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
@@ -485,18 +702,18 @@
     const mailtoLink = `mailto:mholdenmd@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     window.location.href = mailtoLink;
-
-    const btn = form.querySelector('button');
-    btn.textContent = 'Opening Your Email App...';
-    btn.style.background = '#4ade80';
-    btn.style.color = '#fff';
-    setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; btn.style.color = ''; form.reset(); }, 3000);
+    swapSheet(form.closest('.contact-sheet'), document.querySelector('.contact-sent'), () => form.reset(), foldIntoPlane);
   }
   function toggleMenu() {
     document.getElementById('navLinks').classList.toggle('open');
   }
   function closeMenu() {
     document.getElementById('navLinks').classList.remove('open');
+  }
+  // Still: jump every intro animation to its end so the page looks exactly as it did behind the crumpled sheet
+  if (still) {
+    const done = () => document.getAnimations().forEach(a => { try { a.finish(); } catch (_) {} });
+    done(); requestAnimationFrame(done); addEventListener('load', done);
   }
 </script>
 </body>
