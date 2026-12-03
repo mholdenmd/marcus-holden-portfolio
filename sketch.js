@@ -31,7 +31,8 @@
 
     const reveal = img => {
       const r = img.getBoundingClientRect();
-      if (!r.width || !r.height) return img.classList.add('sk-done');
+      const done = () => { img.skRevealed = true; img.dispatchEvent(new Event('sk-revealed')); };
+      if (!r.width || !r.height) { img.classList.add('sk-done'); return done(); }
       // Crop the sketch to whatever box crops the real image
       let c = { l: r.left, t: r.top, rt: r.right, b: r.bottom };
       for (let el = img.parentElement; el && el !== document.body; el = el.parentElement) {
@@ -40,7 +41,7 @@
         c = { l: Math.max(c.l, a.left), t: Math.max(c.t, a.top), rt: Math.min(c.rt, a.right), b: Math.min(c.b, a.bottom) };
       }
       const cw = c.rt - c.l, ch = c.b - c.t;
-      if (cw <= 0 || ch <= 0) return img.classList.add('sk-done');
+      if (cw <= 0 || ch <= 0) { img.classList.add('sk-done'); return done(); }
       const cs = getComputedStyle(img);
       const box = { left: c.l + scrollX + 'px', top: c.t + scrollY + 'px', width: cw + 'px', height: ch + 'px' };
       const ghost = document.createElement('div');
@@ -57,7 +58,7 @@
       img.classList.add('sk-done'); // the real image sits under its sketch now
       const opts = { duration: WIPE, delay: HOLD, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
       ghost.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], opts)
-        .finished.then(() => { ghost.remove(); edge.remove(); });
+        .finished.then(() => { ghost.remove(); edge.remove(); done(); });
       edge.animate([{ opacity: 1, transform: 'translateX(0)' }, { opacity: 1, offset: .95 }, { opacity: 0, transform: `translateX(${cw}px)` }], opts);
     };
 
@@ -162,6 +163,242 @@
       document.querySelectorAll('.sk-ball').forEach(n => n.remove());
       if (home) home.style.opacity = 0;
       going = false;
+    });
+  });
+})();
+
+// Tablet and desktop: white pencil notes in the margin, pointing at the real spacing and auto layout from the Figma file.
+// Each image lists its notes in data-notes: x/y in the image's own pixels, t the text, side l or r, span an optional measured stretch.
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('DOMContentLoaded', () => {
+    const imgs = [...document.querySelectorAll('img[data-notes]')];
+    if (!imgs.length) return;
+    const layer = document.createElement('div');
+    layer.className = 'sk-notes';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.append(layer);
+    const drawn = new Set(), hot = new Set();
+
+    // Where the picture itself sits inside its img box (object-fit: contain leaves bands around it)
+    const box = img => {
+      const r = img.getBoundingClientRect(), nw = img.naturalWidth, nh = img.naturalHeight;
+      const s = getComputedStyle(img).objectFit === 'contain' ? Math.min(r.width / nw, r.height / nh) : r.width / nw;
+      return { x: r.left + scrollX + (r.width - nw * s) / 2, y: r.top + scrollY + (r.height - nh * s) / 2, w: nw * s, s };
+    };
+    const NS = 'http://www.w3.org/2000/svg';
+    const mark = (g, tag, attrs) => { const el = document.createElementNS(NS, tag); el.setAttribute('pathLength', 1); for (const k in attrs) el.setAttribute(k, attrs[k]); g.append(el); };
+
+    const render = () => {
+      layer.textContent = '';
+      if (innerWidth < 768) return;
+      const tablet = innerWidth < 1100, GAP = 28, W = 210;
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('width', document.documentElement.scrollWidth);
+      svg.setAttribute('height', document.documentElement.scrollHeight);
+      layer.append(svg);
+      imgs.forEach((img, i) => {
+        // data-notes-zoom: a thumbnail in a grid has no clear margin beside it, so its notes show only in the enlarged view
+        if (!img.naturalWidth || !img.getClientRects().length || 'notesZoom' in img.dataset) return;
+        const b = box(img), g = document.createElementNS(NS, 'g'), on = drawn.has(img) || reduce;
+        g.dataset.i = i;
+        if (on) g.classList.add('on', 'still');
+        svg.append(g);
+        const last = { l: -1e9, r: -1e9 };
+        JSON.parse(img.dataset.notes).sort((a, c) => a.y - c.y).forEach((n, k) => {
+          const side = tablet ? 'r' : n.side;
+          const room = side === 'l' ? b.x - GAP - 16 : innerWidth - (b.x + b.w) - GAP - 16;
+          if (room < 140) return; // no clear margin here: leave the image alone
+          const w = Math.min(room, W), px = b.x + n.x * b.s, py = b.y + n.y * b.s;
+          const ly = Math.max(py, last[side] + 56);
+          last[side] = ly;
+          const lx = side === 'l' ? b.x - GAP : b.x + b.w + GAP;
+          const d = (k * 0.25) + 's', key = i + ':' + k, nk = document.createElementNS(NS, 'g');
+          nk.dataset.k = key;
+          if (hot.has(key)) nk.classList.add('hot');
+          g.append(nk);
+          if (n.a) { // the part of the screen this note is about: a loose pencil box, shown on hover
+            const j = () => (Math.random() - 0.5) * 3, [ax, ay, aw, ah] = [b.x + n.a[0] * b.s - 6, b.y + n.a[1] * b.s - 6, n.a[2] * b.s + 12, n.a[3] * b.s + 12];
+            mark(nk, 'path', { class: 'area', d: `M${ax + j()},${ay + j()} L${ax + aw + j()},${ay + j()} L${ax + aw + j()},${ay + ah + j()} L${ax + j()},${ay + ah + j()} Z` });
+          }
+          // Leader: a slightly bowed pencil line from the note to the spot, with a small circle on the spot
+          const sx = lx + (side === 'l' ? 6 : -6), mx = (sx + px) / 2, my = (ly + py) / 2 - 10;
+          mark(nk, 'path', { d: `M${sx},${ly} Q${mx},${my} ${px},${py}`, style: `--d:${d}` });
+          mark(nk, 'circle', { cx: px, cy: py, r: 4, style: `--d:${d}` });
+          if (n.span) { // the measured stretch, with end ticks
+            const [x1, y1, x2, y2] = n.span.map((v, j) => j % 2 ? b.y + v * b.s : b.x + v * b.s);
+            const vert = Math.abs(x2 - x1) < Math.abs(y2 - y1);
+            mark(nk, 'path', { d: `M${x1},${y1} L${x2},${y2}` + (vert ? ` M${x1 - 5},${y1} L${x1 + 5},${y1} M${x2 - 5},${y2} L${x2 + 5},${y2}` : ` M${x1},${y1 - 5} L${x1},${y1 + 5} M${x2},${y2 - 5} L${x2},${y2 + 5}`), style: `--d:${d}` });
+          }
+          const note = document.createElement('p');
+          note.className = 'sk-note ' + side + (on ? ' on still' : '') + (hot.has(key) ? ' hot' : '');
+          note.dataset.i = i;
+          note.dataset.k = key;
+          // One span per letter so the note can be written out letter by letter
+          n.t.split('\n').forEach((line, li) => {
+            if (li) note.append(document.createElement('br'));
+            [...line].forEach(ch => { const c = document.createElement('span'); c.className = 'ch'; c.textContent = ch; c.style.setProperty('--c', note.querySelectorAll('.ch').length); note.append(c); });
+          });
+          Object.assign(note.style, { top: ly + 'px', left: (side === 'l' ? lx - w : lx) + 'px', width: w + 'px', '--d': d });
+          layer.append(note);
+        });
+      });
+      // 'still' only stops the redraw from replaying; drop it so the next hover animates
+      requestAnimationFrame(() => layer.querySelectorAll('.still').forEach(el => el.classList.remove('still')));
+    };
+    const show = img => {
+      drawn.add(img);
+      layer.querySelectorAll(`[data-i="${imgs.indexOf(img)}"]`).forEach(n => n.classList.add('on'));
+    };
+
+    // A small gold pencil, drawn with its point (write) or its eraser (erase) at the spot it is moved to
+    const pencil = mode => {
+      const pen = document.createElement('div');
+      pen.className = 'sk-pen';
+      pen.innerHTML = `<svg width="1" height="1" overflow="visible"><g transform="${mode === 'erase' ? 'rotate(-140) translate(-50,0)' : 'rotate(-40)'}" stroke="rgba(0,0,0,.35)" stroke-width=".6">
+        <polygon points="6,-5 15,-5 15,5 6,5 0,0" fill="#e6cf9f"/><polygon points="0,0 4,-1.6 4,1.6" fill="#3a3b40"/>
+        <rect x="15" y="-5" width="26" height="10" fill="#DAA520"/><rect x="41" y="-5" width="4" height="10" fill="#c4c7cc"/>
+        <rect x="45" y="-5" width="5" height="10" rx="1.5" fill="#f0a9b4"/></g></svg>`;
+      layer.append(pen);
+      return pen;
+    };
+    const at = (el, layerRect) => { const r = el.getBoundingClientRect(); return { l: r.left - layerRect.left, t: r.top - layerRect.top, r: r.right - layerRect.left, b: r.bottom - layerRect.top }; };
+    const els = key => [...layer.querySelectorAll(`[data-k="${key}"]`)];
+    const timers = new Map(), erasing = new Map();
+
+    // Write: the box and leader draw (CSS), and the pencil follows the letters as each one appears
+    const PRE = 500, PER = 45; // must match the .ch transition delay in sketch.css
+    const write = key => {
+      clearTimeout(timers.get(key));
+      timers.delete(key);
+      if (erasing.has(key)) { erasing.get(key).forEach(a => a.cancel()); erasing.delete(key); } // caught mid-erase: put it straight back
+      if (hot.has(key)) return;
+      hot.add(key);
+      els(key).forEach(el => el.classList.add('hot'));
+      const note = layer.querySelector(`p[data-k="${key}"]`);
+      if (!note || reduce) return;
+      const lr = layer.getBoundingClientRect(), chars = [...note.querySelectorAll('.ch')];
+      const total = PRE + chars.length * PER + 250;
+      const pts = chars.map((c, i) => { const p = at(c, lr); return { transform: `translate(${p.r}px, ${p.b - 5}px)`, opacity: 1, offset: (PRE + (i + 1) * PER) / total }; });
+      const first = at(chars[0], lr), last = pts[pts.length - 1];
+      const pen = pencil('write');
+      pen.animate([
+        { transform: `translate(${first.l + 30}px, ${first.b - 30}px)`, opacity: 0, offset: 0 },
+        { transform: `translate(${first.l}px, ${first.b - 5}px)`, opacity: 1, offset: (PRE - 60) / total },
+        ...pts,
+        { transform: last.transform.replace(/\)$/, '') + ') translate(24px, -24px)', opacity: 0, offset: 1 }
+      ], { duration: total, easing: 'linear' }).finished.catch(() => {}).then(() => pen.remove());
+    };
+
+    // Erase: 8 seconds after the pointer leaves, the pencil flips to its eraser and scrubs the note away
+    const erase = key => {
+      timers.delete(key);
+      const note = layer.querySelector(`p[data-k="${key}"]`), g = layer.querySelector(`g[data-k="${key}"]`);
+      const clear = () => {
+        erasing.delete(key);
+        hot.delete(key);
+        els(key).forEach(el => { el.classList.add('still'); el.classList.remove('hot'); });
+        [note, g].forEach(el => el && el.getAnimations({ subtree: true }).forEach(a => a.cancel()));
+        requestAnimationFrame(() => els(key).forEach(el => el.classList.remove('still')));
+      };
+      if (!note || reduce) return clear();
+      const lr = layer.getBoundingClientRect(), r = at(note, lr), D = 1300, N = 9;
+      const pen = pencil('erase');
+      const scrub = Array.from({ length: N + 1 }, (_, i) => ({ transform: `translate(${r.l + (r.r - r.l) * i / N}px, ${i % 2 ? r.b - 2 : r.t + 4}px)`, opacity: 1 }));
+      scrub[0].opacity = 0;
+      const anims = [
+        pen.animate([{ transform: `translate(${r.l - 30}px, ${r.t - 20}px)`, opacity: 0 }, ...scrub, { transform: `translate(${r.r + 30}px, ${r.t - 20}px)`, opacity: 0 }], { duration: D, easing: 'ease-in-out' }),
+        note.animate([{ clipPath: 'inset(-12px -12px -12px -12px)' }, { clipPath: 'inset(-12px -12px -12px -12px)', offset: 0.12 }, { clipPath: 'inset(-12px -12px -12px 100%)', offset: 0.88 }, { clipPath: 'inset(-12px -12px -12px 100%)' }], { duration: D, fill: 'forwards' }),
+        g.animate([{ opacity: 1, filter: 'blur(0px)' }, { opacity: 1, offset: 0.3 }, { opacity: 0, filter: 'blur(2px)' }], { duration: D, fill: 'forwards' })
+      ];
+      erasing.set(key, anims);
+      anims[0].finished.then(() => { pen.remove(); clear(); }, () => pen.remove());
+    };
+
+    // With a mouse, a note writes itself in while the pointer is over the part of the screen it describes,
+    // stays 8 seconds after the pointer leaves, then gets erased. Touch screens have no hover: there the notes simply stay up.
+    if (matchMedia('(hover: hover)').matches) imgs.forEach((img, i) => {
+      const set = e => {
+        const b = box(img), x = (e.pageX - b.x) / b.s, y = (e.pageY - b.y) / b.s;
+        JSON.parse(img.dataset.notes).sort((a, c) => a.y - c.y).forEach((n, k) => {
+          const key = i + ':' + k, pad = 12 / b.s;
+          const over = e.type === 'mousemove' && drawn.has(img) && n.a && x >= n.a[0] - pad && x <= n.a[0] + n.a[2] + pad && y >= n.a[1] - pad && y <= n.a[1] + n.a[3] + pad;
+          if (over) write(key);
+          else if (hot.has(key) && !timers.has(key) && !erasing.has(key)) timers.set(key, setTimeout(() => erase(key), 8000));
+        });
+      };
+      img.addEventListener('mousemove', set);
+      img.addEventListener('mouseleave', set);
+    });
+
+    // Enlarged view: every note for that image at once, in the margins around it. On the image itself only a pencil
+    // outline of each area and a line that stops at the outline's edge, so nothing covers what is being looked at.
+    const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightbox-img');
+    if (lb && lbImg) {
+      const lbLayer = document.createElement('div');
+      lbLayer.className = 'sk-lb';
+      lbLayer.setAttribute('aria-hidden', 'true');
+      lb.append(lbLayer);
+      let shown = '';
+      const drawLb = () => {
+        const open = lb.style.display !== 'none' && lb.style.display !== '';
+        const from = open && innerWidth >= 768 && imgs.find(i => i.src === lbImg.src);
+        lb.classList.toggle('sk-lb-on', !!from);
+        if (!from) { lbLayer.textContent = ''; shown = ''; return; }
+        requestAnimationFrame(() => { // after the image has shrunk to make room
+          if (!lbImg.naturalWidth) return;
+          const again = shown === lbImg.src; // resize: redraw without replaying the drawing
+          shown = lbImg.src;
+          lbLayer.textContent = '';
+          lbLayer.classList.toggle('still', again);
+          const r = lbImg.getBoundingClientRect(), s = r.width / lbImg.naturalWidth, tablet = innerWidth < 1100, GAP = 28;
+          const svg = document.createElementNS(NS, 'svg');
+          lbLayer.append(svg);
+          const last = { l: -1e9, r: -1e9 };
+          JSON.parse(from.dataset.notes).sort((a, c) => a.y - c.y).forEach((n, k) => {
+            const side = tablet ? 'r' : n.side;
+            const room = side === 'l' ? r.left - GAP - 16 : innerWidth - r.right - GAP - 16;
+            if (room < 140) return;
+            const w = Math.min(room, 210), d = (k * 0.2) + 's';
+            const ly = Math.max(r.top + n.y * s, last[side] + 56);
+            last[side] = ly;
+            const lx = side === 'l' ? r.left - GAP : r.right + GAP;
+            let tx = r.left + n.x * s, ty = r.top + n.y * s;
+            if (n.a) {
+              const [ax, ay, aw, ah] = [r.left + n.a[0] * s - 6, r.top + n.a[1] * s - 6, n.a[2] * s + 12, n.a[3] * s + 12];
+              mark(svg, 'path', { d: `M${ax},${ay} L${ax + aw},${ay} L${ax + aw},${ay + ah} L${ax},${ay + ah} Z`, style: `--d:${d}` });
+              tx = side === 'l' ? ax : ax + aw; // stop at the outline, on the side the note is on
+              ty = Math.min(Math.max(ly, ay + 8), ay + ah - 8);
+            }
+            const sx = lx + (side === 'l' ? 6 : -6);
+            mark(svg, 'path', { d: `M${sx},${ly} Q${(sx + tx) / 2},${(ly + ty) / 2 - 8} ${tx},${ty}`, style: `--d:${d}` });
+            if (n.span) {
+              const [x1, y1, x2, y2] = n.span.map((v, j) => j % 2 ? r.top + v * s : r.left + v * s);
+              mark(svg, 'path', { d: `M${x1},${y1} L${x2},${y2} M${x1},${y1 - 5} L${x1},${y1 + 5} M${x2},${y2 - 5} L${x2},${y2 + 5}`, style: `--d:${d}` });
+            }
+            const note = document.createElement('p');
+            note.className = 'sk-note on ' + side;
+            note.textContent = n.t;
+            Object.assign(note.style, { top: ly + 'px', left: (side === 'l' ? lx - w : lx) + 'px', width: w + 'px', '--d': d });
+            lbLayer.append(note);
+          });
+        });
+      };
+      new MutationObserver(drawLb).observe(lb, { attributes: true, attributeFilter: ['style'] });
+      lbImg.addEventListener('load', drawLb);
+      addEventListener('resize', drawLb);
+    }
+
+    render();
+    addEventListener('load', render);
+    imgs.forEach(img => img.addEventListener('load', render)); // lazy images have no size until they load
+    if (document.fonts) document.fonts.ready.then(render);
+    let t;
+    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 150); });
+    // Notes draw in once the image has finished turning from sketch to real (or right away with reduced motion)
+    imgs.forEach(img => {
+      if (reduce || !document.documentElement.classList.contains('sk-on') || img.skRevealed) return show(img);
+      img.addEventListener('sk-revealed', () => setTimeout(() => show(img), 200), { once: true });
     });
   });
 })();

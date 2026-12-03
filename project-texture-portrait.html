@@ -37,7 +37,6 @@
     .project-hero-content { z-index: 2; max-width: 800px; }
     .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 28px; transition: gap 0.2s; }
     .back-link:hover { gap: 12px; }
-    .project-category-tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 5px 16px; margin-bottom: 20px; }
     .project-hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); color: var(--white); line-height: 1.05; margin-bottom: 20px; }
     .project-hero h1 span { color: var(--gold); }
     .project-meta { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 32px; }
@@ -117,9 +116,28 @@
       .nav-links.open { display: flex; }
       .hamburger { display: flex; }
     }
+
+    /* Case-study layout, shared with Villa Albertine and Hand to Hand */
+    .project-content h2 { text-wrap: balance; }
+    .content-block .lede { font-size: 1.15rem; color: var(--text); line-height: 1.75; margin-bottom: 20px; }
+    .figure { margin: 28px 0 0; }
+    .figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: #ffffff; cursor: zoom-in; }
+    .figure figcaption { font-size: 0.85rem; color: var(--silver-dim); margin-top: 12px; line-height: 1.6; }
+    .figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .figure-pair.quad { grid-template-columns: repeat(4, 1fr); }
+    .library-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; }
+    .library-point { background: var(--surface); border: 1px solid var(--line); padding: 22px 22px 20px; }
+    .library-point h3 { color: var(--gold); font-size: 1rem; margin-bottom: 8px; }
+    .library-point p { color: var(--silver); font-size: 0.9rem; line-height: 1.7; margin: 0; }
+    .learned-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 8px; }
+    @media (max-width: 900px) {
+      .library-points { grid-template-columns: 1fr; }
+
+    }
+    @media (max-width: 600px) { .figure-pair:not(.quad) { grid-template-columns: 1fr; } .figure-pair.quad { grid-template-columns: 1fr 1fr; } }
   </style>
-  <link rel="stylesheet" href="sketch.css?v=2" />
-  <script src="sketch.js?v=3"></script>
+  <link rel="stylesheet" href="sketch.css?v=11" />
+  <script src="sketch.js?v=11"></script>
 </head>
 <body>
 
@@ -142,7 +160,6 @@
   <div class="hero-corner"></div>
   <div class="project-hero-content">
     <a href="index.html#portfolio" class="back-link">← Back to Portfolio</a>
-    <div class="project-category-tag">Drawing</div>
     <h1>Texture <span>Portrait</span></h1>
     <div class="project-meta">
       <div class="meta-item">
@@ -151,7 +168,7 @@
       </div>
       <div class="meta-item">
         <div class="meta-label">Type</div>
-        <div class="meta-value">Drawing — Work in Progress</div>
+        <div class="meta-value">Drawing, work in progress</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Medium</div>
@@ -166,97 +183,87 @@
 </div>
 
 <div class="project-cover">
-  <img src="Texture_ Portrait_Final.jpeg" alt="Texture Portrait" onclick="openLightbox(this.src)" />
+  <img src="Texture_ Portrait_Final.jpeg" alt="Texture Portrait" width="4032" height="3024" onclick="openLightbox(this.src)" />
 </div>
 
 <div class="project-content">
 
-  <div class="wip-banner">⚠ Work In Progress — This project is still being developed</div>
+  <div class="wip-banner">Work in progress: I'm still refining this piece.</div>
 
   <div class="content-block">
-    <div class="content-block-label">Overview</div>
+    <h2>A portrait drawn in textures</h2>
     <div class="gold-rule"></div>
-    <h2>Project Overview</h2>
-    <p>Texture Portrait is a drawing class project that takes a portrait of a person and transforms it by replacing key facial features with textures and patterns. Rather than rendering the face in a traditional way, each area of the face becomes a canvas for a different texture — bringing the portrait to life through pattern, shading, and deliberate mark-making.</p>
-    <p>This project is a direct application of every skill developed in drawing class — rendering, shading, texture, pattern recognition, and the ability to understand how light and form interact. It is currently a work in progress, with the final piece still being refined.</p>
-  </div>
-
-  <div class="content-block-label">Challenge & Response</div>
-  <div class="gold-rule"></div>
-  <div class="problem-solution">
-    <div class="ps-card problem">
-      <div class="ps-label">The Challenge</div>
-      <h3>What needed solving?</h3>
-      <p>How do you take a realistic portrait and make it feel new and expressive without losing the likeness of the subject? The challenge was finding the balance between abstraction and representation.</p>
-    </div>
-    <div class="ps-card solution">
-      <div class="ps-label">The Approach</div>
-      <h3>How I approached it</h3>
-      <p>By isolating individual facial features and treating each one as an opportunity for a different texture or pattern, the portrait becomes something greater than the sum of its parts — familiar yet transformed.</p>
-    </div>
+    <p class="lede">Texture Portrait is a pencil drawing for my drawing class. I took a portrait and replaced key facial features with textures and patterns. Each area of the face gets its own texture, built up through pattern, shading and deliberate mark-making.</p>
+    <p>The piece pulls together what I've learned in drawing class: rendering, shading, texture, pattern recognition and how light and form interact. It's still a work in progress, and I'm refining it now.</p>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Process</div>
+    <h2>Likeness versus abstraction</h2>
     <div class="gold-rule"></div>
-    <h2>My Design Process</h2>
-    <div class="process-timeline">
-      <div class="timeline-item">
-        <div class="timeline-number">01</div>
-        <div class="timeline-content">
-          <h4>Portrait Selection & Reference</h4>
-          <p>Selected a portrait reference and studied the facial structure — understanding where shadows fall, how features are shaped, and where texture would have the most visual impact.</p>
-        </div>
+    <div class="library-points">
+      <div class="library-point">
+        <h3>Keep the likeness</h3>
+        <p>I wanted a realistic portrait to feel new and expressive without losing the subject's likeness. That meant balancing abstraction and representation.</p>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-number">02</div>
-        <div class="timeline-content">
-          <h4>Texture & Pattern Planning</h4>
-          <p>Mapped out which textures and patterns would be applied to which areas of the face. Each decision was intentional — the texture had to feel like it belonged to that part of the portrait.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-number">03</div>
-        <div class="timeline-content">
-          <h4>Drawing & Rendering</h4>
-          <p>Applied pencil rendering techniques to build up each texture area — using shading, hatching, and mark-making to create depth and dimension within each pattern.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-number">04</div>
-        <div class="timeline-content">
-          <h4>Refinement (In Progress)</h4>
-          <p>The piece is still being refined — tightening up texture transitions, adding detail to under-developed areas, and ensuring the overall composition reads as a unified portrait.</p>
-        </div>
+      <div class="library-point">
+        <h3>One texture per feature</h3>
+        <p>I isolated individual facial features and gave each one its own texture or pattern, so the face stays familiar but looks transformed.</p>
       </div>
     </div>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Gallery</div>
+    <h2>From reference to rendering</h2>
     <div class="gold-rule"></div>
-    <h2>Progress Versions</h2>
-    <p>The following images document the progression of the piece from early versions to the current state of the work in progress.</p>
-    <div class="gallery-grid">
-      <div class="gallery-item">
-        <img src="Texture_ Portrait_V1.jpeg" alt="Texture Portrait Version 1" onclick="openLightbox(this.src)" />
+        <div class="library-points">
+      <div class="library-point">
+        <h3>Choosing the reference</h3>
+        <p>I picked a portrait reference and studied the facial structure: where shadows fall, how the features are shaped, and where texture would have the most impact.</p>
       </div>
-      <div class="gallery-item">
-        <img src="Texture_ Portrait_V2.jpeg" alt="Texture Portrait Version 2" onclick="openLightbox(this.src)" />
+      <div class="library-point">
+        <h3>Planning textures by feature</h3>
+        <p>I mapped out which textures and patterns would go on which areas of the face. Each texture had to feel like it belonged to its part of the portrait.</p>
       </div>
-      <div class="gallery-item">
-        <img src="Texture_ Portrait_V3.jpeg" alt="Texture Portrait Version 3" onclick="openLightbox(this.src)" />
+      <div class="library-point">
+        <h3>Building texture in pencil</h3>
+        <p>I built up each texture area in pencil, using shading, hatching and mark-making to give each pattern depth.</p>
       </div>
-      <div class="gallery-item">
-        <img src="Texture_ Portrait_Final.jpeg" alt="Texture Portrait Final" onclick="openLightbox(this.src)" />
+      <div class="library-point">
+        <h3>Refining (in progress)</h3>
+        <p>I'm still refining it: tightening the transitions between textures, adding detail to underdeveloped areas, and making sure the whole composition reads as one portrait.</p>
       </div>
     </div>
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Tools & Technologies</div>
+    <h2>The drawing so far</h2>
     <div class="gold-rule"></div>
+    <p>These images show the piece from early versions to where it stands now.</p>
+    <div class="figure-pair">
+        <figure class="figure">
+          <img src="Texture_ Portrait_V1.jpeg" alt="Texture Portrait Version 1" width="4032" height="3024" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Texture Portrait Version 1</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="Texture_ Portrait_V2.jpeg" alt="Texture Portrait Version 2" width="4032" height="3024" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Texture Portrait Version 2</figcaption>
+        </figure>
+    </div>
+    <div class="figure-pair">
+        <figure class="figure">
+          <img src="Texture_ Portrait_V3.jpeg" alt="Texture Portrait Version 3" width="4032" height="3024" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Texture Portrait Version 3</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="Texture_ Portrait_Final.jpeg" alt="Texture Portrait Final" width="4032" height="3024" loading="lazy" onclick="openLightbox(this.src)" />
+          <figcaption>Texture Portrait, current version</figcaption>
+        </figure>
+    </div>
+  </div>
+
+  <div class="content-block">
     <h2>Built With</h2>
+    <div class="gold-rule"></div>
     <div class="tools-grid">
       <span class="tool-tag">Pencil</span>
       <span class="tool-tag">Texture & Pattern</span>
@@ -268,24 +275,23 @@
   </div>
 
   <div class="content-block">
-    <div class="content-block-label">Reflection</div>
-    <div class="gold-rule"></div>
     <h2>What I Learned</h2>
+    <div class="gold-rule"></div>
     <div class="learned-grid">
       <div class="learned-card">
         <div class="learned-number">01</div>
-        <h4>Texture Tells a Story</h4>
-        <p>Every texture choice communicates something — rough, smooth, organic, geometric. Learning to use texture intentionally made my work more expressive and meaningful.</p>
+        <h3>Each texture says something</h3>
+        <p>Rough, smooth, organic and geometric textures each say something different. Choosing them on purpose made my drawing more expressive.</p>
       </div>
       <div class="learned-card">
         <div class="learned-number">02</div>
-        <h4>Rendering Takes Patience</h4>
-        <p>Building up a believable texture through pencil requires time and repetition. This project taught me that great drawing is less about talent and more about persistence.</p>
+        <h3>Pencil texture takes patience</h3>
+        <p>Building a believable texture in pencil takes time and repetition. This project taught me that good drawing comes from persistence.</p>
       </div>
       <div class="learned-card">
         <div class="learned-number">03</div>
-        <h4>Unfinished Work Has Value</h4>
-        <p>Showing work in progress is part of being a designer. It demonstrates process, growth, and the ability to think critically about what a piece still needs.</p>
+        <h3>Showing unfinished work</h3>
+        <p>Sharing work in progress is part of being a designer. It shows how I work and what I think the piece still needs.</p>
       </div>
     </div>
   </div>
