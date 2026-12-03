@@ -25,15 +25,17 @@
     .nav-links a:hover { color: var(--gold); }
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
 
-    #home {
-      min-height: 100vh;
-      /* Blueprint graph paper: the sketch is drawn on it */
+    /* Blueprint graph paper: one sheet under the hero and About, so the sketch and the sketchbook share it */
+    .blueprint {
       background:
         linear-gradient(rgba(140,180,225,0.13) 1px, transparent 1px) 0 0 / 32px 32px,
         linear-gradient(90deg, rgba(140,180,225,0.13) 1px, transparent 1px) 0 0 / 32px 32px,
         linear-gradient(rgba(140,180,225,0.08) 1px, transparent 1px) 0 0 / 160px 160px,
         linear-gradient(90deg, rgba(140,180,225,0.08) 1px, transparent 1px) 0 0 / 160px 160px,
-        linear-gradient(155deg, #0c1a2b 0%, #0c1a2b 45%, #12253b 100%);
+        linear-gradient(170deg, #12253b 0%, #0c1a2b 45%, #0a1624 100%);
+    }
+    #home {
+      min-height: 100vh;
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden; padding-top: 80px;
     }
@@ -43,7 +45,6 @@
     .starfield { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
     .star { position: absolute; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 6px 1px rgba(240,192,64,0.65); animation: twinkle 4s ease-in-out infinite; }
     @keyframes twinkle { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.85; } }
-    .hero-wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 90px; z-index: 2; display: block; }
     /* Hero: the name (the dream) beside the finished work (the reality) */
     .hero-inner { position: relative; z-index: 3; width: 100%; max-width: 1240px; margin: 0 auto; padding: 48px 48px 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
     .hero-name { font-size: clamp(2.75rem, 5.6vw, 5.25rem); color: var(--silver); line-height: 1.02; letter-spacing: -0.01em; margin-bottom: 20px; }
@@ -85,19 +86,33 @@
     .section-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--text); line-height: 1.15; margin-bottom: 16px; }
     .section-rule { width: 50px; height: 2px; background: var(--gold); margin: 0 auto; }
 
-    #about { background: var(--surface); }
+    /* Sketchbook page: a taped print drops onto the blueprint, then each skill gets circled by hand */
     .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 72px; max-width: 1100px; margin: 0 auto; align-items: center; }
-    .about-img-wrap { position: relative; }
-    .about-img-wrap::before { content: ''; position: absolute; inset: -34px; background: radial-gradient(circle, rgba(196,199,204,0.1), transparent 70%); z-index: 0; }
-    .about-img-box { width: 100%; aspect-ratio: 3/4; background: var(--navy-mid); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-    .about-img-box::after { content: ''; position: absolute; bottom: -14px; right: -14px; width: 100%; height: 100%; border: 2px solid var(--gold); z-index: 0; pointer-events: none; }
-    .about-img-initials { font-size: 5rem; font-family: 'Georgia', serif; color: rgba(218,165,32,0.35); font-weight: bold; position: relative; z-index: 1; }
-    .about-text .eyebrow { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .about-print { position: relative; background: #ececee; padding: 14px 14px 56px; transform: rotate(-3deg); box-shadow: 0 24px 48px -16px rgba(0,0,0,0.7); }
+    .about-print img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; display: block; }
+    .about-print-name { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; color: #26272b; font-size: 0.95rem; }
+    .about-tape { position: absolute; width: 110px; height: 30px; background: rgba(218,165,32,0.55); top: -14px; left: 50%; transform: translateX(-50%) rotate(4deg); }
+    .about-img-wrap.in-view .about-print { animation: print-drop 0.9s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes print-drop { from { opacity: 0; transform: rotate(-9deg) translateY(-40px); } to { opacity: 1; transform: rotate(-3deg); } }
     .about-text h2 { font-size: 2.2rem; color: var(--text); margin-bottom: 10px; line-height: 1.2; }
-    .about-slogan { font-size: 1.05rem; color: var(--gold); font-style: italic; margin-bottom: 22px; border-left: 3px solid var(--gold); padding-left: 14px; }
+    .about-slogan { font-size: 1.05rem; color: var(--gold); font-style: italic; margin-bottom: 22px; }
     .about-text p { color: var(--silver); line-height: 1.85; margin-bottom: 18px; }
-    .about-skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-    .skill-tag { background: var(--surface-raised); border: 1px solid var(--line); color: var(--silver); padding: 7px 16px; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .about-skills { display: flex; flex-wrap: wrap; gap: 22px 30px; margin-top: 30px; list-style: none; }
+    .skill-tag { position: relative; padding: 12px 22px; color: var(--text); font-size: 1.1rem; }
+    .skill-tag svg { position: absolute; inset: -8px -12px; width: calc(100% + 24px); height: calc(100% + 16px); overflow: visible; transform: rotate(var(--tilt, -2deg)); filter: url(#pencil); }
+    .skill-tag path { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .skill-tag .pass-1 { stroke-width: 1.2; }
+    .skill-tag .pass-2 { stroke-width: 0.8; opacity: 0.6; }
+    .skill-tag:nth-child(3n+2) { --tilt: 2deg; }
+    .skill-tag:nth-child(3n) { --tilt: -4deg; }
+    .about-text.in-view .skill-tag .pass-1 { animation: circle-draw 0.8s cubic-bezier(.5,0,.3,1) var(--d) forwards; }
+    .about-text.in-view .skill-tag .pass-2 { animation: circle-draw 0.6s cubic-bezier(.5,0,.3,1) calc(var(--d) + 0.55s) forwards; }
+    @keyframes circle-draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .about-img-wrap.in-view .about-print, .about-text.in-view .skill-tag path { animation: none; }
+      .skill-tag path { stroke-dashoffset: 0; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
 
     /* Blueprint grid: the idea now has structure — reality is precise, built, engineered */
     #portfolio { background: var(--bg); background-image: linear-gradient(rgba(196,199,204,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(196,199,204,0.045) 1px, transparent 1px); background-size: 44px 44px; }
@@ -198,6 +213,7 @@
   </div>
 </nav>
 
+<div class="blueprint">
 <section id="home">
   <div class="hero-inner">
     <div class="hero-intro">
@@ -254,38 +270,39 @@
       </g>
     </svg>
   </div>
-  <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,32 C240,80 480,0 720,24 C960,48 1200,88 1440,40 L1440,80 L0,80 Z" fill="#121214"></path>
-  </svg>
 </section>
 
 <section id="about">
   <div class="about-grid">
     <div class="about-img-wrap reveal">
-      <div class="about-img-box" style="overflow: hidden; padding: 0;">
-        <img src="marcus-holden-profile.jpg" alt="Marcus Holden in a black t-shirt" width="1191" height="1600" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" />
-      </div>
+      <figure class="about-print">
+        <span class="about-tape" aria-hidden="true"></span>
+        <img src="marcus-holden-profile.jpg" alt="Marcus Holden in a black t-shirt" width="1191" height="1600" loading="lazy" />
+        <figcaption class="about-print-name">Marcus Holden</figcaption>
+      </figure>
     </div>
     <div class="about-text reveal">
-      <div class="eyebrow">About Me</div>
       <h2>Design With a Purpose</h2>
       <div class="about-slogan">"Designing Experiences That Actually Work."</div>
-      <p>I'm Marcus Holden — a UX experience designer who cares most about how a person actually moves through what I build, not just how it looks. Research and understanding the user come first; the visuals follow from that.</p>
-      <p>Every project starts with the same question: what is this person trying to do, and where's the friction? User research, personas, and testing shape the decisions long before a wireframe or a final screen shows up. Illustration, branding, and digital art are things I love and do well — but they're in service of the experience, not a substitute for it.</p>
-      <p>When I'm not deep in a UX process, you'll find me sketching or making digital art — though even there, I'm usually still thinking about how someone will experience it.</p>
-      <div class="about-skills">
-        <span class="skill-tag">UX Design</span>
-        <span class="skill-tag">UI Design</span>
-        <span class="skill-tag">User Research</span>
-        <span class="skill-tag">Wireframing</span>
-        <span class="skill-tag">Prototyping</span>
-        <span class="skill-tag">Typography</span>
-        <span class="skill-tag">Branding</span>
-        <span class="skill-tag">Photoshop</span>
-      </div>
+      <p>I'm Marcus Holden, a UX designer who loves taking an idea from a rough sketch to something people can use. Research and understanding the user come first, and the visuals follow.</p>
+      <p>Every project starts with one question: what is this person trying to do, and where's the friction? User research, personas and testing shape my decisions before I get to wireframes or final screens.</p>
+      <p>One of my favorite things to do is watch how people experience what's around them, like when they walk through a mall or a museum. I want to know how they interpret it, whether I built it or someone built it before me, and what's going through their minds along the way. Understanding how people experience things is what makes me love this work.</p>
+      <p>I also love illustration, branding and digital art, and I'm good at them, but they serve the experience. When I'm not deep in a UX project, I'm usually sketching or making digital art, and even then I'm thinking about how someone will experience it.</p>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter></svg>
+      <ul class="about-skills" aria-label="Skills">
+        <li class="skill-tag" style="--d:0.50s">UX Design<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:0.65s">UI Design<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:0.80s">User Research<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:0.95s">Wireframing<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:1.10s">Prototyping<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:1.25s">Typography<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:1.40s">Branding<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+        <li class="skill-tag" style="--d:1.55s">Photoshop<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="pass-1" pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/><path class="pass-2" pathLength="1" d="M88 8 C99 16 98 30 80 35 C60 41 22 40 8 31 C1 25 3 14 14 9"/></svg></li>
+      </ul>
     </div>
   </div>
 </section>
+</div>
 
 <section id="portfolio">
   <div class="section-header reveal">
