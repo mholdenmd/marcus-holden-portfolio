@@ -1,0 +1,14 @@
+/* Project pages: the same blueprint sheet as the home page, and every image draws in as a pencil sketch before the real work wipes in. */
+body { background:
+  linear-gradient(rgba(140,180,225,0.13) 1px, transparent 1px) 0 0 / 32px 32px,
+  linear-gradient(90deg, rgba(140,180,225,0.13) 1px, transparent 1px) 0 0 / 32px 32px,
+  linear-gradient(rgba(140,180,225,0.08) 1px, transparent 1px) 0 0 / 160px 160px,
+  linear-gradient(90deg, rgba(140,180,225,0.08) 1px, transparent 1px) 0 0 / 160px 160px,
+  #0b1726; }
+.project-hero, .project-cover { background: transparent !important; }
+
+/* Hidden only until its sketch is in place (sketch.js adds .sk-on; reduced motion never does) */
+.sk-on img:not(nav img, footer img, [id=lightbox-img], .scroll-frame img, .sk-ghost img, .sk-done) { opacity: 0; }
+.sk-ghost { position: absolute; z-index: 5; overflow: hidden; pointer-events: none; background: #0b1726; }
+.sk-ghost img { filter: url(#edges); mix-blend-mode: screen; opacity: .85; }
+.sk-edge { position: absolute; z-index: 6; width: 2px; background: #DAA520; pointer-events: none; }

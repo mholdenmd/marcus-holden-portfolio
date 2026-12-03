@@ -70,7 +70,7 @@
     .hero-sketch.finished .sk-fill { animation: sk-fade .7s ease var(--d, 0s) forwards; }
     @keyframes sk-draw { to { stroke-dashoffset: 0; } }
     @keyframes sk-fade { to { opacity: 1; } }
-    .btn-primary:focus-visible, .btn-outline:focus-visible, .portfolio-card:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
+    .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
     @media (prefers-reduced-motion: reduce) {
       .hero-sketch .sk-ln { animation: none; stroke-dashoffset: 0; }
       .hero-sketch .sk-lines, .hero-sketch .sk-ln { transition: none; }
@@ -114,25 +114,56 @@
       .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    /* Blueprint grid: the idea now has structure — reality is precise, built, engineered */
-    #portfolio { background: var(--bg); background-image: linear-gradient(rgba(196,199,204,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(196,199,204,0.045) 1px, transparent 1px); background-size: 44px 44px; }
-    .portfolio-tabs { display: flex; justify-content: center; margin-bottom: 56px; flex-wrap: wrap; gap: 4px; }
-    .tab-btn { padding: 12px 28px; background: none; border: 1.5px solid var(--line-strong); color: var(--silver); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
-    .tab-btn:hover { border-color: var(--silver); color: var(--text); }
-    .tab-btn.active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
-    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
-    .portfolio-card { display: block; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
-    .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,0.55); border-color: var(--line-strong); }
-    .card-img { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; }
-    .card-accent-1 .card-img { background: linear-gradient(135deg, #0a0a0b, #232327); }
-    .card-accent-2 .card-img { background: linear-gradient(135deg, #141416, #1d1d20); }
-    .card-accent-3 .card-img { background: linear-gradient(135deg, #101012, #26272b); }
-    .card-accent-4 .card-img { background: linear-gradient(135deg, #0a0a0b, #2a2b2f); }
-    .card-img-icon { width: 56px; height: 56px; border: 1.5px solid rgba(218,165,32,0.4); display: flex; align-items: center; justify-content: center; color: rgba(218,165,32,0.6); font-size: 1.4rem; }
-    .card-body { padding: 22px 24px; border-top: 2px solid var(--gold); }
-    .card-category { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-    .card-title { font-size: 1.05rem; color: var(--text); margin-bottom: 8px; }
-    .card-desc { font-size: 0.85rem; color: var(--silver-dim); line-height: 1.6; }
+    /* Portfolio: a pin-up wall on the same blueprint sheet. Prints get taped up, snap off on filter, scan from sketch to final on hover. */
+    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 64px; list-style: none; }
+    .filters button { position: relative; background: none; border: 0; color: var(--silver); font: inherit; font-size: 1rem; padding: 12px 18px; min-height: 44px; cursor: pointer; }
+    .filters button:hover, .filters button[aria-pressed="true"] { color: var(--text); }
+    .filters button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+    .filters svg { position: absolute; inset: -4px -8px; width: calc(100% + 16px); height: calc(100% + 8px); overflow: visible; filter: url(#pencil); pointer-events: none; }
+    .filters path { fill: none; stroke: var(--gold); stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s cubic-bezier(.5,0,.3,1); }
+    .filters button[aria-pressed="true"] path { stroke-dashoffset: 0; }
+    #portfolio { overflow-x: clip; }
+    .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; max-width: 1200px; margin: 0 auto; }
+    .wall.pending .slot { visibility: hidden; }
+    .slot { position: relative; transform: rotate(var(--r)); }
+    .slot:nth-child(3n+1) { --r: -2deg; --fall: -14deg; } .slot:nth-child(3n+2) { --r: 1.5deg; --fall: 12deg; } .slot:nth-child(3n) { --r: -1deg; --fall: -8deg; }
+    .print { display: block; color: inherit; text-decoration: none; background: #ececee; padding: 12px 12px 18px; box-shadow: 0 18px 36px -14px rgba(0,0,0,.75); transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
+    .print:hover, .print:focus-visible { transform: translateY(-6px); box-shadow: 0 28px 48px -16px rgba(0,0,0,.85); outline: none; }
+    .print:focus-visible { box-shadow: 0 0 0 3px var(--gold-light); }
+    .print .card-body { padding-top: 14px; }
+    .print .card-category { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #6e510e; margin-bottom: 6px; }
+    .print .card-title { font-size: 1.05rem; color: #141416; margin-bottom: 8px; }
+    .print .card-desc { font-size: 0.85rem; color: #3a3b40; line-height: 1.6; }
+    .tape { position: absolute; top: 4px; width: 62px; height: 20px; background: rgba(218,165,32,.6); z-index: 2; pointer-events: none; }
+    .tape.l { left: -12px; transform: rotate(-38deg); transform-origin: left center; }
+    .tape.r { right: -12px; transform: rotate(38deg); transform-origin: right center; }
+    .media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0b1726; }
+    .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .media .sketch { filter: url(#edges); mix-blend-mode: screen; opacity: .85; }
+    .media .final { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.65,0,.35,1); }
+    .media .edge { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--gold); opacity: 0; }
+    .print:hover .final, .print:focus-visible .final, .print.shown .final { clip-path: inset(0 0 0 0); }
+    .print:hover .edge, .print:focus-visible .edge, .print.shown .edge { animation: edge .9s cubic-bezier(.65,0,.35,1) forwards; }
+    @keyframes edge { 0% { opacity: 1; left: 0; } 95% { opacity: 1; } 100% { opacity: 0; left: 100%; } }
+    .slot.up .print { animation: pin-up .6s cubic-bezier(.2,.8,.3,1) calc(var(--i) * .12s) backwards; }
+    .slot.up .tape.l { animation: tape-l .25s ease-out calc(var(--i) * .12s + .5s) backwards; }
+    .slot.up .tape.r { animation: tape-r .25s ease-out calc(var(--i) * .12s + .65s) backwards; }
+    @keyframes pin-up { 0% { opacity: 0; transform: translateY(-70px) rotate(calc(var(--r) * -3)) scale(1.07); box-shadow: 0 60px 70px -20px rgba(0,0,0,.6); } 70% { opacity: 1; transform: translateY(3px) scale(.995); } 100% { transform: none; } }
+    @keyframes tape-l { from { transform: rotate(-38deg) scaleX(0); } }
+    @keyframes tape-r { from { transform: rotate(38deg) scaleX(0); } }
+    .slot.off .tape, .slot.pulled .tape { animation: tape-rip .18s ease-in calc(var(--i, 0) * .05s) forwards; }
+    .slot.off .print { animation: snap-off .5s cubic-bezier(.5,0,.8,.4) calc(var(--i) * .05s + .08s) forwards; }
+    @keyframes tape-rip { to { opacity: 0; translate: 0 -10px; } }
+    @keyframes snap-off { 15% { transform: translateY(-8px) rotate(calc(var(--fall) * -.15)); } 100% { opacity: 0; transform: translateY(160px) rotate(var(--fall)); } }
+    /* Clicked print: pulled off the wall toward the viewer, then the blueprint takes over the screen */
+    .pull-card { position: fixed; z-index: 300; margin: 0; pointer-events: none; transform-origin: center; }
+    .pull-cover { position: fixed; inset: 0; z-index: 301; opacity: 0; pointer-events: none; }
+    @media (max-width: 900px) { .wall { grid-template-columns: 1fr; max-width: 520px; } .filters { gap: 4px 2px; } .filters button { padding: 12px 12px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .filters path, .print, .media .final { transition: none; }
+      .slot .print, .slot .tape { animation: none !important; }
+      .media .final { clip-path: none; } .media .edge { display: none; }
+    }
 
     #contact { background: var(--surface); color: var(--text); position: relative; overflow: hidden; }
     #contact .starfield .star { animation-duration: 5s; }
@@ -302,110 +333,76 @@
     </div>
   </div>
 </section>
-</div>
 
 <section id="portfolio">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Edge detection: turns each image into light pencil lines on the blueprint -->
+    <filter id="edges" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="3"/><feFuncG type="linear" slope="3.4"/><feFuncB type="linear" slope="4"/></feComponentTransfer></filter>
+  </svg>
   <div class="section-header reveal">
-    <div class="section-eyebrow">My Work</div>
     <h2 class="section-title">Portfolio</h2>
     <div class="section-rule"></div>
   </div>
-  <div class="portfolio-tabs">
-    <button class="tab-btn active" onclick="filterPortfolio('all',this)">All</button>
-    <button class="tab-btn" onclick="filterPortfolio('ui-design',this)">UI Design</button>
-    <button class="tab-btn" onclick="filterPortfolio('ux-design',this)">UX Design</button>
-    <button class="tab-btn" onclick="filterPortfolio('graphic-design',this)">Graphic Design</button>
-    <button class="tab-btn" onclick="filterPortfolio('drawing',this)">Drawing</button>
-  </div>
-
-  <div class="portfolio-grid">
-
-    <!-- Villa Albertine x SCADpro – Sponsored Course (title format per SCADpro guidelines and NDA) -->
-    <a class="portfolio-card" data-category="ux-design" href="project-villa-albertine.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="villa-albertine/va-library-cover.jpg" alt="Villa Albertine UI Pattern Library cover" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">UX/UI Design · Design System</div>
-        <h3 class="card-title">Villa Albertine x SCADpro – Sponsored Course</h3>
-        <p class="card-desc">My role as UX/UI designer: site structure, the mega menu navigation, a footer redesign, and the UI pattern library that documents every style, component and pattern.</p>
-      </div>
-    </a>
-
-    <!-- Hand to Hand — UXDG 315 Project 4, Apple concept (not affiliated) -->
-    <a class="portfolio-card" data-category="ux-design" href="project-hand-to-hand.html">
-      <div class="card-img" style="padding: 0; overflow: hidden; background: #ffffff;">
-        <img src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand team orbit with the hand-off panel open" style="width: 100%; height: 100%; object-fit: cover; object-position: center;" loading="lazy" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">UX/UI Design · macOS Concept</div>
-        <h3 class="card-title">Hand to Hand: A Mac Concept for Apple</h3>
-        <p class="card-desc">A solo concept for handing work to a person, not a folder: sealed files that open with Face ID, a live walkthrough, and access you can take back.</p>
-      </div>
-    </a>
-
-    <!-- Pangeoria — SCAD SERVE capstone, flagship project -->
-    <a class="portfolio-card" data-category="ux-design" href="project-pangeoria.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="pangeoria-title-slide.png" alt="Pangeoria Project — SCAD SERVE x Ronald McDonald House Atlanta" style="width: 100%; height: 100%; object-fit: cover;" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">UX Design · AR / Immersive</div>
-        <h3 class="card-title">Pangeoria</h3>
-        <p class="card-desc">An immersive AR experience system for kids at Ronald McDonald House Charities Atlanta — movement-based quests and play as dignity-restoring design. SCAD SERVE capstone.</p>
-      </div>
-    </a>
-
-    <!-- Mobile App Interface -->
-    <a class="portfolio-card card-accent-3" data-category="ui-design" href="project-mobile-app.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="Frame 134.png" alt="Mobile App Interface" style="width: 100%; height: 100%; object-fit: cover;" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">UI Design</div>
-        <h3 class="card-title">Mobile App Interface</h3>
-        <p class="card-desc">Designed a clean, accessible mobile interface focused on reducing cognitive load and improving task completion rates.</p>
-      </div>
-    </a>
-
-    <!-- Lustful Sins -->
-    <a class="portfolio-card card-accent-4" data-category="graphic-design" href="project-lustful-sins.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="LipsOfSins_Final.jpeg" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" alt="Lustful Sins" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">Graphic Design</div>
-        <h3 class="card-title">Lustful Sins</h3>
-        <p class="card-desc">A digital art collage exploring lust — one of the seven deadly sins. Built from multiple layered photographs over three weeks.</p>
-      </div>
-    </a>
-
-    <!-- One Point Perspective -->
-    <a class="portfolio-card card-accent-2" data-category="drawing" href="project-one-point-perspective.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="1-point_Final.jpeg" style="width: 100%; height: 100%; object-fit: cover;" alt="One Point Perspective" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">Drawing</div>
-        <h3 class="card-title">One Point Perspective</h3>
-        <p class="card-desc">A pencil drawing exploring depth, scale, and spatial relationships through one point perspective and rendering techniques.</p>
-      </div>
-    </a>
-
-    <!-- Texture Portrait — PLACEHOLDER FOR NOW -->
-    <a class="portfolio-card card-accent-1" data-category="drawing" href="project-texture-portrait.html">
-      <div class="card-img" style="padding: 0; overflow: hidden;">
-        <img src="Texture_ Portrait_Final.jpeg" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" alt="Texture Portrait" />
-      </div>
-      <div class="card-body">
-        <div class="card-category">Drawing</div>
-        <h3 class="card-title">Texture Portrait</h3>
-        <p class="card-desc">A portrait drawing combining facial features with textures and patterns — a work in progress showcasing rendering and shading skills.</p>
-      </div>
-    </a>
-
+  <ul class="filters" aria-label="Filter projects">
+    <li><button data-f="all" aria-pressed="true">All<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/></svg></button></li>
+    <li><button data-f="ui-design" aria-pressed="false">UI Design<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/></svg></button></li>
+    <li><button data-f="ux-design" aria-pressed="false">UX Design<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/></svg></button></li>
+    <li><button data-f="graphic-design" aria-pressed="false">Graphic Design<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/></svg></button></li>
+    <li><button data-f="drawing" aria-pressed="false">Drawing<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M16 7 C42 0 88 1 96 14 C103 28 74 38 46 38 C18 38 1 31 3 19 C5 9 26 3 54 4 C66 4 78 7 85 11"/></svg></button></li>
+  </ul>
+  <div class="wall">
+    <div class="slot" data-f="ux-design">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-villa-albertine.html">
+        <div class="media"><img class="sketch" src="villa-albertine/va-library-cover.jpg" alt="" width="1109" height="465" loading="lazy" /><img class="final" src="villa-albertine/va-library-cover.jpg" alt="Villa Albertine UI Pattern Library cover" width="1109" height="465" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">UX/UI Design · Design System</div><h3 class="card-title">Villa Albertine x SCADpro – Sponsored Course</h3><p class="card-desc">My role as UX/UI designer: site structure, the mega menu navigation, a footer redesign, and the UI pattern library that documents every style, component and pattern.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="ux-design">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-hand-to-hand.html">
+        <div class="media"><img class="sketch" src="apple-hand-to-hand/h2h-02-access.jpg" alt="" width="1512" height="993" loading="lazy" /><img class="final" src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand team orbit with the hand-off panel open" width="1512" height="993" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">UX/UI Design · macOS Concept</div><h3 class="card-title">Hand to Hand: A Mac Concept for Apple</h3><p class="card-desc">A solo concept for handing work to a person, not a folder: sealed files that open with Face ID, a live walkthrough, and access you can take back.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="ux-design">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-pangeoria.html">
+        <div class="media"><img class="sketch" src="pangeoria-title-slide.png" alt="" width="1400" height="787" loading="lazy" /><img class="final" src="pangeoria-title-slide.png" alt="Pangeoria Project — SCAD SERVE x Ronald McDonald House Atlanta" width="1400" height="787" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">UX Design · AR / Immersive</div><h3 class="card-title">Pangeoria</h3><p class="card-desc">An immersive AR experience system for kids at Ronald McDonald House Charities Atlanta — movement-based quests and play as dignity-restoring design. SCAD SERVE capstone.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="ui-design">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-mobile-app.html">
+        <div class="media"><img class="sketch" src="Frame 134.png" alt="" width="1104" height="1134" loading="lazy" /><img class="final" src="Frame 134.png" alt="Mobile App Interface" width="1104" height="1134" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">UI Design</div><h3 class="card-title">Mobile App Interface</h3><p class="card-desc">Designed a clean, accessible mobile interface focused on reducing cognitive load and improving task completion rates.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="graphic-design">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-lustful-sins.html">
+        <div class="media"><img class="sketch" src="LipsOfSins_Final.jpeg" alt="" width="2788" height="3181" loading="lazy" /><img class="final" src="LipsOfSins_Final.jpeg" alt="Lustful Sins" width="2788" height="3181" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">Graphic Design</div><h3 class="card-title">Lustful Sins</h3><p class="card-desc">A digital art collage exploring lust — one of the seven deadly sins. Built from multiple layered photographs over three weeks.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="drawing">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-one-point-perspective.html">
+        <div class="media"><img class="sketch" src="1-point_Final.jpeg" alt="" width="4032" height="3024" loading="lazy" /><img class="final" src="1-point_Final.jpeg" alt="One Point Perspective" width="4032" height="3024" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">Drawing</div><h3 class="card-title">One Point Perspective</h3><p class="card-desc">A pencil drawing exploring depth, scale, and spatial relationships through one point perspective and rendering techniques.</p></div>
+      </a>
+    </div>
+    <div class="slot" data-f="drawing">
+      <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+      <a class="print" href="project-texture-portrait.html">
+        <div class="media"><img class="sketch" src="Texture_ Portrait_Final.jpeg" alt="" width="4032" height="3024" loading="lazy" /><img class="final" src="Texture_ Portrait_Final.jpeg" alt="Texture Portrait" width="4032" height="3024" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="card-body"><div class="card-category">Drawing</div><h3 class="card-title">Texture Portrait</h3><p class="card-desc">A portrait drawing combining facial features with textures and patterns — a work in progress showcasing rendering and shading skills.</p></div>
+      </a>
+    </div>
   </div>
 </section>
+</div>
 
 <section id="contact">
   <div class="starfield" id="contactStarfield"></div>
@@ -512,13 +509,72 @@
     });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-  function filterPortfolio(category, btn) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.portfolio-card').forEach(card => {
-      card.style.display = (category === 'all' || card.dataset.category === category) ? '' : 'none';
+  // Portfolio wall: pin prints up on first view, snap them off and re-pin on filter, pull a clicked print off the wall
+  (function () {
+    const wall = document.querySelector('.wall');
+    if (!wall) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const slots = [...wall.children];
+    const visible = () => slots.filter(s => !s.hidden);
+    const pinUp = list => list.forEach((s, i) => { s.classList.remove('up', 'off'); void s.offsetWidth; s.style.setProperty('--i', i); s.classList.add('up'); });
+    let busy = false;
+    if (!reduce) {
+      wall.classList.add('pending');
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { wall.classList.remove('pending'); pinUp(visible()); o.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' }).observe(wall);
+    }
+    document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+      if (busy || b.getAttribute('aria-pressed') === 'true') return;
+      document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const keep = s => b.dataset.f === 'all' || s.dataset.f === b.dataset.f;
+      if (reduce) { slots.forEach(s => s.hidden = !keep(s)); return; }
+      busy = true;
+      const off = visible();
+      off.forEach((s, i) => { s.classList.remove('up'); s.style.setProperty('--i', i); s.classList.add('off'); });
+      setTimeout(() => {
+        slots.forEach(s => { s.classList.remove('off'); s.hidden = !keep(s); });
+        const on = visible(); pinUp(on);
+        setTimeout(() => busy = false, (on.length - 1) * 120 + 900);
+      }, (off.length - 1) * 50 + 620);
+    }));
+    // Touch screens have no hover: scan each print once it is on screen
+    if (matchMedia('(hover: none)').matches) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('shown'), 700); }), { threshold: 0.6 });
+      wall.querySelectorAll('.print').forEach(p => io.observe(p));
+    }
+    // Click: the print comes off the wall toward us and fills the screen, then the project page opens on the same blueprint
+    wall.addEventListener('click', e => {
+      const print = e.target.closest('.print');
+      if (!print || reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      const slot = print.parentElement, r = print.getBoundingClientRect();
+      const tilt = parseFloat(getComputedStyle(slot).getPropertyValue('--r')) || 0;
+      const w = print.offsetWidth, h = print.offsetHeight;
+      const card = print.cloneNode(true);
+      card.classList.add('pull-card', 'shown');
+      card.removeAttribute('href'); card.setAttribute('aria-hidden', 'true');
+      Object.assign(card.style, { left: (r.left + r.width / 2 - w / 2) + 'px', top: (r.top + r.height / 2 - h / 2) + 'px', width: w + 'px', height: h + 'px', transform: `rotate(${tilt}deg)` });
+      const cover = document.createElement('div');
+      cover.className = 'pull-cover blueprint';
+      document.body.append(card, cover);
+      slot.classList.add('pulled'); print.style.visibility = 'hidden';
+      const dx = innerWidth / 2 - (r.left + r.width / 2), dy = innerHeight / 2 - (r.top + r.height / 2);
+      const scale = Math.max(innerWidth / w, innerHeight / h) * 1.15;
+      card.animate([
+        { transform: `rotate(${tilt}deg)`, boxShadow: '0 18px 36px -14px rgba(0,0,0,.75)' },
+        { transform: `translateY(-18px) rotate(${tilt * -2}deg) scale(1.06)`, boxShadow: '0 50px 70px -20px rgba(0,0,0,.8)', offset: 0.22 },
+        { transform: `translate(${dx}px, ${dy}px) rotate(0deg) scale(${scale})`, boxShadow: '0 80px 120px -30px rgba(0,0,0,.9)' }
+      ], { duration: 950, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
+      cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 750, fill: 'forwards' })
+        .finished.then(() => { location.href = print.href; });
     });
-  }
+    // Coming back with the Back button: put the pulled print back on the wall
+    addEventListener('pageshow', e => {
+      if (!e.persisted) return;
+      document.querySelectorAll('.pull-card, .pull-cover').forEach(n => n.remove());
+      slots.forEach(s => s.classList.remove('pulled'));
+      wall.querySelectorAll('.print').forEach(p => p.style.visibility = '');
+    });
+  })();
   function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
