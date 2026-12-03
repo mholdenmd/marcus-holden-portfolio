@@ -41,10 +41,6 @@
     }
     #home::before { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%; border: 1px solid rgba(196,199,204,0.1); top: -150px; right: -200px; }
     #home::after { content: ''; position: absolute; width: 450px; height: 450px; border-radius: 50%; border: 1px solid rgba(196,199,204,0.07); bottom: -100px; left: -120px; }
-    /* Starfield: scattered "ideas" — the dream. Same field reused (dimmer) in Contact as "a new idea starts here" */
-    .starfield { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
-    .star { position: absolute; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 6px 1px rgba(240,192,64,0.65); animation: twinkle 4s ease-in-out infinite; }
-    @keyframes twinkle { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.85; } }
     /* Hero: the name (the dream) beside the finished work (the reality) */
     .hero-inner { position: relative; z-index: 3; width: 100%; max-width: 1240px; margin: 0 auto; padding: 48px 48px 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
     .hero-name { font-size: clamp(2.75rem, 5.6vw, 5.25rem); color: var(--silver); line-height: 1.02; letter-spacing: -0.01em; margin-bottom: 20px; }
@@ -165,26 +161,60 @@
       .media .final { clip-path: none; } .media .edge { display: none; }
     }
 
-    #contact { background: var(--surface); color: var(--text); position: relative; overflow: hidden; }
-    #contact .starfield .star { animation-duration: 5s; }
-    #contact .section-header, #contact .contact-wrap { position: relative; z-index: 2; }
-    #contact .section-title { color: var(--text); }
-    .contact-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; max-width: 1100px; margin: 0 auto; align-items: start; }
+    /* Contact: a fresh sheet taped to the blueprint. Fields are pencil lines that straighten into gold when you write on them. */
+    #contact { color: var(--text); overflow-x: clip; }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; max-width: 1100px; margin: 0 auto; align-items: start; }
     .contact-info h3 { font-size: 1.5rem; color: var(--gold); margin-bottom: 6px; }
     .contact-slogan { font-style: italic; color: var(--silver-dim); font-size: 0.92rem; margin-bottom: 22px; }
-    .contact-info p { color: var(--silver); line-height: 1.8; margin-bottom: 32px; }
-    .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-    .contact-icon { width: 40px; height: 40px; background: rgba(218,165,32,0.1); border: 1px solid rgba(218,165,32,0.3); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1rem; flex-shrink: 0; }
-    .contact-detail-text { font-size: 0.9rem; color: var(--silver); }
-    .contact-detail-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
-    form { display: flex; flex-direction: column; gap: 18px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    form input, form textarea { width: 100%; padding: 14px 18px; background: var(--bg); border: 1px solid var(--line-strong); color: var(--text); font-family: 'Nexa', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
-    form input::placeholder, form textarea::placeholder { color: #8a8e95; }
-    form input:focus, form textarea:focus { border-color: var(--gold); }
-    form textarea { resize: vertical; min-height: 130px; }
-    form button { background: var(--gold); color: var(--navy); border: none; padding: 16px 40px; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: bold; cursor: pointer; transition: background 0.2s, transform 0.2s; align-self: flex-start; }
+    .contact-info p { color: var(--silver); line-height: 1.8; margin-bottom: 28px; }
+    .contact-details { list-style: none; display: grid; gap: 16px; }
+    .contact-detail-label { display: block; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+    .contact-details a, .contact-details .v { color: var(--text); font-size: 0.95rem; text-decoration: none; }
+    .contact-details a:hover { color: var(--gold-light); text-decoration: underline; }
+    .contact-details a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    .contact-stage.reveal { opacity: 1; transform: none; }
+    .contact-sheet { position: relative; background: #ececee; color: #141416; padding: 40px 36px 36px; transform: rotate(-1deg); box-shadow: 0 24px 48px -16px rgba(0,0,0,.75); }
+    .contact-stage:not(.in-view) .contact-sheet { visibility: hidden; }
+    .contact-stage.in-view .contact-sheet { animation: sheet-pin .7s cubic-bezier(.2,.8,.3,1) both; }
+    .contact-stage.in-view .tape.l { animation: tape-l .25s ease-out .55s backwards; }
+    .contact-stage.in-view .tape.r { animation: tape-r .25s ease-out .7s backwards; }
+    @keyframes sheet-pin { 0% { opacity: 0; transform: translateY(-70px) rotate(3deg) scale(1.06); } 70% { opacity: 1; transform: translateY(3px) rotate(-1deg); } 100% { transform: rotate(-1deg); } }
+    .contact-sheet .tape { width: 70px; height: 22px; } .contact-sheet .tape.l { left: -14px; } .contact-sheet .tape.r { right: -14px; }
+    .contact-stage { display: grid; }
+    .contact-stage > .contact-sheet { grid-area: 1 / 1; align-self: start; }
+    .contact-sheet[hidden] { display: none; }
+    .contact-stage.in-view .contact-sheet.off { animation: sheet-off .55s cubic-bezier(.5,0,.8,.4) forwards; }
+    .contact-stage .contact-sheet.off .tape { animation: tape-rip .18s ease-in forwards; }
+    @keyframes sheet-off { 15% { transform: translateY(-8px) rotate(1deg); } 100% { opacity: 0; transform: translateY(180px) rotate(-12deg); } }
+    .contact-sheet { scroll-margin-top: 110px; }
+    .fold-scene { position: fixed; inset: 0; z-index: 300; pointer-events: none; perspective: 1800px; }
+    .fold-scene .fz { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+    .fold-scene .face { backface-visibility: hidden; overflow: hidden; background: #ececee; }
+    .fold-scene .face.back { background: #d9dadd; }
+    .fold-scene .face.keel { backface-visibility: visible; background: #e3e4e7; }
+    .contact-sent h3 { font-size: 1.5rem; color: #141416; margin-bottom: 12px; outline: none; }
+    .contact-sent p { color: #3a3b40; line-height: 1.7; margin-bottom: 14px; }
+    .contact-sent a { color: #141416; }
+    .contact-sent button { margin-top: 10px; background: none; border: 1.5px solid #141416; color: #141416; padding: 14px 28px; min-height: 48px; font: inherit; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: bold; cursor: pointer; }
+    .contact-sent button:hover { background: #141416; color: #ececee; }
+    .contact-sent button:focus-visible, .contact-sent a:focus-visible { outline: 2px solid #141416; outline-offset: 3px; }
+    form { display: grid; gap: 22px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    form label { display: block; font-size: 0.8rem; color: #3a3b40; margin-bottom: 6px; }
+    form input, form textarea { width: 100%; padding: 8px 8px 10px; border: 0; color: #141416; font-family: 'Nexa', sans-serif; font-size: 0.95rem; outline: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3 C60 1 110 5 170 3 S280 1 330 4 S385 2 399 3' fill='none' stroke='%238a8e96' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% 6px no-repeat,
+                  linear-gradient(#b8860b, #b8860b) bottom left / 0 2px no-repeat;
+      transition: background-size .5s cubic-bezier(.65,0,.35,1); }
+    form input:focus, form textarea:focus { background-size: 100% 0, 100% 2px; }
+    form textarea { resize: vertical; min-height: 120px; }
+    form button { justify-self: start; background: var(--gold); color: #0a0a0b; border: none; padding: 16px 40px; min-height: 48px; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: bold; cursor: pointer; transition: background 0.2s, transform 0.2s; }
     form button:hover { background: var(--gold-light); transform: translateY(-2px); }
+    form button:focus-visible { outline: 2px solid #141416; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .contact-stage .contact-sheet, .contact-stage .tape { animation: none !important; }
+      .contact-stage .contact-sheet { visibility: visible; }
+      form input, form textarea, form button { transition: none; }
+    }
 
     footer { background: #050506; padding: 36px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(218,165,32,0.2); flex-wrap: wrap; gap: 16px; }
     .footer-logo { font-size: 1.1rem; font-weight: bold; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 4px; }
@@ -402,12 +432,9 @@
     </div>
   </div>
 </section>
-</div>
 
 <section id="contact">
-  <div class="starfield" id="contactStarfield"></div>
   <div class="section-header reveal">
-    <div class="section-eyebrow" style="color:var(--gold)">Let's Connect</div>
     <h2 class="section-title">Get In Touch</h2>
     <div class="section-rule"></div>
   </div>
@@ -416,31 +443,37 @@
       <h3>I'd love to hear from you.</h3>
       <div class="contact-slogan">"Designing Experiences That Actually Work."</div>
       <p>Whether you have a project in mind, want to collaborate, or just want to say hello — my inbox is always open. Let's create something great together.</p>
-      <div class="contact-detail">
-        <div class="contact-icon">✉</div>
-        <div class="contact-detail-text"><div class="contact-detail-label">Email</div>mholdenmd@gmail.com</div>
+      <ul class="contact-details">
+        <li><span class="contact-detail-label">Email</span><a href="mailto:mholdenmd@gmail.com">mholdenmd@gmail.com</a></li>
+        <li><span class="contact-detail-label">LinkedIn</span><a href="https://www.linkedin.com/in/marcusholden-thedesigner/" target="_blank" rel="noopener">linkedin.com/in/marcusholden-thedesigner</a></li>
+        <li><span class="contact-detail-label">Location</span><span class="v">Available for Remote &amp; On-Site Projects</span></li>
+      </ul>
+    </div>
+    <div class="contact-stage reveal">
+      <div class="contact-sheet contact-form-sheet">
+        <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div><label for="contactFirstName">First name</label><input type="text" id="contactFirstName" autocomplete="given-name" required /></div>
+            <div><label for="contactLastName">Last name</label><input type="text" id="contactLastName" autocomplete="family-name" required /></div>
+          </div>
+          <div><label for="contactEmail">Email</label><input type="email" id="contactEmail" autocomplete="email" required /></div>
+          <div><label for="contactSubject">Subject</label><input type="text" id="contactSubject" /></div>
+          <div><label for="contactMessage">Message</label><textarea id="contactMessage" required></textarea></div>
+          <button type="submit">Send Message</button>
+        </form>
       </div>
-      <div class="contact-detail">
-        <div class="contact-icon">◎</div>
-        <div class="contact-detail-text"><div class="contact-detail-label">Location</div>Available for Remote &amp; On-Site Projects</div>
-      </div>
-      <div class="contact-detail">
-        <div class="contact-icon">⬡</div>
-        <div class="contact-detail-text"><div class="contact-detail-label">LinkedIn</div><a href="https://www.linkedin.com/in/marcusholden-thedesigner/" target="_blank" style="color: rgba(255,255,255,0.75); text-decoration: none;">linkedin.com/in/marcusholden-thedesigner</a></div>
+      <div class="contact-sheet contact-sent" hidden aria-live="polite">
+        <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+        <h3 tabindex="-1">Almost there.</h3>
+        <p>Your email app should have opened with your message ready to go. Hit send there and it comes straight to me.</p>
+        <p>Nothing opened? Email me at <a href="mailto:mholdenmd@gmail.com">mholdenmd@gmail.com</a>.</p>
+        <button type="button" id="contactAgain">Write another</button>
       </div>
     </div>
-    <form onsubmit="handleSubmit(event)" class="reveal">
-      <div class="form-row">
-        <input type="text" id="contactFirstName" placeholder="First Name" required />
-        <input type="text" id="contactLastName" placeholder="Last Name" required />
-      </div>
-      <input type="email" id="contactEmail" placeholder="Email Address" required />
-      <input type="text" id="contactSubject" placeholder="Subject" />
-      <textarea id="contactMessage" placeholder="Your message..." required></textarea>
-      <button type="submit">Send Message</button>
-    </form>
   </div>
 </section>
+</div>
 
 <footer>
   <div>
@@ -463,23 +496,6 @@
     document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 400);
   });
 
-  // Starfield: scattered "ideas" in Contact
-  function createStarfield(containerId, count) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    for (let i = 0; i < count; i++) {
-      const star = document.createElement('span');
-      star.className = 'star';
-      const size = Math.random() * 2.5 + 1.5;
-      star.style.width = size + 'px';
-      star.style.height = size + 'px';
-      star.style.left = Math.random() * 100 + '%';
-      star.style.top = Math.random() * 100 + '%';
-      star.style.animationDelay = (Math.random() * 4) + 's';
-      container.appendChild(star);
-    }
-  }
-  createStarfield('contactStarfield', 24);
 
   // Sketch to screen: rough lines draw in, then straighten (wobble eases to 0), then the screen fills in
   (function () {
@@ -575,6 +591,85 @@
       wall.querySelectorAll('.print').forEach(p => p.style.visibility = '');
     });
   })();
+  // Contact: take the current sheet down (snap off, or a custom exit), then tape the other one up
+  function swapSheet(from, to, done, exit) {
+    const finish = () => { from.hidden = true; from.classList.remove('off'); to.hidden = false; (to.querySelector('h3, input') || to).focus(); if (done) done(); };
+    const stage = from.parentElement; // keep the wall the same height so the page doesn't jump
+    stage.style.minHeight = Math.max(stage.offsetHeight, parseFloat(stage.style.minHeight) || 0) + 'px';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+    if (exit) return exit(from).then(finish);
+    from.classList.add('off');
+    setTimeout(finish, 600);
+  }
+  // Submit: the sheet itself folds into a paper plane in 3D (corners in, in half, wings down), then flies off
+  function foldIntoPlane(sheet) {
+    const W = sheet.offsetWidth, H = sheet.offsetHeight, c = W / 2, k = (W - c) * 0.38;
+    const r = sheet.getBoundingClientRect();
+    const x0 = r.left + r.width / 2 - W / 2, y0 = r.top + r.height / 2 - H / 2;
+    const mk = (cls, parent) => { const d = document.createElement('div'); d.className = ('fz ' + cls).trim(); Object.assign(d.style, { width: W + 'px', height: H + 'px' }); if (parent) parent.append(d); return d; };
+    // Each piece grows ~1px past its crease so no hairline gap shows between pieces
+    const poly = pts => { const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, my = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+      return `polygon(${pts.map(([x, y]) => { const d = Math.hypot(x - mx, y - my) || 1; return `${x + (x - mx) / d}px ${y + (y - my) / d}px`; }).join(',')})`; };
+    // A copy of the filled-in sheet, so the writing folds with the paper
+    const ins = [...sheet.querySelectorAll('input, textarea')];
+    const copy = () => {
+      const n = sheet.cloneNode(true);
+      n.querySelectorAll('.tape').forEach(t => t.remove());
+      [...n.querySelectorAll('input, textarea')].forEach((el, i) => { el.value = ins[i].value; el.removeAttribute('id'); });
+      Object.assign(n.style, { position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px', margin: 0, transform: 'none', animation: 'none', boxShadow: 'none' });
+      n.inert = true; return n;
+    };
+    // One piece of paper: printed front, blank back
+    const leaf = (parent, pts, printed, z = 0) => {
+      const f = mk('face', parent); f.style.clipPath = poly(pts); if (printed) f.append(copy());
+      const b = mk('face back', parent); b.style.clipPath = poly(pts.map(([x, y]) => [W - x, y])); b.style.transform = 'rotateY(180deg)';
+      if (z) [f, b].forEach(e => e.style.translate = `0 0 ${z}px`);
+    };
+    const scene = document.createElement('div'); scene.className = 'fold-scene'; scene.setAttribute('aria-hidden', 'true');
+    const rig = mk('rig', scene); Object.assign(rig.style, { left: x0 + 'px', top: y0 + 'px' });
+    // Stage 1: the flat sheet, cut along its creases
+    const paper = mk('', rig);
+    leaf(paper, [[c, 0], [W, c], [W, H], [c, H]], true);                       // right half
+    const tr = mk('', paper); tr.style.transformOrigin = `${c}px 0`;
+    leaf(tr, [[c, 0], [W, 0], [W, c]], true);                                    // top-right corner
+    const lh = mk('', paper); lh.style.transformOrigin = `${c}px 0`;
+    leaf(lh, [[0, c], [c, 0], [c, H], [0, H]], true);                            // left half
+    const tl = mk('', lh); tl.style.transformOrigin = `${c}px 0`;
+    leaf(tl, [[0, 0], [c, 0], [0, c]], true);                                    // top-left corner
+    // Stage 2: the folded dart, split along the wing creases (looks identical to stage 1's end)
+    const dart = mk('', rig); dart.style.visibility = 'hidden';
+    const keel = mk('face keel', dart); keel.style.clipPath = poly([[c, 0], [c + k, H], [c, H]]); keel.style.translate = '0 0 3px';
+    const wingPts = [[c, 0], [W, c], [W, H], [c + k, H]];
+    const wf = mk('', dart); wf.style.transformOrigin = `${c}px 0`; leaf(wf, wingPts, false, 3);
+    const wb = mk('', dart); wb.style.transformOrigin = `${c}px 0`; leaf(wb, wingPts, false);
+    document.body.append(scene);
+    sheet.style.visibility = 'hidden';
+
+    const T = 3900, at = ms => ms / T;
+    const ease = 'cubic-bezier(.55,0,.25,1)', opts = (delay, duration) => ({ delay, duration, easing: ease, fill: 'forwards' });
+    // Pick the sheet up and centre it so the whole fold is on screen
+    const s0 = Math.min(1, (innerHeight - 180) / H, (innerWidth - 40) / W);
+    const cx = innerWidth / 2 - (x0 + W / 2), cy = innerHeight / 2 - (y0 + H / 2);
+    const pose = (x, y, s, z, rx) => ({ transform: `translate(${x}px, ${y}px) scale(${s}) rotateZ(${z}deg) rotateX(${rx}deg)` });
+    const far = { x: innerWidth - x0 - W / 2 + 260, y: -(y0 + H / 2) - 260 };
+    const flight = rig.animate([
+      { ...pose(0, 0, 1, -1, 0), offset: 0 },
+      { ...pose(cx, cy, s0, 0, 0), offset: at(450) },
+      { ...pose(cx, cy, s0, 0, 0), offset: at(2350) },
+      { ...pose(cx, cy, s0 * .6, 50, 58), offset: at(2900) },
+      { ...pose(cx + 40, cy + 30, s0 * .55, 55, 62), offset: at(3150) },
+      { ...pose(far.x, far.y, s0 * .2, 35, 60), offset: 1 }
+    ], { duration: T, easing: 'linear', fill: 'forwards' });
+    tr.animate([{ transform: 'translateZ(1px) rotate3d(1,1,0,0deg)' }, { transform: 'translateZ(1px) rotate3d(1,1,0,-180deg)' }], opts(500, 450));
+    tl.animate([{ transform: 'translateZ(1px) rotate3d(-1,1,0,0deg)' }, { transform: 'translateZ(1px) rotate3d(-1,1,0,180deg)' }], opts(800, 450));
+    lh.animate([{ transform: 'translateZ(3px) rotateY(0deg)' }, { transform: 'translateZ(3px) rotateY(180deg)' }], opts(1300, 550));
+    setTimeout(() => { paper.style.visibility = 'hidden'; dart.style.visibility = 'visible'; }, 1900);
+    wf.animate([{ transform: 'rotate3d(0,0,1,0deg)' }, { transform: `rotate3d(${k},${H},0,-92deg)` }], opts(1950, 450));
+    wb.animate([{ transform: 'rotate3d(0,0,1,0deg)' }, { transform: `rotate3d(${k},${H},0,92deg)` }], opts(1950, 450));
+    return flight.finished.then(() => { scene.remove(); sheet.style.visibility = ''; });
+  }
+  document.getElementById('contactAgain').addEventListener('click', () =>
+    swapSheet(document.querySelector('.contact-sent'), document.querySelector('.contact-form-sheet')));
   function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
@@ -589,12 +684,7 @@
     const mailtoLink = `mailto:mholdenmd@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     window.location.href = mailtoLink;
-
-    const btn = form.querySelector('button');
-    btn.textContent = 'Opening Your Email App...';
-    btn.style.background = '#4ade80';
-    btn.style.color = '#fff';
-    setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; btn.style.color = ''; form.reset(); }, 3000);
+    swapSheet(form.closest('.contact-sheet'), document.querySelector('.contact-sent'), () => form.reset(), foldIntoPlane);
   }
   function toggleMenu() {
     document.getElementById('navLinks').classList.toggle('open');
