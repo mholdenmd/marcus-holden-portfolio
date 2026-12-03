@@ -52,29 +52,19 @@
     .hero-slogan { font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--gold-light); font-style: italic; margin-bottom: 40px; opacity: 0.92; }
     .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
 
-    .hero-feature { display: block; text-decoration: none; color: inherit; }
-    .hero-frame { position: relative; }
-    .hero-frame::before, .hero-frame::after { content: ''; position: absolute; width: 72px; height: 72px; pointer-events: none; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-    .hero-frame::before { top: -14px; left: -14px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
-    .hero-frame::after { bottom: -14px; right: -14px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
-    .hero-shot { aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy); box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.7); }
-    .hero-shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-    .hero-feature:hover .hero-shot img { transform: scale(1.03); }
-    .hero-feature:hover .hero-frame::before { transform: translate(-4px, -4px); }
-    .hero-feature:hover .hero-frame::after { transform: translate(4px, 4px); }
-    .hero-caption { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: 28px; }
-    .hero-caption-meta { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin-bottom: 6px; }
-    .hero-caption-title { font-size: 1.35rem; font-weight: bold; color: var(--text); }
-    .hero-caption-cta { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); white-space: nowrap; padding-bottom: 3px; border-bottom: 1px solid rgba(240,192,64,0.4); transition: border-color 0.2s; }
-    .hero-feature:hover .hero-caption-cta { border-color: var(--gold-light); }
-    .hero-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
-    .hero-thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line-strong); opacity: 0.78; transition: opacity 0.3s, border-color 0.3s; }
-    .hero-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-thumb:hover { opacity: 1; border-color: var(--gold); }
-    .hero-feature:focus-visible, .hero-thumb:focus-visible, .portfolio-card:focus-visible, .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
+    /* Sketch to screen: lines draw in silver, then the screen fills in with gold */
+    .hero-sketch { width: 100%; height: auto; display: block; }
+    .hero-sketch .sk-ln { fill: none; stroke: var(--silver); stroke-width: 1.5; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: sk-draw 1.4s cubic-bezier(.6,0,.2,1) var(--d) forwards; }
+    .hero-sketch .sk-fill { opacity: 0; animation: sk-fade .8s ease var(--d) forwards; }
+    .hero-sketch .sk-bg { fill: var(--navy-mid); opacity: 0; animation: sk-fade 1s ease 2.6s forwards; }
+    .hero-sketch .sk-gold { fill: var(--gold); }
+    .hero-sketch .sk-panel { fill: var(--navy-light); }
+    .hero-sketch .sk-card { fill: var(--surface-raised); }
+    @keyframes sk-draw { to { stroke-dashoffset: 0; } }
+    @keyframes sk-fade { to { opacity: 1; } }
+    .btn-primary:focus-visible, .btn-outline:focus-visible, .portfolio-card:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
     @media (prefers-reduced-motion: reduce) {
-      .hero-shot img, .hero-frame::before, .hero-frame::after { transition: none; }
-      .hero-feature:hover .hero-shot img, .hero-feature:hover .hero-frame::before, .hero-feature:hover .hero-frame::after { transform: none; }
+      .hero-sketch .sk-ln, .hero-sketch .sk-fill, .hero-sketch .sk-bg { animation: none; stroke-dashoffset: 0; opacity: 1; }
     }
     .btn-primary { background: var(--gold); color: var(--navy); padding: 14px 36px; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: bold; text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block; }
     .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
@@ -176,12 +166,6 @@
       .hero-subtitle { margin-bottom: 12px; }
       .hero-btns { gap: 12px; }
       .hero-btns a { padding: 13px 22px; }
-      .hero-frame::before, .hero-frame::after { width: 44px; height: 44px; }
-      .hero-frame::before { top: -10px; left: -10px; }
-      .hero-frame::after { bottom: -10px; right: -10px; }
-      .hero-caption { margin-top: 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
-      .hero-caption-title { font-size: 1.15rem; }
-      .hero-more { display: none; }
       .nav-links { display: none; flex-direction: column; position: fixed; top: 80px; left: 0; right: 0; background: var(--bg); padding: 24px 32px; gap: 20px; border-bottom: 2px solid var(--gold); z-index: 99; }
       .nav-links.open { display: flex; }
       .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
@@ -207,7 +191,6 @@
 </nav>
 
 <section id="home">
-  <div class="starfield" id="heroStarfield"></div>
   <div class="hero-inner">
     <div class="hero-intro">
       <h1 class="hero-name">Marcus <span class="highlight">Holden</span></h1>
@@ -218,27 +201,26 @@
         <a href="#contact" class="btn-outline">Get In Touch</a>
       </div>
     </div>
-    <div class="hero-work">
-      <a class="hero-feature" href="project-hand-to-hand.html">
-        <div class="hero-frame">
-          <div class="hero-shot">
-            <img src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand on Mac: a team orbit with the hand-off panel open" width="1512" height="993" style="object-position: center top; background: #ffffff;" fetchpriority="high" />
-          </div>
-        </div>
-        <div class="hero-caption">
-          <div>
-            <div class="hero-caption-meta">Featured · macOS Concept</div>
-            <div class="hero-caption-title">Hand to Hand</div>
-          </div>
-          <span class="hero-caption-cta">View case study →</span>
-        </div>
-      </a>
-      <div class="hero-more">
-        <a class="hero-thumb" href="project-pangeoria.html"><img src="pangeoria-title-slide.png" alt="Pangeoria" loading="lazy" /></a>
-        <a class="hero-thumb" href="project-mobile-app.html"><img src="Frame 134.png" alt="Mobile App Interface" loading="lazy" /></a>
-        <a class="hero-thumb" href="project-lustful-sins.html"><img src="LipsOfSins_Final.jpeg" alt="Lustful Sins digital collage" style="object-position: center top;" loading="lazy" /></a>
-      </div>
-    </div>
+    <!-- Sketch to screen: a wireframe draws itself, then fills in as a finished screen -->
+    <svg class="hero-sketch" viewBox="0 0 520 380" role="img" aria-label="A wireframe sketch drawing itself into a finished app screen">
+      <rect class="sk-bg" x="20" y="20" width="480" height="340" rx="10"/>
+      <rect class="sk-ln" x="20" y="20" width="480" height="340" rx="10" style="--len:1640;--d:0s"/>
+      <line class="sk-ln" x1="20" y1="64" x2="500" y2="64" style="--len:480;--d:.3s"/>
+      <circle class="sk-fill sk-gold" cx="44" cy="42" r="6" style="--d:2.2s"/>
+      <rect class="sk-ln" x="44" y="88" width="180" height="120" rx="6" style="--len:600;--d:.5s"/>
+      <rect class="sk-fill sk-panel" x="44" y="88" width="180" height="120" rx="6" style="--d:2.3s"/>
+      <line class="sk-ln" x1="248" y1="100" x2="476" y2="100" style="--len:228;--d:.7s"/>
+      <line class="sk-ln" x1="248" y1="126" x2="440" y2="126" style="--len:192;--d:.8s"/>
+      <line class="sk-ln" x1="248" y1="152" x2="460" y2="152" style="--len:212;--d:.9s"/>
+      <rect class="sk-ln" x="248" y="176" width="120" height="32" rx="4" style="--len:304;--d:1s"/>
+      <rect class="sk-fill sk-gold" x="248" y="176" width="120" height="32" rx="4" style="--d:2.5s"/>
+      <rect class="sk-ln" x="44" y="232" width="136" height="104" rx="6" style="--len:480;--d:1.1s"/>
+      <rect class="sk-ln" x="192" y="232" width="136" height="104" rx="6" style="--len:480;--d:1.2s"/>
+      <rect class="sk-ln" x="340" y="232" width="136" height="104" rx="6" style="--len:480;--d:1.3s"/>
+      <rect class="sk-fill sk-card" x="44" y="232" width="136" height="104" rx="6" style="--d:2.6s"/>
+      <rect class="sk-fill sk-card" x="192" y="232" width="136" height="104" rx="6" style="--d:2.7s"/>
+      <rect class="sk-fill sk-card" x="340" y="232" width="136" height="104" rx="6" style="--d:2.8s"/>
+    </svg>
   </div>
   <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M0,32 C240,80 480,0 720,24 C960,48 1200,88 1440,40 L1440,80 L0,80 Z" fill="#121214"></path>
@@ -451,7 +433,6 @@
       container.appendChild(star);
     }
   }
-  createStarfield('heroStarfield', 45);
   createStarfield('contactStarfield', 24);
 
   // Scroll-reveal: content settles into place as the idea becomes real
