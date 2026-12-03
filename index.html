@@ -47,7 +47,7 @@
     .hero-name .highlight { color: var(--gold); }
     .hero-subtitle { font-size: clamp(0.78rem, 1.2vw, 0.85rem); color: var(--silver-dim); letter-spacing: 0.14em; line-height: 1.8; text-transform: uppercase; text-wrap: balance; margin-bottom: 18px; }
     .hero-slogan { font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--gold-light); font-style: italic; margin-bottom: 40px; opacity: 0.92; }
-    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-btns { display: flex; gap: 22px; flex-wrap: wrap; }
 
     /* Sketch to screen: a rough pencil sketch draws in, straightens into clean silver lines, then fills in as a finished screen */
     .hero-sketch { width: 100%; height: auto; display: block; overflow: visible; }
@@ -66,15 +66,10 @@
     .hero-sketch.finished .sk-fill { animation: sk-fade .7s ease var(--d, 0s) forwards; }
     @keyframes sk-draw { to { stroke-dashoffset: 0; } }
     @keyframes sk-fade { to { opacity: 1; } }
-    .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
     @media (prefers-reduced-motion: reduce) {
       .hero-sketch .sk-ln { animation: none; stroke-dashoffset: 0; }
       .hero-sketch .sk-lines, .hero-sketch .sk-ln { transition: none; }
     }
-    .btn-primary { background: var(--gold); color: var(--navy); padding: 14px 36px; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: bold; text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block; }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-    .btn-outline { border: 1.5px solid var(--gold); color: var(--gold); padding: 14px 36px; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; display: inline-block; }
-    .btn-outline:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
 
     section { padding: 100px 48px; }
     .section-header { text-align: center; margin-bottom: 64px; }
@@ -195,8 +190,6 @@
     .contact-sent h3 { font-size: 1.5rem; color: #141416; margin-bottom: 12px; outline: none; }
     .contact-sent p { color: #3a3b40; line-height: 1.7; margin-bottom: 14px; }
     .contact-sent a { color: #141416; }
-    .contact-sent button { margin-top: 10px; background: none; border: 1.5px solid #141416; color: #141416; padding: 14px 28px; min-height: 48px; font: inherit; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: bold; cursor: pointer; }
-    .contact-sent button:hover { background: #141416; color: #ececee; }
     .contact-sent button:focus-visible, .contact-sent a:focus-visible { outline: 2px solid #141416; outline-offset: 3px; }
     form { display: grid; gap: 22px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -207,13 +200,10 @@
       transition: background-size .5s cubic-bezier(.65,0,.35,1); }
     form input:focus, form textarea:focus { background-size: 100% 0, 100% 2px; }
     form textarea { resize: vertical; min-height: 120px; }
-    form button { justify-self: start; background: var(--gold); color: #0a0a0b; border: none; padding: 16px 40px; min-height: 48px; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: bold; cursor: pointer; transition: background 0.2s, transform 0.2s; }
-    form button:hover { background: var(--gold-light); transform: translateY(-2px); }
-    form button:focus-visible { outline: 2px solid #141416; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {
       .contact-stage .contact-sheet, .contact-stage .tape { animation: none !important; }
       .contact-stage .contact-sheet { visibility: visible; }
-      form input, form textarea, form button { transition: none; }
+      form input, form textarea { transition: none; }
     }
 
     footer { background: #050506; padding: 36px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(218,165,32,0.2); flex-wrap: wrap; gap: 16px; }
@@ -228,9 +218,27 @@
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.in-view { opacity: 1; transform: translateY(0); }
 
-    .scroll-top { position: fixed; bottom: 32px; right: 32px; width: 46px; height: 46px; background: var(--gold); color: var(--navy); border: none; cursor: pointer; font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s, transform 0.2s; z-index: 99; }
+    /* Buttons are sticky notes: gold for the main action, pale blueprint-blue for the second. Hover peels one up; a press sticks it flat. */
+    .note { position: relative; display: inline-flex; align-items: center; justify-content: center; text-align: center; min-width: 148px; min-height: 96px; padding: 26px 22px 22px;
+      background: linear-gradient(rgba(0,0,0,.06), rgba(0,0,0,0) 16px), linear-gradient(160deg, #f6d36a 0%, #efc44c 70%, #e4b63c 100%);
+      color: #141416; font: bold .82rem/1.25 'Nexa', sans-serif; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 0; cursor: pointer;
+      transform: rotate(var(--r, -2deg)); box-shadow: 0 1px 1px rgba(0,0,0,.25), 6px 14px 14px -10px rgba(0,0,0,.65);
+      transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; }
+    .note::after { content: ''; position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; background: linear-gradient(135deg, rgba(255,255,255,0) 50%, rgba(0,0,0,.12) 50%, rgba(0,0,0,.04)); }
+    .note:hover { transform: rotate(calc(var(--r, -2deg) * .3)) translateY(-4px); box-shadow: 0 1px 1px rgba(0,0,0,.25), 10px 22px 18px -10px rgba(0,0,0,.6); }
+    .note:active { transform: rotate(var(--r, -2deg)) translateY(1px); box-shadow: 0 1px 1px rgba(0,0,0,.25); }
+    .note:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 5px; }
+    .contact-sheet .note:focus-visible { outline-color: #141416; }
+    .note.alt { --r: 2.5deg; background: linear-gradient(rgba(0,0,0,.06), rgba(0,0,0,0) 16px), linear-gradient(160deg, #dfe8f3 0%, #cddbea 70%, #c0d0e2 100%); }
+    .note.small { min-width: 0; min-height: 0; width: 56px; height: 56px; padding: 0; font-size: 1.2rem; --r: 4deg; }
+    form .note { justify-self: start; }
+    .contact-sent .note { margin-top: 10px; }
+    .contact-sent a:focus-visible { outline: 2px solid #141416; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .note { transition: none; } }
+    .scroll-top { position: fixed; bottom: 32px; right: 32px; opacity: 0; transition: opacity .3s, transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; z-index: 99; }
+    .scroll-top { translate: 0 calc(-1 * var(--lift, 0px)); }
+    .scroll-top:not(.visible) { pointer-events: none; }
     .scroll-top.visible { opacity: 1; }
-    .scroll-top:hover { transform: translateY(-3px); }
 
     @media (max-width: 900px) {
       nav { padding: 0 24px; }
@@ -249,7 +257,6 @@
       .hero-inner { gap: 28px; }
       .hero-subtitle { margin-bottom: 12px; }
       .hero-btns { gap: 12px; }
-      .hero-btns a { padding: 13px 22px; }
       .nav-links { display: none; flex-direction: column; position: fixed; top: 80px; left: 0; right: 0; background: var(--bg); padding: 24px 32px; gap: 20px; border-bottom: 2px solid var(--gold); z-index: 99; }
       .nav-links.open { display: flex; }
       .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
@@ -282,8 +289,8 @@
       <div class="hero-subtitle">UX Experience Designer &nbsp;·&nbsp; Digital Artist &nbsp;·&nbsp; Illustrator</div>
       <div class="hero-slogan">"Designing Experiences That Actually Work."</div>
       <div class="hero-btns">
-        <a href="#portfolio" class="btn-primary">View My Work</a>
-        <a href="#contact" class="btn-outline">Get In Touch</a>
+        <a href="#portfolio" class="note">View My Work</a>
+        <a href="#contact" class="note alt">Get In Touch</a>
       </div>
     </div>
     <!-- Sketch to screen: a wireframe draws itself, then fills in as a finished screen -->
@@ -460,7 +467,7 @@
           <div><label for="contactEmail">Email</label><input type="email" id="contactEmail" autocomplete="email" required /></div>
           <div><label for="contactSubject">Subject</label><input type="text" id="contactSubject" /></div>
           <div><label for="contactMessage">Message</label><textarea id="contactMessage" required></textarea></div>
-          <button type="submit">Send Message</button>
+          <button type="submit" class="note">Send Message</button>
         </form>
       </div>
       <div class="contact-sheet contact-sent" hidden aria-live="polite">
@@ -468,7 +475,7 @@
         <h3 tabindex="-1">Almost there.</h3>
         <p>Your email app should have opened with your message ready to go. Hit send there and it comes straight to me.</p>
         <p>Nothing opened? Email me at <a href="mailto:mholdenmd@gmail.com">mholdenmd@gmail.com</a>.</p>
-        <button type="button" id="contactAgain">Write another</button>
+        <button type="button" id="contactAgain" class="note alt">Write another</button>
       </div>
     </div>
   </div>
@@ -489,12 +496,16 @@
   </ul>
 </footer>
 
-<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="scroll-top note small" id="scrollTopBtn" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
   window.addEventListener('scroll', () => {
-    document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 400);
-  });
+    const btn = document.getElementById('scrollTopBtn');
+    btn.classList.toggle('visible', window.scrollY > 400);
+    // Ride up above the footer instead of covering its links
+    const footerTop = document.querySelector('footer').getBoundingClientRect().top;
+    btn.style.setProperty('--lift', Math.max(0, innerHeight - footerTop) + 'px');
+  }, { passive: true });
 
 
   // Sketch to screen: rough lines draw in, then straighten (wobble eases to 0), then the screen fills in
