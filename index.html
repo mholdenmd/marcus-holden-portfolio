@@ -6,6 +6,12 @@
   <link href="https://fonts.cdnfonts.com/css/nexa" rel="stylesheet">
   <title>Marcus Holden | Portfolio</title>
   <link rel="stylesheet" href="theme.css" />
+  <script>
+    // Coming home from a crumpled project page (or waiting behind one): show the page as it already stands, no intro
+    if (location.search.includes('still') || sessionStorage.getItem('skStill')) { sessionStorage.removeItem('skStill'); document.documentElement.classList.add('still'); }
+    // As the hidden copy behind a project page, drop its own scrollbar so it lines up with the real page
+    if (location.search.includes('still')) document.documentElement.style.scrollbarWidth = 'none';
+  </script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -499,6 +505,7 @@
 <button class="scroll-top note small" id="scrollTopBtn" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
+  const still = document.documentElement.classList.contains('still');
   window.addEventListener('scroll', () => {
     const btn = document.getElementById('scrollTopBtn');
     btn.classList.toggle('visible', window.scrollY > 400);
@@ -514,7 +521,7 @@
     if (!svg) return;
     const wobble = document.getElementById('sk-wobble');
     const finish = () => { wobble.setAttribute('scale', 0); svg.classList.add('refined', 'finished'); };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || still) return finish();
     setTimeout(() => {
       svg.classList.add('refined');
       const t0 = performance.now();
@@ -535,7 +542,7 @@
       }
     });
   }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  document.querySelectorAll('.reveal').forEach(el => still ? el.classList.add('in-view') : revealObserver.observe(el));
   // Portfolio wall: pin prints up on first view, snap them off and re-pin on filter, pull a clicked print off the wall
   (function () {
     const wall = document.querySelector('.wall');
@@ -545,7 +552,7 @@
     const visible = () => slots.filter(s => !s.hidden);
     const pinUp = list => list.forEach((s, i) => { s.classList.remove('up', 'off'); void s.offsetWidth; s.style.setProperty('--i', i); s.classList.add('up'); });
     let busy = false;
-    if (!reduce) {
+    if (!reduce && !still) {
       wall.classList.add('pending');
       new IntersectionObserver(([e], o) => { if (e.isIntersecting) { wall.classList.remove('pending'); pinUp(visible()); o.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' }).observe(wall);
     }
@@ -592,7 +599,7 @@
         { transform: `translate(${dx}px, ${dy}px) rotate(0deg) scale(${scale})`, boxShadow: '0 80px 120px -30px rgba(0,0,0,.9)' }
       ], { duration: 950, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
       cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 750, fill: 'forwards' })
-        .finished.then(() => { location.href = print.href; });
+        .finished.then(() => { sessionStorage.setItem('skLay', '1'); location.href = print.href; });
     });
     // Coming back with the Back button: put the pulled print back on the wall
     addEventListener('pageshow', e => {
@@ -702,6 +709,11 @@
   }
   function closeMenu() {
     document.getElementById('navLinks').classList.remove('open');
+  }
+  // Still: jump every intro animation to its end so the page looks exactly as it did behind the crumpled sheet
+  if (still) {
+    const done = () => document.getAnimations().forEach(a => { try { a.finish(); } catch (_) {} });
+    done(); requestAnimationFrame(done); addEventListener('load', done);
   }
 </script>
 </body>

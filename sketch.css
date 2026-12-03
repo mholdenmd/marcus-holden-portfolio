@@ -1,5 +1,5 @@
 /* Project pages: the same blueprint sheet as the home page, and every image draws in as a pencil sketch before the real work wipes in. */
-body { background:
+body, .sk-paper { background:
   linear-gradient(rgba(140,180,225,0.13) 1px, transparent 1px) 0 0 / 32px 32px,
   linear-gradient(90deg, rgba(140,180,225,0.13) 1px, transparent 1px) 0 0 / 32px 32px,
   linear-gradient(rgba(140,180,225,0.08) 1px, transparent 1px) 0 0 / 160px 160px,
@@ -12,3 +12,14 @@ body { background:
 .sk-ghost { position: absolute; z-index: 5; overflow: hidden; pointer-events: none; background: #0b1726; }
 .sk-ghost img { filter: url(#edges); mix-blend-mode: screen; opacity: .85; }
 .sk-edge { position: absolute; z-index: 6; width: 2px; background: #DAA520; pointer-events: none; }
+
+/* Arriving from the home wall: page hidden until the new sheet lands (sketch.js) */
+.sk-lay body > :not(.sk-new) { opacity: 0; }
+.sk-new { position: fixed; inset: 0; z-index: 2000; pointer-events: none; box-shadow: 0 0 0 1px rgba(140,180,225,.22), 0 40px 90px rgba(0,0,0,.75); }
+
+/* Going home: the home page waits in a hidden frame under this page; the page crumples into a ball and is tossed */
+.sk-home { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 999; opacity: 0; pointer-events: none; }
+.sk-ball { position: fixed; inset: 0; z-index: 1000; pointer-events: none; filter: drop-shadow(0 16px 18px rgba(0,0,0,.55)); }
+.sk-sheet { position: absolute; inset: 0; overflow: hidden; transform: translateZ(0); }
+.sk-copy { position: absolute; left: 0; width: 100%; }
+.sk-creases { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
