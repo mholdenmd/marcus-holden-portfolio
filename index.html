@@ -5,52 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link href="https://fonts.cdnfonts.com/css/nexa" rel="stylesheet">
   <title>Marcus Holden | Portfolio</title>
+  <link rel="stylesheet" href="theme.css" />
   <style>
     :root {
-      --navy: #0a1628;
-      --navy-mid: #112244;
-      --navy-light: #1a3a6e;
-      --gold: #DAA520;
-      --gold-light: #f0c040;
-      --white: #ffffff;
-      --off-white: #f8f8f4;
+      /* Dream → Reality: deep black lifting into brushed graphite, gold as the constant spark */
+      --dream-deep: #050506;
+      --dream-mid: #0e0e10;
+      --dream-glow: #8a8e96;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Nexa', sans-serif; font-weight: 400; background: var(--off-white); color: var(--navy); }
+    body { font-family: 'Nexa', sans-serif; font-weight: 400; background: var(--bg); color: var(--text); }
+    ::selection { background: var(--gold); color: var(--bg); }
 
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: var(--navy); display: flex; align-items: center;
+      background: rgba(10,10,11,0.94); display: flex; align-items: center;
       justify-content: space-between; padding: 0 48px; height: 80px;
       border-bottom: 2px solid var(--gold);
     }
     .nav-logo { font-size: 1.3rem; font-weight: bold; color: var(--gold); letter-spacing: 0.08em; text-decoration: none; }
     .nav-logo span { color: var(--white); }
     .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a { color: var(--white); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a { color: var(--silver); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
     .nav-links a:hover { color: var(--gold); }
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
 
     #home {
       min-height: 100vh;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+      background: linear-gradient(155deg, var(--dream-deep) 0%, var(--dream-mid) 40%, #18181b 75%, #26272b 100%);
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden; padding-top: 80px;
     }
-    #home::before { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%; border: 1px solid rgba(218,165,32,0.1); top: -150px; right: -200px; }
-    #home::after { content: ''; position: absolute; width: 450px; height: 450px; border-radius: 50%; border: 1px solid rgba(218,165,32,0.07); bottom: -100px; left: -120px; }
-    .hero-corner-tl, .hero-corner-br { position: absolute; width: 80px; height: 80px; z-index: 2; }
-    .hero-corner-tl { top: 90px; left: 48px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); opacity: 0.4; }
-    .hero-corner-br { bottom: 48px; right: 48px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); opacity: 0.4; }
-    .hero-inner { text-align: center; z-index: 2; padding: 60px 24px; }
-    .hero-tag { display: inline-block; font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 6px 20px; margin-bottom: 28px; }
-    .hero-name { font-size: clamp(3rem, 8vw, 6.5rem); color: var(--white); line-height: 1.05; margin-bottom: 8px; }
+    #home::before { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%; border: 1px solid rgba(196,199,204,0.1); top: -150px; right: -200px; }
+    #home::after { content: ''; position: absolute; width: 450px; height: 450px; border-radius: 50%; border: 1px solid rgba(196,199,204,0.07); bottom: -100px; left: -120px; }
+    /* Starfield: scattered "ideas" — the dream. Same field reused (dimmer) in Contact as "a new idea starts here" */
+    .starfield { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+    .star { position: absolute; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 6px 1px rgba(240,192,64,0.65); animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.85; } }
+    .hero-wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 90px; z-index: 2; display: block; }
+    /* Hero: the name (the dream) beside the finished work (the reality) */
+    .hero-inner { position: relative; z-index: 3; width: 100%; max-width: 1240px; margin: 0 auto; padding: 48px 48px 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
+    .hero-name { font-size: clamp(2.75rem, 5.6vw, 5.25rem); color: var(--silver); line-height: 1.02; letter-spacing: -0.01em; margin-bottom: 20px; }
     .hero-name .highlight { color: var(--gold); }
-    .hero-subtitle { font-size: clamp(0.85rem, 1.8vw, 1rem); color: rgba(255,255,255,0.55); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 20px; }
-    .hero-slogan { font-size: clamp(1.1rem, 2.5vw, 1.55rem); color: var(--gold-light); font-style: italic; margin-bottom: 40px; opacity: 0.92; }
-    .hero-divider { width: 60px; height: 2px; background: var(--gold); margin: 0 auto 44px; }
-    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-subtitle { font-size: clamp(0.78rem, 1.2vw, 0.85rem); color: var(--silver-dim); letter-spacing: 0.14em; line-height: 1.8; text-transform: uppercase; text-wrap: balance; margin-bottom: 18px; }
+    .hero-slogan { font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--gold-light); font-style: italic; margin-bottom: 40px; opacity: 0.92; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .hero-feature { display: block; text-decoration: none; color: inherit; }
+    .hero-frame { position: relative; }
+    .hero-frame::before, .hero-frame::after { content: ''; position: absolute; width: 72px; height: 72px; pointer-events: none; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hero-frame::before { top: -14px; left: -14px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .hero-frame::after { bottom: -14px; right: -14px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+    .hero-shot { aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy); box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.7); }
+    .hero-shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hero-feature:hover .hero-shot img { transform: scale(1.03); }
+    .hero-feature:hover .hero-frame::before { transform: translate(-4px, -4px); }
+    .hero-feature:hover .hero-frame::after { transform: translate(4px, 4px); }
+    .hero-caption { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: 28px; }
+    .hero-caption-meta { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin-bottom: 6px; }
+    .hero-caption-title { font-size: 1.35rem; font-weight: bold; color: var(--text); }
+    .hero-caption-cta { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); white-space: nowrap; padding-bottom: 3px; border-bottom: 1px solid rgba(240,192,64,0.4); transition: border-color 0.2s; }
+    .hero-feature:hover .hero-caption-cta { border-color: var(--gold-light); }
+    .hero-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    .hero-thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line-strong); opacity: 0.78; transition: opacity 0.3s, border-color 0.3s; }
+    .hero-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-thumb:hover { opacity: 1; border-color: var(--gold); }
+    .hero-feature:focus-visible, .hero-thumb:focus-visible, .portfolio-card:focus-visible, .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-shot img, .hero-frame::before, .hero-frame::after { transition: none; }
+      .hero-feature:hover .hero-shot img, .hero-feature:hover .hero-frame::before, .hero-feature:hover .hero-frame::after { transform: none; }
+    }
     .btn-primary { background: var(--gold); color: var(--navy); padding: 14px 36px; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: bold; text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block; }
     .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
     .btn-outline { border: 1.5px solid var(--gold); color: var(--gold); padding: 14px 36px; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; display: inline-block; }
@@ -59,67 +84,75 @@
     section { padding: 100px 48px; }
     .section-header { text-align: center; margin-bottom: 64px; }
     .section-eyebrow { font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-    .section-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--navy); line-height: 1.15; margin-bottom: 16px; }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--text); line-height: 1.15; margin-bottom: 16px; }
     .section-rule { width: 50px; height: 2px; background: var(--gold); margin: 0 auto; }
 
-    #about { background: var(--white); }
+    #about { background: var(--surface); }
     .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 72px; max-width: 1100px; margin: 0 auto; align-items: center; }
     .about-img-wrap { position: relative; }
+    .about-img-wrap::before { content: ''; position: absolute; inset: -34px; background: radial-gradient(circle, rgba(196,199,204,0.1), transparent 70%); z-index: 0; }
     .about-img-box { width: 100%; aspect-ratio: 3/4; background: var(--navy-mid); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
     .about-img-box::after { content: ''; position: absolute; bottom: -14px; right: -14px; width: 100%; height: 100%; border: 2px solid var(--gold); z-index: 0; pointer-events: none; }
     .about-img-initials { font-size: 5rem; font-family: 'Georgia', serif; color: rgba(218,165,32,0.35); font-weight: bold; position: relative; z-index: 1; }
     .about-text .eyebrow { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-    .about-text h2 { font-size: 2.2rem; color: var(--navy); margin-bottom: 10px; line-height: 1.2; }
+    .about-text h2 { font-size: 2.2rem; color: var(--text); margin-bottom: 10px; line-height: 1.2; }
     .about-slogan { font-size: 1.05rem; color: var(--gold); font-style: italic; margin-bottom: 22px; border-left: 3px solid var(--gold); padding-left: 14px; }
-    .about-text p { color: #4a5568; line-height: 1.85; margin-bottom: 18px; }
+    .about-text p { color: var(--silver); line-height: 1.85; margin-bottom: 18px; }
     .about-skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-    .skill-tag { background: var(--navy); color: var(--gold); padding: 7px 16px; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .skill-tag { background: var(--surface-raised); border: 1px solid var(--line); color: var(--silver); padding: 7px 16px; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
 
-    #portfolio { background: var(--off-white); }
+    /* Blueprint grid: the idea now has structure — reality is precise, built, engineered */
+    #portfolio { background: var(--bg); background-image: linear-gradient(rgba(196,199,204,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(196,199,204,0.045) 1px, transparent 1px); background-size: 44px 44px; }
     .portfolio-tabs { display: flex; justify-content: center; margin-bottom: 56px; flex-wrap: wrap; gap: 4px; }
-    .tab-btn { padding: 12px 28px; background: none; border: 1.5px solid var(--navy); color: var(--navy); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
-    .tab-btn.active, .tab-btn:hover { background: var(--navy); color: var(--gold); }
+    .tab-btn { padding: 12px 28px; background: none; border: 1.5px solid var(--line-strong); color: var(--silver); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+    .tab-btn:hover { border-color: var(--silver); color: var(--text); }
+    .tab-btn.active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
     .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
-    .portfolio-card { background: var(--white); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
-    .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(10,22,40,0.15); }
+    .portfolio-card { display: block; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+    .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,0.55); border-color: var(--line-strong); }
     .card-img { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; }
-    .card-accent-1 .card-img { background: linear-gradient(135deg, #0a1628, #1a3a6e); }
-    .card-accent-2 .card-img { background: linear-gradient(135deg, #112244, #0a2a4a); }
-    .card-accent-3 .card-img { background: linear-gradient(135deg, #0d1f3c, #1e3a5f); }
-    .card-accent-4 .card-img { background: linear-gradient(135deg, #0a1628, #243b55); }
+    .card-accent-1 .card-img { background: linear-gradient(135deg, #0a0a0b, #232327); }
+    .card-accent-2 .card-img { background: linear-gradient(135deg, #141416, #1d1d20); }
+    .card-accent-3 .card-img { background: linear-gradient(135deg, #101012, #26272b); }
+    .card-accent-4 .card-img { background: linear-gradient(135deg, #0a0a0b, #2a2b2f); }
     .card-img-icon { width: 56px; height: 56px; border: 1.5px solid rgba(218,165,32,0.4); display: flex; align-items: center; justify-content: center; color: rgba(218,165,32,0.6); font-size: 1.4rem; }
     .card-body { padding: 22px 24px; border-top: 2px solid var(--gold); }
     .card-category { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-    .card-title { font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; }
-    .card-desc { font-size: 0.85rem; color: #6b7280; line-height: 1.6; }
+    .card-title { font-size: 1.05rem; color: var(--text); margin-bottom: 8px; }
+    .card-desc { font-size: 0.85rem; color: var(--silver-dim); line-height: 1.6; }
 
-    #contact { background: var(--navy); color: var(--white); }
-    #contact .section-title { color: var(--white); }
+    #contact { background: var(--surface); color: var(--text); position: relative; overflow: hidden; }
+    #contact .starfield .star { animation-duration: 5s; }
+    #contact .section-header, #contact .contact-wrap { position: relative; z-index: 2; }
+    #contact .section-title { color: var(--text); }
     .contact-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; max-width: 1100px; margin: 0 auto; align-items: start; }
     .contact-info h3 { font-size: 1.5rem; color: var(--gold); margin-bottom: 6px; }
-    .contact-slogan { font-style: italic; color: rgba(255,255,255,0.5); font-size: 0.92rem; margin-bottom: 22px; }
-    .contact-info p { color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 32px; }
+    .contact-slogan { font-style: italic; color: var(--silver-dim); font-size: 0.92rem; margin-bottom: 22px; }
+    .contact-info p { color: var(--silver); line-height: 1.8; margin-bottom: 32px; }
     .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
     .contact-icon { width: 40px; height: 40px; background: rgba(218,165,32,0.1); border: 1px solid rgba(218,165,32,0.3); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1rem; flex-shrink: 0; }
-    .contact-detail-text { font-size: 0.9rem; color: rgba(255,255,255,0.75); }
+    .contact-detail-text { font-size: 0.9rem; color: var(--silver); }
     .contact-detail-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
     form { display: flex; flex-direction: column; gap: 18px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    form input, form textarea { width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: var(--white); font-family: 'Nexa', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
-    form input::placeholder, form textarea::placeholder { color: rgba(255,255,255,0.35); }
+    form input, form textarea { width: 100%; padding: 14px 18px; background: var(--bg); border: 1px solid var(--line-strong); color: var(--text); font-family: 'Nexa', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
+    form input::placeholder, form textarea::placeholder { color: #8a8e95; }
     form input:focus, form textarea:focus { border-color: var(--gold); }
     form textarea { resize: vertical; min-height: 130px; }
     form button { background: var(--gold); color: var(--navy); border: none; padding: 16px 40px; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: bold; cursor: pointer; transition: background 0.2s, transform 0.2s; align-self: flex-start; }
     form button:hover { background: var(--gold-light); transform: translateY(-2px); }
 
-    footer { background: #060e1a; padding: 36px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(218,165,32,0.2); flex-wrap: wrap; gap: 16px; }
+    footer { background: #050506; padding: 36px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(218,165,32,0.2); flex-wrap: wrap; gap: 16px; }
     .footer-logo { font-size: 1.1rem; font-weight: bold; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 4px; }
-    .footer-logo span { color: rgba(255,255,255,0.5); }
-    .footer-tagline { font-size: 0.75rem; font-style: italic; color: rgba(255,255,255,0.3); }
-    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-logo span { color: var(--silver); }
+    .footer-tagline { font-size: 0.75rem; font-style: italic; color: var(--silver-dim); }
+    .footer-copy { font-size: 0.78rem; color: var(--silver-dim); }
     .footer-links { display: flex; gap: 24px; list-style: none; }
-    .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-links a { color: var(--silver-dim); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
     .footer-links a:hover { color: var(--gold); }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
 
     .scroll-top { position: fixed; bottom: 32px; right: 32px; width: 46px; height: 46px; background: var(--gold); color: var(--navy); border: none; cursor: pointer; font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s, transform 0.2s; z-index: 99; }
     .scroll-top.visible { opacity: 1; }
@@ -132,12 +165,24 @@
       .about-img-wrap { max-width: 300px; margin: 0 auto; }
       .form-row { grid-template-columns: 1fr; }
       footer { flex-direction: column; text-align: center; }
-      .hero-corner-tl, .hero-corner-br { display: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 32px 24px 104px; }
+      .hero-name { margin-bottom: 14px; }
+      .hero-slogan { margin-bottom: 28px; }
     }
     @media (max-width: 600px) {
       nav { padding: 0 24px; }
       .portfolio-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; flex-direction: column; position: fixed; top: 80px; left: 0; right: 0; background: var(--navy); padding: 24px 32px; gap: 20px; border-bottom: 2px solid var(--gold); z-index: 99; }
+      .hero-inner { gap: 28px; }
+      .hero-subtitle { margin-bottom: 12px; }
+      .hero-btns { gap: 12px; }
+      .hero-btns a { padding: 13px 22px; }
+      .hero-frame::before, .hero-frame::after { width: 44px; height: 44px; }
+      .hero-frame::before { top: -10px; left: -10px; }
+      .hero-frame::after { bottom: -10px; right: -10px; }
+      .hero-caption { margin-top: 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
+      .hero-caption-title { font-size: 1.15rem; }
+      .hero-more { display: none; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 80px; left: 0; right: 0; background: var(--bg); padding: 24px 32px; gap: 20px; border-bottom: 2px solid var(--gold); z-index: 99; }
       .nav-links.open { display: flex; }
       .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
       .hamburger span { display: block; width: 24px; height: 2px; background: var(--gold); transition: all 0.3s; }
@@ -162,29 +207,52 @@
 </nav>
 
 <section id="home">
-  <div class="hero-corner-tl"></div>
-  <div class="hero-corner-br"></div>
+  <div class="starfield" id="heroStarfield"></div>
   <div class="hero-inner">
-    <div class="hero-tag">Creative Professional</div>
-    <h1 class="hero-name">Marcus <span class="highlight">Holden</span></h1>
-    <div class="hero-subtitle">UX Experience Designer &nbsp;·&nbsp; Digital Artist &nbsp;·&nbsp; Illustrator</div>
-    <div class="hero-slogan">"Designing Experiences That Actually Work."</div>
-    <div class="hero-divider"></div>
-    <div class="hero-btns">
-      <a href="#portfolio" class="btn-primary">View My Work</a>
-      <a href="#contact" class="btn-outline">Get In Touch</a>
+    <div class="hero-intro">
+      <h1 class="hero-name">Marcus <span class="highlight">Holden</span></h1>
+      <div class="hero-subtitle">UX Experience Designer &nbsp;·&nbsp; Digital Artist &nbsp;·&nbsp; Illustrator</div>
+      <div class="hero-slogan">"Designing Experiences That Actually Work."</div>
+      <div class="hero-btns">
+        <a href="#portfolio" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-work">
+      <a class="hero-feature" href="project-hand-to-hand.html">
+        <div class="hero-frame">
+          <div class="hero-shot">
+            <img src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand on Mac: a team orbit with the hand-off panel open" width="1512" height="993" style="object-position: center top; background: #ffffff;" fetchpriority="high" />
+          </div>
+        </div>
+        <div class="hero-caption">
+          <div>
+            <div class="hero-caption-meta">Featured · macOS Concept</div>
+            <div class="hero-caption-title">Hand to Hand</div>
+          </div>
+          <span class="hero-caption-cta">View case study →</span>
+        </div>
+      </a>
+      <div class="hero-more">
+        <a class="hero-thumb" href="project-pangeoria.html"><img src="pangeoria-title-slide.png" alt="Pangeoria" loading="lazy" /></a>
+        <a class="hero-thumb" href="project-mobile-app.html"><img src="Frame 134.png" alt="Mobile App Interface" loading="lazy" /></a>
+        <a class="hero-thumb" href="project-lustful-sins.html"><img src="LipsOfSins_Final.jpeg" alt="Lustful Sins digital collage" style="object-position: center top;" loading="lazy" /></a>
+      </div>
     </div>
   </div>
+  <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,32 C240,80 480,0 720,24 C960,48 1200,88 1440,40 L1440,80 L0,80 Z" fill="#121214"></path>
+  </svg>
 </section>
 
 <section id="about">
   <div class="about-grid">
-    <div class="about-img-wrap">
+    <div class="about-img-wrap reveal">
       <div class="about-img-box" style="overflow: hidden; padding: 0;">
-        <img src="IMG_0651.JPG" alt="Marcus Holden" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" />
+        <img src="marcus-holden-profile.jpg" alt="Marcus Holden in a black t-shirt" width="1191" height="1600" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" />
       </div>
     </div>
-    <div class="about-text">
+    <div class="about-text reveal">
       <div class="eyebrow">About Me</div>
       <h2>Design With a Purpose</h2>
       <div class="about-slogan">"Designing Experiences That Actually Work."</div>
@@ -206,7 +274,7 @@
 </section>
 
 <section id="portfolio">
-  <div class="section-header">
+  <div class="section-header reveal">
     <div class="section-eyebrow">My Work</div>
     <h2 class="section-title">Portfolio</h2>
     <div class="section-rule"></div>
@@ -221,20 +289,44 @@
 
   <div class="portfolio-grid">
 
+    <!-- Villa Albertine x SCADpro – Sponsored Course (title format per SCADpro guidelines and NDA) -->
+    <a class="portfolio-card" data-category="ux-design" href="project-villa-albertine.html">
+      <div class="card-img" style="padding: 0; overflow: hidden;">
+        <img src="villa-albertine/va-library-cover.jpg" alt="Villa Albertine UI Pattern Library cover" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+      </div>
+      <div class="card-body">
+        <div class="card-category">UX/UI Design · Design System</div>
+        <h3 class="card-title">Villa Albertine x SCADpro – Sponsored Course</h3>
+        <p class="card-desc">My role as UX/UI designer: site structure, the mega menu navigation, a footer redesign, and the UI pattern library that documents every style, component and pattern.</p>
+      </div>
+    </a>
+
+    <!-- Hand to Hand — UXDG 315 Project 4, Apple concept (not affiliated) -->
+    <a class="portfolio-card" data-category="ux-design" href="project-hand-to-hand.html">
+      <div class="card-img" style="padding: 0; overflow: hidden; background: #ffffff;">
+        <img src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand team orbit with the hand-off panel open" style="width: 100%; height: 100%; object-fit: cover; object-position: center;" loading="lazy" />
+      </div>
+      <div class="card-body">
+        <div class="card-category">UX/UI Design · macOS Concept</div>
+        <h3 class="card-title">Hand to Hand: A Mac Concept for Apple</h3>
+        <p class="card-desc">A solo concept for handing work to a person, not a folder: sealed files that open with Face ID, a live walkthrough, and access you can take back.</p>
+      </div>
+    </a>
+
     <!-- Pangeoria — SCAD SERVE capstone, flagship project -->
-    <div class="portfolio-card" data-category="ux-design" onclick="window.location='project-pangeoria.html'">
+    <a class="portfolio-card" data-category="ux-design" href="project-pangeoria.html">
       <div class="card-img" style="padding: 0; overflow: hidden;">
         <img src="pangeoria-title-slide.png" alt="Pangeoria Project — SCAD SERVE x Ronald McDonald House Atlanta" style="width: 100%; height: 100%; object-fit: cover;" />
       </div>
-      <div class="card-body" style="border-top: 2px solid #FFC100;">
-        <div class="card-category" style="color:#FFC100;">UX Design · AR / Immersive</div>
+      <div class="card-body">
+        <div class="card-category">UX Design · AR / Immersive</div>
         <h3 class="card-title">Pangeoria</h3>
         <p class="card-desc">An immersive AR experience system for kids at Ronald McDonald House Charities Atlanta — movement-based quests and play as dignity-restoring design. SCAD SERVE capstone.</p>
       </div>
-    </div>
+    </a>
 
     <!-- Mobile App Interface -->
-    <div class="portfolio-card card-accent-3" data-category="ui-design" onclick="window.location='project-mobile-app.html'">
+    <a class="portfolio-card card-accent-3" data-category="ui-design" href="project-mobile-app.html">
       <div class="card-img" style="padding: 0; overflow: hidden;">
         <img src="Frame 134.png" alt="Mobile App Interface" style="width: 100%; height: 100%; object-fit: cover;" />
       </div>
@@ -243,10 +335,10 @@
         <h3 class="card-title">Mobile App Interface</h3>
         <p class="card-desc">Designed a clean, accessible mobile interface focused on reducing cognitive load and improving task completion rates.</p>
       </div>
-    </div>
+    </a>
 
     <!-- Lustful Sins -->
-    <div class="portfolio-card card-accent-4" data-category="graphic-design" onclick="window.location='project-lustful-sins.html'">
+    <a class="portfolio-card card-accent-4" data-category="graphic-design" href="project-lustful-sins.html">
       <div class="card-img" style="padding: 0; overflow: hidden;">
         <img src="LipsOfSins_Final.jpeg" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" alt="Lustful Sins" />
       </div>
@@ -255,10 +347,10 @@
         <h3 class="card-title">Lustful Sins</h3>
         <p class="card-desc">A digital art collage exploring lust — one of the seven deadly sins. Built from multiple layered photographs over three weeks.</p>
       </div>
-    </div>
+    </a>
 
     <!-- One Point Perspective -->
-    <div class="portfolio-card card-accent-2" data-category="drawing" onclick="window.location='project-one-point-perspective.html'">
+    <a class="portfolio-card card-accent-2" data-category="drawing" href="project-one-point-perspective.html">
       <div class="card-img" style="padding: 0; overflow: hidden;">
         <img src="1-point_Final.jpeg" style="width: 100%; height: 100%; object-fit: cover;" alt="One Point Perspective" />
       </div>
@@ -267,10 +359,10 @@
         <h3 class="card-title">One Point Perspective</h3>
         <p class="card-desc">A pencil drawing exploring depth, scale, and spatial relationships through one point perspective and rendering techniques.</p>
       </div>
-    </div>
+    </a>
 
     <!-- Texture Portrait — PLACEHOLDER FOR NOW -->
-    <div class="portfolio-card card-accent-1" data-category="drawing" onclick="window.location='project-texture-portrait.html'">
+    <a class="portfolio-card card-accent-1" data-category="drawing" href="project-texture-portrait.html">
       <div class="card-img" style="padding: 0; overflow: hidden;">
         <img src="Texture_ Portrait_Final.jpeg" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;" alt="Texture Portrait" />
       </div>
@@ -279,19 +371,20 @@
         <h3 class="card-title">Texture Portrait</h3>
         <p class="card-desc">A portrait drawing combining facial features with textures and patterns — a work in progress showcasing rendering and shading skills.</p>
       </div>
-    </div>
+    </a>
 
   </div>
 </section>
 
 <section id="contact">
-  <div class="section-header">
+  <div class="starfield" id="contactStarfield"></div>
+  <div class="section-header reveal">
     <div class="section-eyebrow" style="color:var(--gold)">Let's Connect</div>
     <h2 class="section-title">Get In Touch</h2>
     <div class="section-rule"></div>
   </div>
   <div class="contact-wrap">
-    <div class="contact-info">
+    <div class="contact-info reveal">
       <h3>I'd love to hear from you.</h3>
       <div class="contact-slogan">"Designing Experiences That Actually Work."</div>
       <p>Whether you have a project in mind, want to collaborate, or just want to say hello — my inbox is always open. Let's create something great together.</p>
@@ -308,7 +401,7 @@
         <div class="contact-detail-text"><div class="contact-detail-label">LinkedIn</div><a href="https://www.linkedin.com/in/marcusholden-thedesigner/" target="_blank" style="color: rgba(255,255,255,0.75); text-decoration: none;">linkedin.com/in/marcusholden-thedesigner</a></div>
       </div>
     </div>
-    <form onsubmit="handleSubmit(event)">
+    <form onsubmit="handleSubmit(event)" class="reveal">
       <div class="form-row">
         <input type="text" id="contactFirstName" placeholder="First Name" required />
         <input type="text" id="contactLastName" placeholder="Last Name" required />
@@ -341,6 +434,36 @@
   window.addEventListener('scroll', () => {
     document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 400);
   });
+
+  // Starfield: scattered "ideas" in the dream-state hero, echoed faintly in Contact
+  function createStarfield(containerId, count) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    for (let i = 0; i < count; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      const size = Math.random() * 2.5 + 1.5;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = (Math.random() * 4) + 's';
+      container.appendChild(star);
+    }
+  }
+  createStarfield('heroStarfield', 45);
+  createStarfield('contactStarfield', 24);
+
+  // Scroll-reveal: content settles into place as the idea becomes real
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   function filterPortfolio(category, btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');

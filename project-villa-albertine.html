@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.cdnfonts.com/css/nexa" rel="stylesheet">
+  <title>Villa Albertine x SCADpro – Sponsored Course | Marcus Holden</title>
+  <link rel="stylesheet" href="theme.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nexa', sans-serif; font-weight: 400; background: var(--bg); color: var(--text); }
+    ::selection { background: var(--gold); color: var(--bg); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--navy); display: flex; align-items: center;
+      justify-content: space-between; padding: 0 48px; height: 80px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-logo { text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--silver); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--gold); }
+
+    .project-hero {
+      min-height: 65vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+      display: flex; align-items: flex-end;
+      padding: 120px 80px 72px;
+      position: relative; overflow: hidden;
+    }
+    .project-hero::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 1px solid rgba(196,199,204,0.08); top: -150px; right: -150px; }
+    .hero-corner { position: absolute; width: 60px; height: 60px; bottom: 48px; right: 80px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); opacity: 0.4; }
+    .project-hero-content { z-index: 2; max-width: 800px; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 28px; transition: gap 0.2s; }
+    .back-link:hover { gap: 12px; }
+    .project-hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); color: var(--white); line-height: 1.05; margin-bottom: 20px; }
+    .project-hero h1 span { color: var(--gold); }
+    .project-meta { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 32px; }
+    .meta-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin-bottom: 4px; }
+    .meta-value { font-size: 0.95rem; color: var(--white); }
+
+    .project-cover { width: 100%; height: 500px; background: var(--navy-mid); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .project-cover img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+
+    .project-content { max-width: 900px; margin: 0 auto; padding: 80px 48px; }
+    .content-block { margin-bottom: 72px; }
+    .content-block h2 { font-size: 2rem; color: var(--text); margin-bottom: 20px; line-height: 1.2; }
+    .content-block p { color: var(--silver); line-height: 1.9; font-size: 1rem; margin-bottom: 16px; }
+    .gold-rule { width: 50px; height: 2px; background: var(--gold); margin-bottom: 28px; }
+
+
+    .tools-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .tool-tag { background: var(--surface-raised); border: 1px solid var(--line); color: var(--silver); padding: 10px 20px; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+
+
+    .learned-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin-top: 8px; }
+    .learned-card { background: var(--surface); padding: 28px 24px; border-top: 2px solid var(--gold); }
+    .learned-number { font-size: 2rem; color: rgba(218,165,32,0.62); font-weight: bold; margin-bottom: 8px; }
+    .learned-card h4 { font-size: 1rem; color: var(--text); margin-bottom: 8px; }
+    .learned-card p { font-size: 0.88rem; color: var(--silver-dim); line-height: 1.7; }
+
+    .project-nav { background: var(--navy); display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--gold); }
+    .project-nav-item { padding: 48px; text-decoration: none; transition: background 0.2s; border-right: 1px solid rgba(255,255,255,0.05); }
+    .project-nav-item:hover { background: var(--navy-mid); }
+    .project-nav-item:last-child { border-right: none; text-align: right; }
+    .nav-direction { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin-bottom: 8px; }
+    .nav-project-title { font-size: 1.1rem; color: var(--gold); }
+
+    footer { background: #050506; padding: 36px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(218,165,32,0.2); flex-wrap: wrap; gap: 16px; }
+    .footer-logo { font-size: 1.1rem; font-weight: bold; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 4px; }
+    .footer-logo span { color: var(--silver); }
+    .footer-tagline { font-size: 0.75rem; font-style: italic; color: var(--silver-dim); }
+    .footer-copy { font-size: 0.78rem; color: var(--silver-dim); }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a { color: var(--silver-dim); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .project-hero { padding: 120px 32px 56px; }
+      .project-content { padding: 60px 24px; }
+      .project-nav { grid-template-columns: 1fr; }
+      .project-nav-item:last-child { text-align: left; border-top: 1px solid rgba(255,255,255,0.05); border-right: none; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 80px; left: 0; right: 0; background: var(--navy); padding: 24px 32px; gap: 20px; border-bottom: 2px solid var(--gold); z-index: 99; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+
+    /* Villa Albertine case study additions */
+    .project-hero h1 .h1-sub { display: block; font-size: 0.36em; letter-spacing: 0.04em; color: var(--silver); margin-top: 16px; font-weight: 400; }
+    .project-content h2 { text-wrap: balance; }
+    .lede { font-size: 1.15rem; color: var(--text); line-height: 1.75; margin-bottom: 20px; }
+    .role-list { list-style: none; display: grid; gap: 12px; margin-top: 8px; }
+    .role-list li { padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); color: var(--silver); line-height: 1.7; }
+    .role-list li strong { color: var(--text); }
+    .figure { margin: 28px 0 0; }
+    .figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: #ffffff; cursor: zoom-in; }
+    .figure figcaption { font-size: 0.85rem; color: var(--silver-dim); margin-top: 12px; line-height: 1.6; }
+    .figure.wide { width: min(1160px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
+    .figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .scroll-frame { max-height: 760px; overflow-y: auto; border: 1px solid var(--line-strong); background: #ffffff; overscroll-behavior: contain; }
+    .scroll-frame img { width: 100%; height: auto; display: block; border: none; }
+    .scroll-hint { font-size: 0.85rem; color: var(--silver-dim); margin-top: 12px; }
+    .library-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; }
+    .library-point { background: var(--surface); border: 1px solid var(--line); padding: 22px 22px 20px; }
+    .library-point h3 { color: var(--gold); font-size: 1rem; margin-bottom: 8px; }
+    .library-point p { color: var(--silver); font-size: 0.9rem; line-height: 1.7; margin: 0; }
+    .learned-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 8px; }
+    .sponsor-note { margin-top: 36px; font-size: 0.85rem; color: var(--silver-dim); line-height: 1.7; border-top: 1px solid var(--line); padding-top: 18px; }
+    @media (max-width: 900px) {
+      .figure-pair, .library-points { grid-template-columns: 1fr; }
+      .figure.wide { width: 100%; left: 0; transform: none; }
+      .scroll-frame { max-height: 560px; }
+      .project-cover { height: auto; }
+      .project-cover img { height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="MA_logo_transparent.png" style="height: 120px; width: auto;" alt="Logo" />
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#home" onclick="closeMenu()">Home</a></li>
+    <li><a href="index.html#about" onclick="closeMenu()">About</a></li>
+    <li><a href="index.html#portfolio" onclick="closeMenu()">Portfolio</a></li>
+    <li><a href="index.html#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="project-hero">
+  <div class="hero-corner"></div>
+  <div class="project-hero-content">
+    <a href="index.html#portfolio" class="back-link">← Back to Portfolio</a>
+    <h1>Villa Albertine <span style="white-space: nowrap;">x SCADpro</span><span class="h1-sub">– Sponsored Course</span></h1>
+    <div class="project-meta">
+      <div class="meta-item">
+        <div class="meta-label">My role</div>
+        <div class="meta-value">UX/UI Designer</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">School</div>
+        <div class="meta-value">Savannah College of Art and Design</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Campus</div>
+        <div class="meta-value">SCAD Atlanta</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">When</div>
+        <div class="meta-value">Fall Quarter 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="project-cover" style="background: #f4f5f7;">
+  <img src="villa-albertine/va-library-cover.jpg" alt="Cover of the Villa Albertine UI Pattern Library" width="1109" height="465" style="object-fit: contain;" onclick="openLightbox(this.src)" />
+</div>
+
+<div class="project-content">
+
+  <div class="content-block">
+    <h2>My role</h2>
+    <div class="gold-rule"></div>
+    <p class="lede">SCADpro collaborated with Villa Albertine to strategize and design a unified web experience, helping every visitor quickly discover what Villa Albertine offers, connect with it, and act.</p>
+    <p>I was a UX/UI designer on a SCADpro sponsored course with Villa Albertine. My biggest contribution was the UI pattern library: the single reference for how every part of the website looks, behaves and gets used.</p>
+    <ul class="role-list">
+      <li><strong>Site structure.</strong> I set up the structure of the website the team designed into.</li>
+      <li><strong>Strategy and color.</strong> I worked with the team on how to approach the redesign and on the color direction.</li>
+      <li><strong>UI pattern library.</strong> I built and organized the library: styles, components and patterns, with rules for when and where each one is used.</li>
+      <li><strong>Navigation and footer.</strong> I proposed the mega menu navigation, then redesigned the footer.</li>
+      <li><strong>Page redesign.</strong> I redesigned the page layout and how it functions.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h2>The UI pattern library</h2>
+    <div class="gold-rule"></div>
+    <p>The library is the piece of this project I'm proudest of. It turns a set of screens into a system: every color, type style, icon, motion and component is documented once, with guidance on when to use it, where it belongs and how it behaves.</p>
+    <figure class="figure wide">
+      <img src="villa-albertine/va-library-cover.jpg" alt="Cover of the Villa Albertine UI Pattern Library" loading="lazy" onclick="openLightbox(this.src)" />
+      <figcaption>The library opens as a clickable prototype. A sidebar jumps straight to any style, component or pattern.</figcaption>
+    </figure>
+    <div class="library-points">
+      <div class="library-point">
+        <h3>Organized in three layers</h3>
+        <p>Styles are the foundations. Components are built from them. Patterns combine components into the layouts people browse.</p>
+      </div>
+      <div class="library-point">
+        <h3>Usage rules, not just parts</h3>
+        <p>Each entry says when to use it, where it goes, and what to avoid, so the site stays consistent as more people build on it.</p>
+      </div>
+      <div class="library-point">
+        <h3>Type, icons and motion</h3>
+        <p>Typography, iconography and motion are documented with the same care as the components, including small animations that show each one in use.</p>
+      </div>
+      <div class="library-point">
+        <h3>A test area</h3>
+        <p>A playground lets you click the buttons, icons and navigation variations and see exactly what happens.</p>
+      </div>
+    </div>
+    <figure class="figure">
+      <img src="villa-albertine/va-library-structure.jpg" alt="Library overview page showing the Styles, Components and Patterns structure" loading="lazy" onclick="openLightbox(this.src)" />
+      <figcaption>Overview and structure: Styles, Components and Patterns.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="villa-albertine/va-library-motion.jpg" alt="Motion page with principles, an auto-playing button demo, a button playground and motion tokens" loading="lazy" onclick="openLightbox(this.src)" />
+      <figcaption>Motion: principles, an animated button demo, a playground to try every button, and do's and don'ts.</figcaption>
+    </figure>
+  </div>
+
+  <div class="content-block">
+    <h2>Solving the navigation</h2>
+    <div class="gold-rule"></div>
+    <p>I proposed a mega menu for the site's navigation. Each section opens its own panel with a direct link to the section, quick links, grouped link columns, and room for featured content.</p>
+    <figure class="figure">
+      <img src="villa-albertine/va-megamenu-open.jpg" alt="Mega menu open on the Education tab, showing quick links, grouped link columns and a featured carousel" loading="lazy" onclick="openLightbox(this.src)" />
+      <figcaption>The mega menu open on Education.</figcaption>
+    </figure>
+    <div class="figure-pair">
+      <figure class="figure">
+        <img src="villa-albertine/va-megamenu-anatomy.jpg" alt="Annotated anatomy of the desktop header and mega menu" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>Header and mega menu anatomy, documented in the library.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="villa-albertine/va-footer.jpg" alt="Footer documentation showing the desktop and mobile footers" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>The redesigned footer, desktop and mobile.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h2>The redesigned page</h2>
+    <div class="gold-rule"></div>
+    <p>With the library and navigation in place, I redesigned the page itself and how it works, built from the same components at desktop, tablet and mobile sizes.</p>
+    <div class="scroll-frame" tabindex="0" aria-label="Full redesigned homepage, scrollable">
+      <img src="villa-albertine/va-homepage-full.jpg" alt="Full-length redesigned Villa Albertine homepage at desktop size" loading="lazy" />
+    </div>
+    <p class="scroll-hint">Scroll inside the frame to see the full page.</p>
+  </div>
+
+  <div class="content-block">
+    <h2>What I learned</h2>
+    <div class="gold-rule"></div>
+    <div class="learned-grid">
+      <div class="learned-card">
+        <div class="learned-number">01</div>
+        <h3>Systems first</h3>
+        <p>Building the pattern library before the pages kept every later screen consistent.</p>
+      </div>
+      <div class="learned-card">
+        <div class="learned-number">02</div>
+        <h3>A third option</h3>
+        <p>When two navigation options each fell short, combining their strengths worked better than picking one.</p>
+      </div>
+      <div class="learned-card">
+        <div class="learned-number">03</div>
+        <h3>Story drives structure</h3>
+        <p>Next time I'd shape the page order around the visitor's story from the start.</p>
+      </div>
+      <div class="learned-card">
+        <div class="learned-number">04</div>
+        <h3>Tighter rules scale better</h3>
+        <p>A stricter grid, spacing scale and font usage would make the system easier to hand off.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h2>Tools and methods</h2>
+    <div class="gold-rule"></div>
+    <div class="tools-grid">
+      <span class="tool-tag">Figma</span>
+      <span class="tool-tag">Design systems</span>
+      <span class="tool-tag">Atomic design</span>
+      <span class="tool-tag">Information architecture</span>
+      <span class="tool-tag">Prototyping</span>
+      <span class="tool-tag">Motion design</span>
+      <span class="tool-tag">Responsive design</span>
+    </div>
+    <p class="sponsor-note">Villa Albertine x SCADpro – Sponsored Course, Savannah College of Art and Design, SCAD Atlanta. This page describes my individual role on the student team.</p>
+  </div>
+
+</div>
+
+<div class="project-nav">
+  <a href="index.html#portfolio" class="project-nav-item">
+    <div class="nav-direction">← Back</div>
+    <div class="nav-project-title">All Projects</div>
+  </a>
+  <a href="project-hand-to-hand.html" class="project-nav-item">
+    <div class="nav-direction">Next Project →</div>
+    <div class="nav-project-title">Hand to Hand</div>
+  </a>
+</div>
+
+<footer>
+  <div>
+    <div class="footer-logo">Marcus <span>Holden</span></div>
+    <div class="footer-tagline">Designing Experiences That Actually Work.</div>
+  </div>
+  <p class="footer-copy">© 2026 Marcus Holden. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="index.html#home">Home</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#portfolio">Portfolio</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()" style="
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.92); z-index: 9999; align-items: center;
+  justify-content: center; cursor: zoom-out;
+  opacity: 0; transition: opacity 0.3s ease;">
+  <img id="lightbox-img" src="villa-albertine/va-library-cover.jpg" alt="Enlarged project image" style="max-width: 90%; max-height: 90vh; object-fit: contain; box-shadow: 0 0 60px rgba(0,0,0,0.8);" />
+  <div onclick="closeLightbox()" style="position: absolute; top: 24px; right: 36px; color: #DAA520; font-size: 2rem; cursor: pointer; font-weight: bold;">✕</div>
+</div>
+
+<script>
+  function openLightbox(src) {
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = src;
+    lb.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => { lb.style.opacity = '1'; }, 10);
+  }
+  function closeLightbox() {
+    const lb = document.getElementById('lightbox');
+    lb.style.opacity = '0';
+    setTimeout(() => {
+      lb.style.display = 'none';
+      document.body.style.overflow = '';
+    }, 300);
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('open');
+  }
+</script>
+</body>
+</html>

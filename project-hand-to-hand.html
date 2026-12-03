@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.cdnfonts.com/css/nexa" rel="stylesheet">
+  <title>Hand to Hand – a Mac concept for Apple | Marcus Holden</title>
+  <link rel="stylesheet" href="theme.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nexa', sans-serif; font-weight: 400; background: var(--bg); color: var(--text); }
+    ::selection { background: var(--gold); color: var(--bg); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--navy); display: flex; align-items: center;
+      justify-content: space-between; padding: 0 48px; height: 80px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-logo { text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--silver); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--gold); }
+
+    .project-hero {
+      min-height: 65vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+      display: flex; align-items: flex-end;
+      padding: 120px 80px 72px;
+      position: relative; overflow: hidden;
+    }
+    .project-hero::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 1px solid rgba(196,199,204,0.08); top: -150px; right: -150px; }
+    .hero-corner { position: absolute; width: 60px; height: 60px; bottom: 48px; right: 80px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); opacity: 0.4; }
+    .project-hero-content { z-index: 2; max-width: 800px; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 28px; transition: gap 0.2s; }
+    .back-link:hover { gap: 12px; }
+    .project-hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); color: var(--white); line-height: 1.05; margin-bottom: 20px; }
+    .project-hero h1 span { color: var(--gold); }
+    .project-meta { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 32px; }
+    .meta-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin-bottom: 4px; }
+    .meta-value { font-size: 0.95rem; color: var(--white); }
+
+    .project-cover { width: 100%; height: 500px; background: var(--navy-mid); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .project-cover img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+
+    .project-content { max-width: 900px; margin: 0 auto; padding: 80px 48px; }
+    .content-block { margin-bottom: 72px; }
+    .content-block h2 { font-size: 2rem; color: var(--text); margin-bottom: 20px; line-height: 1.2; }
+    .content-block p { color: var(--silver); line-height: 1.9; font-size: 1rem; margin-bottom: 16px; }
+    .gold-rule { width: 50px; height: 2px; background: var(--gold); margin-bottom: 28px; }
+
+
+    .tools-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .tool-tag { background: var(--surface-raised); border: 1px solid var(--line); color: var(--silver); padding: 10px 20px; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+
+
+
+    .project-nav { background: var(--navy); display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--gold); }
+    .project-nav-item { padding: 48px; text-decoration: none; transition: background 0.2s; border-right: 1px solid rgba(255,255,255,0.05); }
+    .project-nav-item:hover { background: var(--navy-mid); }
+    .project-nav-item:last-child { border-right: none; text-align: right; }
+    .nav-direction { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin-bottom: 8px; }
+    .nav-project-title { font-size: 1.1rem; color: var(--gold); }
+
+    footer { background: #050506; padding: 36px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(218,165,32,0.2); flex-wrap: wrap; gap: 16px; }
+    .footer-logo { font-size: 1.1rem; font-weight: bold; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 4px; }
+    .footer-logo span { color: var(--silver); }
+    .footer-tagline { font-size: 0.75rem; font-style: italic; color: var(--silver-dim); }
+    .footer-copy { font-size: 0.78rem; color: var(--silver-dim); }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a { color: var(--silver-dim); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .project-hero { padding: 120px 32px 56px; }
+      .project-content { padding: 60px 24px; }
+      .project-nav { grid-template-columns: 1fr; }
+      .project-nav-item:last-child { text-align: left; border-top: 1px solid rgba(255,255,255,0.05); border-right: none; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 80px; left: 0; right: 0; background: var(--navy); padding: 24px 32px; gap: 20px; border-bottom: 2px solid var(--gold); z-index: 99; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+
+    /* Case study additions */
+    .project-hero h1 .h1-sub { display: block; font-size: 0.36em; letter-spacing: 0.04em; color: var(--silver); margin-top: 16px; font-weight: 400; }
+    .project-content h2 { text-wrap: balance; }
+    .lede { font-size: 1.15rem; color: var(--text); line-height: 1.75; margin-bottom: 20px; }
+    .role-list { list-style: none; display: grid; gap: 12px; margin-top: 8px; }
+    .role-list li { padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); color: var(--silver); line-height: 1.7; }
+    .role-list li strong { color: var(--text); }
+    .figure { margin: 28px 0 0; }
+    .figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: #ffffff; cursor: zoom-in; }
+    .figure figcaption { font-size: 0.85rem; color: var(--silver-dim); margin-top: 12px; line-height: 1.6; }
+    .figure.wide { width: min(1160px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
+    .figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .library-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; }
+    .library-point { background: var(--surface); border: 1px solid var(--line); padding: 22px 22px 20px; }
+    .library-point h3 { color: var(--gold); font-size: 1rem; margin-bottom: 8px; }
+    .library-point p { color: var(--silver); font-size: 0.9rem; line-height: 1.7; margin: 0; }
+    .sponsor-note { margin-top: 36px; font-size: 0.85rem; color: var(--silver-dim); line-height: 1.7; border-top: 1px solid var(--line); padding-top: 18px; }
+    @media (max-width: 900px) {
+      .figure-pair, .library-points { grid-template-columns: 1fr; }
+      .figure.wide { width: 100%; left: 0; transform: none; }
+      .project-cover { height: auto; }
+      .project-cover img { height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="MA_logo_transparent.png" style="height: 120px; width: auto;" alt="Logo" />
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#home" onclick="closeMenu()">Home</a></li>
+    <li><a href="index.html#about" onclick="closeMenu()">About</a></li>
+    <li><a href="index.html#portfolio" onclick="closeMenu()">Portfolio</a></li>
+    <li><a href="index.html#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="project-hero">
+  <div class="hero-corner"></div>
+  <div class="project-hero-content">
+    <a href="index.html#portfolio" class="back-link">← Back to Portfolio</a>
+    <h1>Hand to Hand<span class="h1-sub">A Mac concept for Apple</span></h1>
+    <div class="project-meta">
+      <div class="meta-item">
+        <div class="meta-label">My role</div>
+        <div class="meta-value">UX/UI Designer (solo)</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Course</div>
+        <div class="meta-value">UXDG 315, Project 4</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Campus</div>
+        <div class="meta-value">SCAD Atlanta</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">When</div>
+        <div class="meta-value">Fall Quarter 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="project-cover" style="background: #ffffff;">
+  <img src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand on Mac: Jeff's team orbit with the hand-off panel open for Jordan" width="1512" height="993" style="object-fit: contain;" onclick="openLightbox(this.src)" />
+</div>
+
+<div class="project-content">
+
+  <div class="content-block">
+    <h2>New role, new file, no one to ask</h2>
+    <div class="gold-rule"></div>
+    <p class="lede">Hand to Hand is a Mac app concept for handing work to a person, not a folder. It gets files to the right people with the right access, sealed so they open only for the person they were made for.</p>
+    <p>It started with a brand audit of Apple in Project 1. Apple promises that it just works, and its sharing is beautiful from device to device. But it moves files, not responsibility. My first idea was to let iPhone and Mac send files anywhere. As I kept doing discovery, the problem moved past the file to the person receiving it.</p>
+    <ul class="role-list">
+      <li><strong>Files arrive without context.</strong> A new person gets access, but not the why.</li>
+      <li><strong>Passwords slow the first week down.</strong> Logins and permissions pile up before any real work starts.</li>
+      <li><strong>New people hesitate to ask.</strong> Nobody wants to ask a "dumb question" in their first week.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h2>One loop, on the Macs people already use</h2>
+    <div class="gold-rule"></div>
+    <p>The concept is one loop. Jeff, an IT manager, hands the team's logins to Jordan, who is new to IT. Jeff walks him through it, Jordan hands his work back, and Jeff can take access back at any time. The whole story lives on the Mac.</p>
+    <div class="library-points">
+      <div class="library-point">
+        <h3>Hand It Over</h3>
+        <p>Pick a person, set what they can do and until when, and say why.</p>
+      </div>
+      <div class="library-point">
+        <h3>Walk Me Through It</h3>
+        <p>A guide and voice notes on the file, and a live call one click away.</p>
+      </div>
+      <div class="library-point">
+        <h3>Hand It Back</h3>
+        <p>Same gesture, other direction. The sender reviews and signs off.</p>
+      </div>
+      <div class="library-point">
+        <h3>Take It Back</h3>
+        <p>Access ends on time, or in one step from the orbit.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h2>Hand it over</h2>
+    <div class="gold-rule"></div>
+    <p>Jeff starts from his team, not a file browser. His team orbits around him, and Jordan, new to IT, sits on the outer ring. Dragging Team Logins onto Jordan opens one panel: what he can do, until when, a "why you" note, and a 12-second voice note.</p>
+    <div class="figure-pair">
+      <figure class="figure">
+        <img src="apple-hand-to-hand/h2h-01-orbit.jpg" alt="Team orbit: Jeff at the center with his seven teammates around him" width="1512" height="993" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>The team orbit. Status shows next to each person, like Chris being off network.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="apple-hand-to-hand/h2h-03-sealed.jpg" alt="Team Logins sealed into Jordan's circle with a green check" width="1512" height="993" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>Handed off and sealed. Green means it's with the right person.</figcaption>
+      </figure>
+    </div>
+    <p style="margin-top: 28px;">On Jordan's Mac, one notification arrives with Later or View Now. Before he sees a single login, he sees who it's from and why. Face ID, then Touch ID, and the seal lifts. Nothing to remember.</p>
+    <figure class="figure">
+      <img src="apple-hand-to-hand/h2h-04-notification.jpg" alt="Notification on Jordan's Mac: Jeff handed you Team Logins, with Later and View Now" width="1512" height="993" loading="lazy" onclick="openLightbox(this.src)" />
+      <figcaption>One glass notification on Jordan's desktop.</figcaption>
+    </figure>
+    <div class="figure-pair">
+      <figure class="figure">
+        <img src="apple-hand-to-hand/h2h-05-faceid.jpg" alt="Unlock card: Face ID confirmed, now rest a finger on Touch ID" width="1512" height="993" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>Two steps, no passwords. Face ID, then Touch ID.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="apple-hand-to-hand/h2h-06-opened.jpg" alt="Both checks green and the file opened for Jordan" width="1512" height="993" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>Both checks turn green and the file opens for Jordan.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h2>Walk me through it</h2>
+    <div class="gold-rule"></div>
+    <p>The answers are already on the file: a short video of Jeff setting up a Mac, and voice notes pinned to the rows that need them. If Jordan is still stuck, one button starts a call inside the file. Face ID confirms it's him, and they both see the same thing.</p>
+    <div class="figure-pair">
+      <figure class="figure">
+        <img src="apple-hand-to-hand/h2h-07-ready.jpg" alt="Call card: Jeff is ready to jump in, with Not Now and Join with Face ID" width="1514" height="995" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>Jeff is ready to jump in. Join with Face ID, no meeting link.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="apple-hand-to-hand/h2h-08-together.jpg" alt="Jeff pointing to the expired printer login during a live call in the file" width="1514" height="995" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>"See this one? Printers expired last week." Two cursors, one conversation.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h2>Hand it back</h2>
+    <div class="gold-rule"></div>
+    <p>Jordan renews the printer login, sets up Priya's new Mac, and hands Team Logins back with a note. Jeff sees exactly what changed, records a reply, and signs off with Face ID instead of a password. Then Jordan moves one ring closer in the orbit, and his label changes to "Owns Team Logins." There are no points or scores; the orbit shows the team getting closer.</p>
+    <div class="figure-pair">
+      <figure class="figure">
+        <img src="apple-hand-to-hand/h2h-09-handback.jpg" alt="Jordan's own orbit with the Hand back to Jeff panel and his note" width="1512" height="993" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>Jordan, at the center of his own orbit, hands it back.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="apple-hand-to-hand/h2h-10-signoff.jpg" alt="Jeff reviewing Jordan's changes with a voice reply and Sign Off and Reply" width="1512" height="993" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>Jeff reviews the changes and signs off as himself.</figcaption>
+      </figure>
+    </div>
+    <figure class="figure">
+      <img src="apple-hand-to-hand/h2h-11-closer.jpg" alt="Jordan moved to the inner ring, labeled Owns Team Logins" width="1512" height="993" loading="lazy" onclick="openLightbox(this.src)" />
+      <figcaption>The more you hand off, the closer you orbit.</figcaption>
+    </figure>
+  </div>
+
+  <div class="content-block">
+    <h2>Take it back</h2>
+    <div class="gold-rule"></div>
+    <p>Control stays human. Access ends on time with a heads-up, and Jeff can extend it or take it back from the orbit. Taking it back asks once, then re-seals every copy on every device and tells Jordan his access ended.</p>
+    <div class="figure-pair">
+      <figure class="figure">
+        <img src="apple-hand-to-hand/h2h-12-takeback-confirm.jpg" alt="Confirmation: Take back Team Logins from Jordan? Every copy re-seals right away" width="1512" height="993" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>One confirmation that says exactly what will happen.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="apple-hand-to-hand/h2h-13-takeback-done.jpg" alt="Orbit after take back: Jordan shows a red lock and Access ended" width="1512" height="993" loading="lazy" onclick="openLightbox(this.src)" />
+        <figcaption>Red appears only when access is taken back.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h2>Trust you don't have to remember</h2>
+    <div class="gold-rule"></div>
+    <div class="library-points">
+      <div class="library-point">
+        <h3>Sealed for one person</h3>
+        <p>Files are encrypted to the person they're handed to. Forwarding them does nothing.</p>
+      </div>
+      <div class="library-point">
+        <h3>Face ID + Touch ID</h3>
+        <p>No passwords. The file opens because it recognizes you.</p>
+      </div>
+      <div class="library-point">
+        <h3>A reason with every file</h3>
+        <p>Every handoff carries a "why you" note and the sender's own voice.</p>
+      </div>
+      <div class="library-point">
+        <h3>Color means one thing</h3>
+        <p>Indigo is the app. Apple colors are people. Green, yellow, and red are status, and nothing else.</p>
+      </div>
+    </div>
+    <p style="margin-top: 28px;">Hand to Hand is built on what Apple already ships: Face ID, Touch ID, FaceTime, and Continuity. Face ID on the Mac is the one leap.</p>
+  </div>
+
+  <div class="content-block">
+    <h2>Tools and methods</h2>
+    <div class="gold-rule"></div>
+    <div class="tools-grid">
+      <span class="tool-tag">Figma</span>
+      <span class="tool-tag">Brand audit</span>
+      <span class="tool-tag">Interaction design</span>
+      <span class="tool-tag">macOS UI</span>
+      <span class="tool-tag">Prototyping</span>
+      <span class="tool-tag">Lo-fi to hi-fi</span>
+    </div>
+    <p class="sponsor-note">A student concept for UXDG 315 at SCAD Atlanta, taught by Professor Kevin Panke. Not affiliated with or endorsed by Apple Inc.</p>
+  </div>
+
+</div>
+
+<div class="project-nav">
+  <a href="index.html#portfolio" class="project-nav-item">
+    <div class="nav-direction">← Back</div>
+    <div class="nav-project-title">All Projects</div>
+  </a>
+  <a href="project-pangeoria.html" class="project-nav-item">
+    <div class="nav-direction">Next Project →</div>
+    <div class="nav-project-title">Pangeoria</div>
+  </a>
+</div>
+
+<footer>
+  <div>
+    <div class="footer-logo">Marcus <span>Holden</span></div>
+    <div class="footer-tagline">Designing Experiences That Actually Work.</div>
+  </div>
+  <p class="footer-copy">© 2026 Marcus Holden. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="index.html#home">Home</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#portfolio">Portfolio</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()" style="
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.92); z-index: 9999; align-items: center;
+  justify-content: center; cursor: zoom-out;
+  opacity: 0; transition: opacity 0.3s ease;">
+  <img id="lightbox-img" src="apple-hand-to-hand/h2h-02-access.jpg" alt="Enlarged project image" style="max-width: 90%; max-height: 90vh; object-fit: contain; box-shadow: 0 0 60px rgba(0,0,0,0.8);" />
+  <div onclick="closeLightbox()" style="position: absolute; top: 24px; right: 36px; color: #DAA520; font-size: 2rem; cursor: pointer; font-weight: bold;">✕</div>
+</div>
+
+<script>
+  function openLightbox(src) {
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = src;
+    lb.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => { lb.style.opacity = '1'; }, 10);
+  }
+  function closeLightbox() {
+    const lb = document.getElementById('lightbox');
+    lb.style.opacity = '0';
+    setTimeout(() => {
+      lb.style.display = 'none';
+      document.body.style.overflow = '';
+    }, 300);
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('open');
+  }
+</script>
+</body>
+</html>
