@@ -16,3 +16,12 @@
   --white: #ffffff;
   --off-white: #f8f8f4;
 }
+
+/* Top nav as a ruler: ticks every 8px, longer every 40px and 80px, hanging from the gold edge */
+nav::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(218,165,32,.85) 1px, transparent 1px) 0 100% / 80px 14px repeat-x,
+    linear-gradient(90deg, rgba(218,165,32,.6) 1px, transparent 1px) 0 100% / 40px 9px repeat-x,
+    linear-gradient(90deg, rgba(218,165,32,.4) 1px, transparent 1px) 0 100% / 8px 5px repeat-x;
+}

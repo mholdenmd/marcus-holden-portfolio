@@ -201,6 +201,7 @@
         // data-notes-zoom: a thumbnail in a grid has no clear margin beside it, so its notes show only in the enlarged view
         if (!img.naturalWidth || !img.getClientRects().length || 'notesZoom' in img.dataset) return;
         const b = box(img), g = document.createElementNS(NS, 'g'), on = drawn.has(img) || reduce;
+        const frame = img.closest('.scroll-frame')?.getBoundingClientRect(); // a scrolling frame: only notes whose spot is in view
         g.dataset.i = i;
         if (on) g.classList.add('on', 'still');
         svg.append(g);
@@ -210,6 +211,7 @@
           const room = side === 'l' ? b.x - GAP - 16 : innerWidth - (b.x + b.w) - GAP - 16;
           if (room < 140) return; // no clear margin here: leave the image alone
           const w = Math.min(room, W), px = b.x + n.x * b.s, py = b.y + n.y * b.s;
+          if (frame && (py < frame.top + scrollY + 8 || py > frame.bottom + scrollY - 8)) return;
           const ly = Math.max(py, last[side] + 56);
           last[side] = ly;
           const lx = side === 'l' ? b.x - GAP : b.x + b.w + GAP;
@@ -395,9 +397,11 @@
     if (document.fonts) document.fonts.ready.then(render);
     let t;
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 150); });
+    let raf = 0;
+    document.querySelectorAll('.scroll-frame').forEach(f => f.addEventListener('scroll', () => raf || (raf = requestAnimationFrame(() => { raf = 0; render(); })), { passive: true }));
     // Notes draw in once the image has finished turning from sketch to real (or right away with reduced motion)
     imgs.forEach(img => {
-      if (reduce || !document.documentElement.classList.contains('sk-on') || img.skRevealed) return show(img);
+      if (reduce || !document.documentElement.classList.contains('sk-on') || img.skRevealed || img.closest('.scroll-frame')) return show(img); // the scroll frame has no sketch reveal
       img.addEventListener('sk-revealed', () => setTimeout(() => show(img), 200), { once: true });
     });
   });
