@@ -58,7 +58,7 @@
     /* Sketch to screen: a rough pencil sketch draws in, straightens into clean silver lines, then fills in as a finished screen */
     .hero-sketch { width: 100%; height: auto; display: block; overflow: visible; }
     .hero-sketch .sk-lines { transform-origin: 50% 50%; transform: rotate(-2deg); transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
-    .hero-sketch .sk-ln { fill: none; stroke: #8a8e96; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: sk-draw 1.1s cubic-bezier(.6,0,.2,1) var(--d) forwards; transition: stroke 1.2s ease, stroke-width 1.2s ease; }
+    .hero-sketch .sk-ln { fill: none; stroke: #8a8e96; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); transition: stroke 1.2s ease, stroke-width 1.2s ease; }
     .hero-sketch .sk-note { stroke: var(--gold-light); stroke-width: 2; transition: opacity .6s ease; }
     .hero-sketch .sk-fill { opacity: 0; }
     .hero-sketch .sk-bg { fill: var(--navy-mid); }
@@ -70,7 +70,14 @@
     .hero-sketch.refined .sk-ln { stroke: var(--silver); stroke-width: 1.5; }
     .hero-sketch.refined .sk-note { opacity: 0; }
     .hero-sketch.finished .sk-fill { animation: sk-fade .7s ease var(--d, 0s) forwards; }
-    @keyframes sk-draw { to { stroke-dashoffset: 0; } }
+    /* Stickers: clicked onto the screen one at a time */
+    .hero-sketch .sk-sticker { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(1.16) rotate(-4deg); transition: opacity .12s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
+    .hero-sketch .sk-sticker.on { opacity: 1; transform: none; }
+    /* Tools: a pencil draws the lines, a mouse cursor clicks the stickers on */
+    .hero-sketch .sk-tool { visibility: hidden; }
+    .hero-sketch .sk-tool.out { visibility: visible; }
+    .hero-sketch .sk-cursor { fill: var(--white); stroke: #0a0a0b; stroke-width: 1.4; stroke-linejoin: round; }
+    .hero-sketch .sk-click { fill: none; stroke: var(--gold-light); stroke-width: 2; opacity: 0; }
     @keyframes sk-fade { to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
       .hero-sketch .sk-ln { animation: none; stroke-dashoffset: 0; }
@@ -240,7 +247,17 @@
     form .note { justify-self: start; }
     .contact-sent .note { margin-top: 10px; }
     .contact-sent a:focus-visible { outline: 2px solid #141416; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { .note { transition: none; } }
+    /* Hero notes get slapped onto the page on load, then settle at their tilt */
+    .hero-btns .note { animation: note-slap .55s var(--slap-d, .5s) backwards; }
+    .hero-btns .note.alt { --slap-d: .78s; }
+    @keyframes note-slap {
+      0% { opacity: 0; transform: translate(-24px, -70px) rotate(calc(var(--r, -2deg) * -5)) scale(1.55); box-shadow: 0 1px 1px rgba(0,0,0,.1), 30px 60px 50px -10px rgba(0,0,0,.3); animation-timing-function: cubic-bezier(.55,0,.9,.55); }
+      55% { opacity: 1; transform: rotate(var(--r, -2deg)) scale(.95); box-shadow: 0 1px 1px rgba(0,0,0,.25), 2px 4px 6px -4px rgba(0,0,0,.6); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
+      75% { transform: rotate(var(--r, -2deg)) scale(1.015); }
+      100% { transform: rotate(var(--r, -2deg)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .note { transition: none; } .hero-btns .note { animation: none; } }
+    .still .hero-btns .note { animation: none; }
     .scroll-top { position: fixed; bottom: 32px; right: 32px; opacity: 0; transition: opacity .3s, transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; z-index: 99; }
     .scroll-top { translate: 0 calc(-1 * var(--lift, 0px)); }
     .scroll-top:not(.visible) { pointer-events: none; }
@@ -300,8 +317,11 @@
       </div>
     </div>
     <!-- Sketch to screen: a wireframe draws itself, then fills in as a finished screen -->
-    <svg class="hero-sketch" id="heroSketch" viewBox="0 0 520 380" role="img" aria-label="A rough pencil sketch of an app screen that straightens and fills in as a finished design">
+    <svg class="hero-sketch" id="heroSketch" viewBox="0 0 520 380" role="img" aria-label="A pencil sketches an app screen, the lines straighten, then a mouse cursor clicks the finished pieces into place">
       <defs>
+        <filter id="sk-lift" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="4" dy="8" stdDeviation="5" flood-color="#000" flood-opacity=".45"/>
+        </filter>
         <filter id="sk-rough" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
           <feDisplacementMap id="sk-wobble" in="SourceGraphic" scale="9"/>
@@ -311,19 +331,27 @@
       <rect class="sk-fill sk-bg" x="20" y="20" width="480" height="340" rx="10" style="--d:0s"/>
       <circle class="sk-fill sk-gold" cx="44" cy="42" r="6" style="--d:.1s"/>
       <rect class="sk-fill sk-soft" x="420" y="38" width="56" height="8" rx="4" style="--d:.1s"/>
-      <rect class="sk-fill sk-panel" x="44" y="88" width="180" height="120" rx="6" style="--d:.15s"/>
-      <path class="sk-fill sk-gold" d="M64 188 L104 140 L132 170 L152 150 L204 188 Z" style="--d:.35s"/>
-      <circle class="sk-fill sk-gold" cx="184" cy="118" r="10" style="--d:.4s"/>
-      <rect class="sk-fill sk-gold" x="248" y="176" width="120" height="32" rx="4" style="--d:.3s"/>
-      <rect class="sk-fill sk-card" x="44" y="232" width="136" height="104" rx="6" style="--d:.4s"/>
-      <rect class="sk-fill sk-card" x="192" y="232" width="136" height="104" rx="6" style="--d:.5s"/>
-      <rect class="sk-fill sk-card" x="340" y="232" width="136" height="104" rx="6" style="--d:.6s"/>
-      <circle class="sk-fill sk-gold" cx="70" cy="262" r="10" style="--d:.7s"/>
-      <circle class="sk-fill sk-gold" cx="218" cy="262" r="10" style="--d:.8s"/>
-      <circle class="sk-fill sk-gold" cx="366" cy="262" r="10" style="--d:.9s"/>
-      <rect class="sk-fill sk-soft" x="60" y="294" width="96" height="6" rx="3" style="--d:.75s"/>
-      <rect class="sk-fill sk-soft" x="208" y="294" width="96" height="6" rx="3" style="--d:.85s"/>
-      <rect class="sk-fill sk-soft" x="356" y="294" width="96" height="6" rx="3" style="--d:.95s"/>
+      <g class="sk-sticker" data-at="134 148">
+        <rect class="sk-panel" x="44" y="88" width="180" height="120" rx="6"/>
+        <path class="sk-gold" d="M64 188 L104 140 L132 170 L152 150 L204 188 Z"/>
+        <circle class="sk-gold" cx="184" cy="118" r="10"/>
+      </g>
+      <g class="sk-sticker" data-at="308 192"><rect class="sk-gold" x="248" y="176" width="120" height="32" rx="4"/></g>
+      <g class="sk-sticker" data-at="112 284">
+        <rect class="sk-card" x="44" y="232" width="136" height="104" rx="6"/>
+        <circle class="sk-gold" cx="70" cy="262" r="10"/>
+        <rect class="sk-soft" x="60" y="294" width="96" height="6" rx="3"/>
+      </g>
+      <g class="sk-sticker" data-at="260 284">
+        <rect class="sk-card" x="192" y="232" width="136" height="104" rx="6"/>
+        <circle class="sk-gold" cx="218" cy="262" r="10"/>
+        <rect class="sk-soft" x="208" y="294" width="96" height="6" rx="3"/>
+      </g>
+      <g class="sk-sticker" data-at="408 284">
+        <rect class="sk-card" x="340" y="232" width="136" height="104" rx="6"/>
+        <circle class="sk-gold" cx="366" cy="262" r="10"/>
+        <rect class="sk-soft" x="356" y="294" width="96" height="6" rx="3"/>
+      </g>
       <!-- The sketch: drawn rough, then straightened -->
       <g class="sk-lines" filter="url(#sk-rough)">
         <rect class="sk-ln" x="20" y="20" width="480" height="340" rx="10" style="--len:1640;--d:0s"/>
@@ -341,6 +369,25 @@
         <path class="sk-ln sk-note" d="M240 192 C238 164 372 160 378 190 C384 220 244 224 242 196" style="--len:330;--d:1.5s"/>
         <path class="sk-ln sk-note" d="M470 236 C440 226 410 214 386 200 M386 200 L398 212 M386 200 L402 196" style="--len:160;--d:1.7s"/>
         <path class="sk-ln sk-note" d="M60 300 L90 280 L80 310 L112 286 L100 318 L140 290" style="--len:240;--d:1.8s"/>
+      </g>
+      <!-- Click ring: flashes where the cursor clicks -->
+      <circle class="sk-click" id="skClick" r="4"/>
+      <!-- Pencil: the tip sits at the group's origin -->
+      <g class="sk-tool" id="skPencil" transform="translate(900 700)">
+        <g filter="url(#sk-lift)" transform="rotate(-2) rotate(38)">
+          <path d="M0 0 L22 -6 L22 6 Z" fill="#d8b98c"/>
+          <path d="M0 0 L7 -2 L7 2 Z" fill="#2b2b2e"/>
+          <rect x="22" y="-6" width="128" height="12" fill="var(--gold)" stroke="#9a7414" stroke-width=".8"/>
+          <path d="M22 -2 L150 -2" stroke="#f0c040" stroke-width="2" opacity=".6"/>
+          <rect x="150" y="-6.5" width="10" height="13" fill="var(--silver)"/>
+          <rect x="160" y="-6" width="11" height="12" rx="3" fill="#c98f86"/>
+        </g>
+      </g>
+      <!-- Mouse cursor: the arrow tip sits at the group's origin -->
+      <g class="sk-tool" id="skPresser" transform="translate(800 800)">
+        <g id="skPush">
+          <path class="sk-cursor" filter="url(#sk-lift)" transform="scale(1.5)" d="M0 0 L0 22 L5.2 17 L9 25.6 L12.6 24 L8.9 15.6 L16 15.6 Z"/>
+        </g>
       </g>
     </svg>
   </div>
@@ -515,22 +562,67 @@
   }, { passive: true });
 
 
-  // Sketch to screen: rough lines draw in, then straighten (wobble eases to 0), then the screen fills in
+  // Sketch to screen: a pencil draws each line, the lines straighten, then a mouse cursor clicks the screen's pieces on like stickers
   (function () {
     const svg = document.getElementById('heroSketch');
     if (!svg) return;
     const wobble = document.getElementById('sk-wobble');
-    const finish = () => { wobble.setAttribute('scale', 0); svg.classList.add('refined', 'finished'); };
+    const lines = [...svg.querySelectorAll('.sk-ln')];
+    const stickers = [...svg.querySelectorAll('.sk-sticker')];
+    const pencil = document.getElementById('skPencil');
+    const presser = document.getElementById('skPresser');
+    const push = document.getElementById('skPush');
+    const ring = document.getElementById('skClick');
+    const finish = () => {
+      wobble.setAttribute('scale', 0);
+      lines.forEach(l => { l.style.strokeDashoffset = 0; });
+      svg.classList.add('refined', 'finished');
+      stickers.forEach(s => s.classList.add('on'));
+    };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || still) return finish();
-    setTimeout(() => {
-      svg.classList.add('refined');
+
+    const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    const tween = (ms, fn) => new Promise(done => {
       const t0 = performance.now();
-      (function step(now) {
-        const k = Math.min(1, (now - t0) / 1200);
-        wobble.setAttribute('scale', 9 * Math.pow(1 - k, 3));
-        if (k < 1) requestAnimationFrame(step); else svg.classList.add('finished');
-      })(t0);
-    }, 2600);
+      (function step(now) { const k = Math.min(1, (now - t0) / ms); fn(k); k < 1 ? requestAnimationFrame(step) : done(); })(t0);
+    });
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const place = (el, [x, y]) => el.setAttribute('transform', `translate(${x} ${y})`);
+    const move = (el, from, to, ms) => tween(ms, k => { const e = ease(k); place(el, [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]); });
+    // A point on a sketch line, in the svg's own coordinates (the lines sit in a tilted group)
+    const toSvg = (l, d) => { const p = l.getPointAtLength(d).matrixTransform(svg.getCTM().inverse().multiply(l.getCTM())); return [p.x, p.y]; };
+
+    (async () => {
+      let at = [760, 560];
+      place(pencil, at); pencil.classList.add('out');
+      for (const [i, l] of lines.entries()) {
+        const len = l.getTotalLength();
+        l.style.strokeDasharray = len; l.style.strokeDashoffset = len;
+        const start = toSvg(l, 0);
+        await move(pencil, at, start, i ? 140 : 650);
+        await tween(len / 2.8, k => { l.style.strokeDashoffset = len * (1 - k); place(pencil, at = toSvg(l, len * k)); });
+      }
+      // Pencil leaves while the lines straighten
+      move(pencil, at, [820, 600], 600).then(() => pencil.classList.remove('out'));
+      svg.classList.add('refined');
+      await tween(1200, k => wobble.setAttribute('scale', 9 * Math.pow(1 - k, 3)));
+      svg.classList.add('finished');
+      await wait(300);
+      at = [700, 640];
+      place(presser, at); presser.classList.add('out');
+      for (const [i, s] of stickers.entries()) {
+        const to = s.dataset.at.split(' ').map(Number);
+        await move(presser, at, to, i ? 380 : 650);
+        at = to;
+        await tween(90, k => push.setAttribute('transform', `scale(${1 - .12 * k})`));
+        s.classList.add('on');
+        ring.setAttribute('cx', to[0]); ring.setAttribute('cy', to[1]);
+        tween(450, k => { ring.setAttribute('r', 4 + 22 * k); ring.style.opacity = 1 - k; });
+        await tween(130, k => push.setAttribute('transform', `scale(${.88 + .12 * k})`));
+      }
+      await move(presser, at, [760, 660], 600);
+      presser.classList.remove('out');
+    })();
   })();
 
   // Scroll-reveal: content settles into place as the idea becomes real
