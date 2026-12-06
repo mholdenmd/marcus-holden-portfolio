@@ -90,14 +90,31 @@
     .section-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--text); line-height: 1.15; margin-bottom: 16px; }
     .section-rule { width: 50px; height: 2px; background: var(--gold); margin: 0 auto; }
 
-    /* Sketchbook page: a taped print drops onto the blueprint, then each skill gets circled by hand */
+    /* Sketchbook page: the print gets slapped onto the blueprint when it reaches mid-screen, tape presses it down, then each skill gets circled by hand */
     .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 72px; max-width: 1100px; margin: 0 auto; align-items: center; }
     .about-print { position: relative; background: #ececee; padding: 14px 14px 56px; transform: rotate(-3deg); box-shadow: 0 24px 48px -16px rgba(0,0,0,0.7); }
     .about-print img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; display: block; }
     .about-print-name { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; color: #26272b; font-size: 0.95rem; }
     .about-tape { position: absolute; width: 110px; height: 30px; background: rgba(218,165,32,0.55); top: -14px; left: 50%; transform: translateX(-50%) rotate(4deg); }
-    .about-img-wrap.in-view .about-print { animation: print-drop 0.9s cubic-bezier(.16,1,.3,1) both; }
-    @keyframes print-drop { from { opacity: 0; transform: rotate(-9deg) translateY(-40px); } to { opacity: 1; transform: rotate(-3deg); } }
+    .about-img-wrap.pending .about-print, .about-img-wrap.pending .about-tape { opacity: 0; }
+    .about-img-wrap.slapped .about-print { animation: print-slap .6s backwards; }
+    .about-img-wrap.slapped .about-tape { animation: tape-press .3s .5s cubic-bezier(.2,.8,.3,1) backwards; }
+    @keyframes print-slap {
+      0% { opacity: 0; transform: translate(-40px, -90px) rotate(-14deg) scale(1.35); box-shadow: 40px 80px 70px -20px rgba(0,0,0,.35); animation-timing-function: cubic-bezier(.55,0,.9,.55); }
+      55% { opacity: 1; transform: rotate(-3deg) scale(.96); box-shadow: 0 6px 12px -6px rgba(0,0,0,.8); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
+      75% { transform: rotate(-3deg) scale(1.01); }
+      100% { transform: rotate(-3deg); }
+    }
+    /* Margin note: a pencil writes "yep, that's me" above the print and draws an arrow to it */
+    .about-img-wrap { position: relative; }
+    .me-note { position: absolute; top: calc(100% + 34px); right: -20px; width: 260px; height: 130px; overflow: visible; pointer-events: none; }
+    .me-note path { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .me-note .me-arrow-down { display: none; }
+    .me-pencil { opacity: 0; transition: opacity .25s ease; }
+    .me-pencil.out { opacity: 1; }
+    /* One column: the heading sits under the print, so the note goes above it and the arrow points down */
+    @media (max-width: 900px) { .me-note { top: -110px; right: 0; } .me-note .me-arrow-up { display: none; } .me-note .me-arrow-down { display: inline; } }
+    @keyframes tape-press { from { opacity: 0; transform: translateX(-50%) translateY(-10px) rotate(10deg) scaleX(.6); } }
     .about-text h2 { font-size: 2.2rem; color: var(--text); margin-bottom: 10px; line-height: 1.2; }
     .about-slogan { font-size: 1.05rem; color: var(--gold); font-style: italic; margin-bottom: 22px; }
     .about-text p { color: var(--silver); line-height: 1.85; margin-bottom: 18px; }
@@ -109,16 +126,16 @@
     .skill-tag .pass-2 { stroke-width: 0.8; opacity: 0.6; }
     .skill-tag:nth-child(3n+2) { --tilt: 2deg; }
     .skill-tag:nth-child(3n) { --tilt: -4deg; }
-    .about-text.in-view .skill-tag .pass-1 { animation: circle-draw 0.8s cubic-bezier(.5,0,.3,1) var(--d) forwards; }
-    .about-text.in-view .skill-tag .pass-2 { animation: circle-draw 0.6s cubic-bezier(.5,0,.3,1) calc(var(--d) + 0.55s) forwards; }
+    .about-skills.circling .skill-tag .pass-1 { animation: circle-draw 0.8s cubic-bezier(.5,0,.3,1) calc(var(--d) - .35s) forwards; }
+    .about-skills.circling .skill-tag .pass-2 { animation: circle-draw 0.6s cubic-bezier(.5,0,.3,1) calc(var(--d) + 0.2s) forwards; }
     @keyframes circle-draw { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) {
-      .about-img-wrap.in-view .about-print, .about-text.in-view .skill-tag path { animation: none; }
+      .about-img-wrap .about-print, .about-img-wrap .about-tape, .about-skills .skill-tag path { animation: none !important; opacity: 1 !important; }
       .skill-tag path { stroke-dashoffset: 0; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    /* Portfolio: a pin-up wall on the same blueprint sheet. Prints get taped up, snap off on filter, scan from sketch to final on hover. */
+    /* Portfolio: a pin-up wall on the same blueprint sheet. Prints get taped up and snap off on filter. */
     .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 64px; list-style: none; }
     .filters button { position: relative; background: none; border: 0; color: var(--silver); font: inherit; font-size: 1rem; padding: 12px 18px; min-height: 44px; cursor: pointer; }
     .filters button:hover, .filters button[aria-pressed="true"] { color: var(--text); }
@@ -143,12 +160,6 @@
     .tape.r { right: -12px; transform: rotate(38deg); transform-origin: right center; }
     .media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0b1726; }
     .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .media .sketch { filter: url(#edges); mix-blend-mode: screen; opacity: .85; }
-    .media .final { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.65,0,.35,1); }
-    .media .edge { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--gold); opacity: 0; }
-    .print:hover .final, .print:focus-visible .final, .print.shown .final { clip-path: inset(0 0 0 0); }
-    .print:hover .edge, .print:focus-visible .edge, .print.shown .edge { animation: edge .9s cubic-bezier(.65,0,.35,1) forwards; }
-    @keyframes edge { 0% { opacity: 1; left: 0; } 95% { opacity: 1; } 100% { opacity: 0; left: 100%; } }
     .slot.up .print { animation: pin-up .6s cubic-bezier(.2,.8,.3,1) calc(var(--i) * .12s) backwards; }
     .slot.up .tape.l { animation: tape-l .25s ease-out calc(var(--i) * .12s + .5s) backwards; }
     .slot.up .tape.r { animation: tape-r .25s ease-out calc(var(--i) * .12s + .65s) backwards; }
@@ -164,9 +175,8 @@
     .pull-cover { position: fixed; inset: 0; z-index: 301; opacity: 0; pointer-events: none; }
     @media (max-width: 900px) { .wall { grid-template-columns: 1fr; max-width: 520px; } .filters { gap: 4px 2px; } .filters button { padding: 12px 12px; } }
     @media (prefers-reduced-motion: reduce) {
-      .filters path, .print, .media .final { transition: none; }
+      .filters path, .print { transition: none; }
       .slot .print, .slot .tape { animation: none !important; }
-      .media .final { clip-path: none; } .media .edge { display: none; }
     }
 
     /* Contact: a fresh sheet taped to the blueprint. Fields are pencil lines that straighten into gold when you write on them. */
@@ -395,14 +405,41 @@
 
 <section id="about">
   <div class="about-grid">
-    <div class="about-img-wrap reveal">
+    <div class="about-img-wrap">
       <figure class="about-print">
         <span class="about-tape" aria-hidden="true"></span>
         <img src="marcus-holden-profile.jpg" alt="Marcus Holden in a black t-shirt" width="1191" height="1600" loading="lazy" />
         <figcaption class="about-print-name">Marcus Holden</figcaption>
       </figure>
+      <svg class="me-note" viewBox="0 0 260 130" aria-hidden="true">
+        <!-- "yep, that's me" as pencil strokes, in writing order: each word, then the t crossings and the apostrophe -->
+        <g class="me-words">
+          <path d="M18 27 C18 34 20 39 24 39 C28 39 30 33 30 27 L30 46 C30 53 22 54 20 49 C19 45 26 41 34 37 C40 34 42 28 38 27 C33 26 32 37 36 39 C39 41 43 39 45 36 L47 27 L46 52"/>
+          <path d="M46 31 C49 26 57 26 57 33 C57 39 51 41 47 37"/>
+          <path d="M61 38 C62 41 61 44 58 46"/>
+          <path d="M74 16 L72 38 C72 41 76 41 79 37 L83 13 L80 39"/>
+          <path d="M81 30 C83 25 90 25 90 31 L89 37 C89 40 92 40 95 36 C97 31 100 28 104 28 C99 26 93 31 95 37 C97 40 102 38 104 30 L103 37 C103 40 106 40 109 36 L113 17 L111 38 C111 41 114 41 117 38"/>
+          <path d="M131 28 C127 25 122 28 125 31 C128 34 131 35 128 38 C126 40 122 39 120 37"/>
+          <path d="M67 25 L80 24"/>
+          <path d="M106 24 L119 23"/>
+          <path d="M122 17 L121 23"/>
+          <path d="M140 38 L141 29 C143 26 148 26 148 31 L147 38 L148 31 C150 26 155 26 155 31 L154 37 C154 40 157 40 159 37 C163 34 167 28 163 27 C158 26 157 37 161 39 C164 41 168 39 171 36"/>
+        </g>
+        <path class="me-arrow-up" d="M180 24 C192 18 198 6 196 -18 M196 -18 L192 -9 M196 -18 L202 -10"/>
+        <path class="me-arrow-down" d="M186 50 C200 60 206 74 204 92 M204 92 L210 83 M204 92 L199 82"/>
+        <g class="me-pencil" id="mePencil">
+          <g filter="url(#sk-lift)" transform="rotate(38) scale(.55)">
+            <path d="M0 0 L22 -6 L22 6 Z" fill="#d8b98c"/>
+            <path d="M0 0 L7 -2 L7 2 Z" fill="#2b2b2e"/>
+            <rect x="22" y="-6" width="128" height="12" fill="var(--gold)" stroke="#9a7414" stroke-width=".8"/>
+            <path d="M22 -2 L150 -2" stroke="#f0c040" stroke-width="2" opacity=".6"/>
+            <rect x="150" y="-6.5" width="10" height="13" fill="var(--silver)"/>
+            <rect x="160" y="-6" width="11" height="12" rx="3" fill="#c98f86"/>
+          </g>
+        </g>
+      </svg>
     </div>
-    <div class="about-text reveal">
+    <div class="about-text">
       <h2>Design With a Purpose</h2>
       <div class="about-slogan">"Designing Experiences That Actually Work."</div>
       <p>I'm Marcus Holden, a UX designer who loves taking an idea from a rough sketch to something people can use. Research and understanding the user come first, and the visuals follow.</p>
@@ -425,10 +462,6 @@
 </section>
 
 <section id="portfolio">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <!-- Edge detection: turns each image into light pencil lines on the blueprint -->
-    <filter id="edges" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="3"/><feFuncG type="linear" slope="3.4"/><feFuncB type="linear" slope="4"/></feComponentTransfer></filter>
-  </svg>
   <div class="section-header reveal">
     <h2 class="section-title">Portfolio</h2>
     <div class="section-rule"></div>
@@ -444,49 +477,49 @@
     <div class="slot" data-f="ux-design">
       <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
       <a class="print" href="project-villa-albertine.html">
-        <div class="media"><img class="sketch" src="villa-albertine/va-library-cover.jpg" alt="" width="1109" height="465" loading="lazy" /><img class="final" src="villa-albertine/va-library-cover.jpg" alt="Villa Albertine UI Pattern Library cover" width="1109" height="465" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="media"><img src="villa-albertine/va-library-cover.jpg" alt="Villa Albertine UI Pattern Library cover" width="1109" height="465" loading="lazy" /></div>
         <div class="card-body"><div class="card-category">UX/UI Design · Design System</div><h3 class="card-title">Villa Albertine x SCADpro – Sponsored Course</h3><p class="card-desc">My role as UX/UI designer: site structure, the mega menu navigation, a footer redesign, and the UI pattern library that documents every style, component and pattern.</p></div>
       </a>
     </div>
     <div class="slot" data-f="ux-design">
       <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
       <a class="print" href="project-hand-to-hand.html">
-        <div class="media"><img class="sketch" src="apple-hand-to-hand/h2h-02-access.jpg" alt="" width="1512" height="993" loading="lazy" /><img class="final" src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand team orbit with the handoff panel open" width="1512" height="993" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="media"><img src="apple-hand-to-hand/h2h-02-access.jpg" alt="Hand to Hand team orbit with the handoff panel open" width="1512" height="993" loading="lazy" /></div>
         <div class="card-body"><div class="card-category">UX/UI Design · macOS Concept</div><h3 class="card-title">Hand to Hand: A Mac Concept for Apple</h3><p class="card-desc">A solo concept for handing work to a person, not a folder: sealed files that open with Face ID, a live walkthrough, and access you can take back.</p></div>
       </a>
     </div>
     <div class="slot" data-f="ux-design">
       <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
       <a class="print" href="project-pangeoria.html">
-        <div class="media"><img class="sketch" src="pangeoria-title-slide.png" alt="" width="1400" height="787" loading="lazy" /><img class="final" src="pangeoria-title-slide.png" alt="Pangeoria Project — SCAD SERVE x Ronald McDonald House Atlanta" width="1400" height="787" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="media"><img src="pangeoria-title-slide.png" alt="Pangeoria Project — SCAD SERVE x Ronald McDonald House Atlanta" width="1400" height="787" loading="lazy" /></div>
         <div class="card-body"><div class="card-category">UX Design · AR / Immersive</div><h3 class="card-title">Pangeoria</h3><p class="card-desc">An immersive AR experience system for kids at Ronald McDonald House Charities Atlanta — movement-based quests and play as dignity-restoring design. SCAD SERVE capstone.</p></div>
       </a>
     </div>
     <div class="slot" data-f="ui-design">
       <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
       <a class="print" href="project-mobile-app.html">
-        <div class="media"><img class="sketch" src="Frame 134.png" alt="" width="1104" height="1134" loading="lazy" /><img class="final" src="Frame 134.png" alt="Mobile App Interface" width="1104" height="1134" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="media"><img src="Frame 134.png" alt="Mobile App Interface" width="1104" height="1134" loading="lazy" /></div>
         <div class="card-body"><div class="card-category">UI Design</div><h3 class="card-title">Mobile App Interface</h3><p class="card-desc">Designed a clean, accessible mobile interface focused on reducing cognitive load and improving task completion rates.</p></div>
       </a>
     </div>
     <div class="slot" data-f="graphic-design">
       <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
       <a class="print" href="project-lustful-sins.html">
-        <div class="media"><img class="sketch" src="LipsOfSins_Final.jpeg" alt="" width="2788" height="3181" loading="lazy" /><img class="final" src="LipsOfSins_Final.jpeg" alt="Lustful Sins" width="2788" height="3181" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="media"><img src="LipsOfSins_Final.jpeg" alt="Lustful Sins" width="2788" height="3181" loading="lazy" /></div>
         <div class="card-body"><div class="card-category">Graphic Design</div><h3 class="card-title">Lustful Sins</h3><p class="card-desc">A digital art collage exploring lust — one of the seven deadly sins. Built from multiple layered photographs over three weeks.</p></div>
       </a>
     </div>
     <div class="slot" data-f="drawing">
       <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
       <a class="print" href="project-one-point-perspective.html">
-        <div class="media"><img class="sketch" src="1-point_Final.jpeg" alt="" width="4032" height="3024" loading="lazy" /><img class="final" src="1-point_Final.jpeg" alt="One-Point Perspective" width="4032" height="3024" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="media"><img src="1-point_Final.jpeg" alt="One-Point Perspective" width="4032" height="3024" loading="lazy" /></div>
         <div class="card-body"><div class="card-category">Drawing</div><h3 class="card-title">One-Point Perspective</h3><p class="card-desc">A pencil drawing exploring depth, scale, and spatial relationships through one-point perspective and rendering techniques.</p></div>
       </a>
     </div>
     <div class="slot" data-f="drawing">
       <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
       <a class="print" href="project-texture-portrait.html">
-        <div class="media"><img class="sketch" src="Texture_ Portrait_Final.jpeg" alt="" width="4032" height="3024" loading="lazy" /><img class="final" src="Texture_ Portrait_Final.jpeg" alt="Texture Portrait" width="4032" height="3024" loading="lazy" /><span class="edge" aria-hidden="true"></span></div>
+        <div class="media"><img src="Texture_ Portrait_Final.jpeg" alt="Texture Portrait" width="4032" height="3024" loading="lazy" /></div>
         <div class="card-body"><div class="card-category">Drawing</div><h3 class="card-title">Texture Portrait</h3><p class="card-desc">A portrait drawing combining facial features with textures and patterns — a work in progress showcasing rendering and shading skills.</p></div>
       </a>
     </div>
@@ -625,6 +658,57 @@
     })();
   })();
 
+  // About: slap the print on when it reaches mid-screen, then circle the skills once it lands
+  (function () {
+    const wrap = document.querySelector('.about-img-wrap');
+    const skills = document.querySelector('.about-skills');
+    if (!wrap || !skills) return;
+    if (still || matchMedia('(prefers-reduced-motion: reduce)').matches) { skills.querySelectorAll('path').forEach(p => p.style.strokeDashoffset = 0); return; }
+    wrap.classList.add('pending');
+    // Circle only once the print has landed and the skills are on screen, whichever comes last
+    let landed = false, seen = false;
+    const circle = () => { if (landed && seen) skills.classList.add('circling'); };
+    wrap.querySelector('.about-print').addEventListener('animationend', () => { landed = true; circle(); maybeNote(); }, { once: true });
+
+    // Margin note: after the circles (or, in the one-column layout, after the print lands) a pencil writes "yep, that's me" and draws an arrow to the print
+    const note = wrap.querySelector('.me-note');
+    const pen = document.getElementById('mePencil');
+    const strokes = [...note.querySelectorAll('.me-words path, .me-arrow-up, .me-arrow-down')];
+    strokes.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+    let noted = false, noteSeen = false, circled = false;
+    const tw = (ms, fn) => new Promise(done => { const t0 = performance.now(); (function f(n) { const k = Math.min(1, (n - t0) / ms); fn(k); k < 1 ? requestAnimationFrame(f) : done(); })(t0); });
+    const at = ([x, y]) => pen.setAttribute('transform', `translate(${x} ${y})`);
+    async function writeNote() {
+      noted = true;
+      const arrow = note.querySelector(matchMedia('(min-width: 901px)').matches ? '.me-arrow-up' : '.me-arrow-down');
+      const order = [...note.querySelectorAll('.me-words path'), arrow];
+      const pt = (p, d) => { const q = p.getPointAtLength(d); return [q.x, q.y]; };
+      let pos = pt(order[0], 0);
+      at(pos); pen.classList.add('out');
+      await tw(250, () => {});
+      for (const p of order) {
+        const len = p.getTotalLength(), from = pos, to = pt(p, 0);
+        // Lift the pencil to the next stroke, then draw it
+        await tw(90, k => at([from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k]));
+        await tw(len / .28, k => { p.style.strokeDashoffset = len * (1 - k); at(pos = pt(p, len * k)); });
+      }
+      await tw(200, () => {});
+      pen.classList.remove('out');
+    }
+    function maybeNote() {
+      if (noted || !noteSeen) return;
+      if (matchMedia('(min-width: 901px)').matches ? circled : landed) writeNote();
+    }
+    const passes = skills.querySelectorAll('.pass-2');
+    passes[passes.length - 1].addEventListener('animationend', () => { circled = true; maybeNote(); }, { once: true });
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { noteSeen = true; maybeNote(); o.disconnect(); } }, { rootMargin: '-80px 0px -10% 0px' }).observe(note);
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { seen = true; circle(); o.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' }).observe(skills);
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      wrap.classList.remove('pending'); wrap.classList.add('slapped'); o.disconnect();
+    }, { rootMargin: '0px 0px -50% 0px' }).observe(wrap);
+  })();
+
   // Scroll-reveal: content settles into place as the idea becomes real
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -662,11 +746,6 @@
         setTimeout(() => busy = false, (on.length - 1) * 120 + 900);
       }, (off.length - 1) * 50 + 620);
     }));
-    // Touch screens have no hover: scan each print once it is on screen
-    if (matchMedia('(hover: none)').matches) {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('shown'), 700); }), { threshold: 0.6 });
-      wall.querySelectorAll('.print').forEach(p => io.observe(p));
-    }
     // Click: the print comes off the wall toward us and fills the screen, then the project page opens on the same blueprint
     wall.addEventListener('click', e => {
       const print = e.target.closest('.print');
@@ -676,7 +755,7 @@
       const tilt = parseFloat(getComputedStyle(slot).getPropertyValue('--r')) || 0;
       const w = print.offsetWidth, h = print.offsetHeight;
       const card = print.cloneNode(true);
-      card.classList.add('pull-card', 'shown');
+      card.classList.add('pull-card');
       card.removeAttribute('href'); card.setAttribute('aria-hidden', 'true');
       Object.assign(card.style, { left: (r.left + r.width / 2 - w / 2) + 'px', top: (r.top + r.height / 2 - h / 2) + 'px', width: w + 'px', height: h + 'px', transform: `rotate(${tilt}deg)` });
       const cover = document.createElement('div');
